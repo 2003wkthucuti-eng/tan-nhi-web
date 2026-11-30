@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React, { useId, useState } from 'react';
 import { useSiteTheme, type SiteThemeId } from '../themes/siteThemes';
 
 interface BlackCatMascotProps {
@@ -9,8 +9,11 @@ interface BlackCatMascotProps {
   themeOverride?: SiteThemeId;
 }
 
+const DEFAULT_SERPENT_LOGO_URL =
+  '/assets/aistudio/file_00000000db388211b5ed77167841081e_3a3375eb.png';
+
 /**
- * Linh vật chú mèo của Ngôi Nhà Nhỏ Của Tần Nhi — tự động biến hóa phụ kiện và sắc thái theo Theme đang chọn.
+ * Linh vật của Ổ Rắn Lười Của Tần Nhi — dùng ảnh 3686.png cho theme mặc định và biến hóa theo từng Theme.
  */
 export const BlackCatMascot: React.FC<BlackCatMascotProps> = ({
   className = '',
@@ -19,11 +22,12 @@ export const BlackCatMascot: React.FC<BlackCatMascotProps> = ({
   title,
   themeOverride,
 }) => {
-  const { themeId: contextThemeId, activeTheme } = useSiteTheme();
+  const { themeId: contextThemeId, activeTheme, themes } = useSiteTheme();
   const effectiveThemeId = themeOverride ?? contextThemeId;
   const uid = useId().replace(/:/g, '');
   const strokeId = `catStroke-${uid}`;
   const auraId = `catAura-${uid}`;
+  const [logoImgFailed, setLogoImgFailed] = useState(false);
 
   const paletteMap: Record<
     SiteThemeId,
@@ -42,17 +46,17 @@ export const BlackCatMascot: React.FC<BlackCatMascotProps> = ({
     }
   > = {
     'classic-gold': {
-      gradStart: '#F3E5AB',
-      gradMid: '#D4AF37',
-      gradEnd: '#AA8220',
-      bodyFill: '#0D0D13',
-      eyeFill: '#F3E5AB',
-      pupilFill: '#0B0B0F',
-      noseFill: '#D4AF37',
-      auraInner: '#F3E5AB',
-      auraMid: '#D4AF37',
-      starBright: '#F3E5AB',
-      starWarm: '#D4AF37',
+      gradStart: '#EBE5F6',
+      gradMid: '#9E83C7',
+      gradEnd: '#5B4380',
+      bodyFill: '#07060B',
+      eyeFill: '#9ED3BD',
+      pupilFill: '#09070F',
+      noseFill: '#9E83C7',
+      auraInner: '#EBE5F6',
+      auraMid: '#9E83C7',
+      starBright: '#EBE5F6',
+      starWarm: '#9ED3BD',
     },
     'gothic-lily': {
       gradStart: '#F6EAEF',
@@ -343,11 +347,80 @@ export const BlackCatMascot: React.FC<BlackCatMascotProps> = ({
   };
 
   const p = paletteMap[effectiveThemeId];
-  const resolvedTitle = title ?? activeTheme.mascotLabel;
+  const resolvedTitle =
+    title ??
+    themes.find((item) => item.id === effectiveThemeId)?.mascotLabel ??
+    activeTheme.mascotLabel;
   const hasStarryEyes =
     effectiveThemeId === 'rose-nebula' ||
     effectiveThemeId === 'dem-xanh' ||
     effectiveThemeId === 'bien-dem-sua';
+
+  /* Theme mặc định (Ổ Rắn Lười): Dùng ảnh 3686.png bo tròn gọn gàng, chuẩn tỷ lệ trên mọi màn hình */
+  if (effectiveThemeId === 'classic-gold') {
+    const isHero = variant === 'hero';
+    const isCompanion = variant === 'companion';
+    return (
+      <span
+        role="img"
+        aria-label={resolvedTitle}
+        style={{
+          width: size,
+          height: size,
+          boxShadow: isHero
+            ? '0 0 26px rgba(158, 131, 199, 0.42), 0 0 12px rgba(158, 211, 189, 0.22)'
+            : '0 0 12px rgba(158, 131, 199, 0.35)',
+        }}
+        className={`relative inline-flex items-center justify-center shrink-0 max-w-full rounded-full p-[1.5px] bg-gradient-to-br from-[#EBE5F6] via-[#9E83C7] to-[#9ED3BD] ${className}`}
+      >
+        <span className="relative w-full h-full rounded-full overflow-hidden bg-[#07060B] flex items-center justify-center">
+          {!logoImgFailed ? (
+            <img
+              src={DEFAULT_SERPENT_LOGO_URL}
+              alt={resolvedTitle}
+              referrerPolicy="no-referrer"
+              draggable={false}
+              onError={() => setLogoImgFailed(true)}
+              className="w-full h-full object-cover object-[50%_18%] select-none"
+            />
+          ) : (
+            <svg
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-full h-full p-1.5"
+              aria-hidden="true"
+            >
+              <circle cx="32" cy="32" r="24" stroke="#9E83C7" strokeWidth="2" />
+              <path
+                d="M22 40C20 30 27 20 36 22C43 24 44 33 36 37C29 40 31 47 40 46"
+                stroke="#EBE5F6"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              <circle cx="34" cy="24" r="2.2" fill="#9ED3BD" />
+            </svg>
+          )}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-inset ring-white/15"
+          />
+        </span>
+
+        {(isHero || isCompanion) && (
+          <span
+            aria-hidden="true"
+            style={{
+              width: isHero ? 10 : 6,
+              height: isHero ? 10 : 6,
+              boxShadow: '0 0 8px rgba(158, 211, 189, 0.9)',
+            }}
+            className="pointer-events-none absolute -top-0.5 -right-0.5 rounded-full bg-[#9ED3BD] border border-[#07060B]"
+          />
+        )}
+      </span>
+    );
+  }
 
   /* Theme Pixel Doodles & Mèo Trắng Đen: Render riêng cặp mèo trắng đen ôm nhau */
   if (effectiveThemeId === 'pixel-doodles') {
@@ -516,36 +589,6 @@ export const BlackCatMascot: React.FC<BlackCatMascotProps> = ({
       )}
 
       {/* Họa tiết nền riêng theo từng theme cho bản hero & companion */}
-      {variant !== 'badge' && effectiveThemeId === 'classic-gold' && (
-        <>
-          <g aria-hidden="true">
-            <path
-              d="M22 28L23.6 33.4L29 35L23.6 36.6L22 42L20.4 36.6L15 35L20.4 33.4Z"
-              fill={p.starBright}
-              className="animate-cat-star-1"
-            />
-            <path
-              d="M99 42L100.2 45.8L104 47L100.2 48.2L99 52L97.8 48.2L94 47L97.8 45.8Z"
-              fill={p.starWarm}
-              className="animate-cat-star-2"
-            />
-            <path
-              d="M24 78L25 81L28 82L25 83L24 86L23 83L20 82L23 81Z"
-              fill={p.starBright}
-              className="animate-cat-star-3"
-            />
-          </g>
-          <path
-            d="M84 23C74 16 59 17 50 26C62 24 75 31 80 43C85 37 87 29 84 23Z"
-            stroke={`url(#${strokeId})`}
-            strokeWidth="1.4"
-            strokeOpacity="0.65"
-            fill={p.starWarm}
-            fillOpacity="0.08"
-          />
-        </>
-      )}
-
       {/* Gothic Lily & Ribbon */}
       {variant !== 'badge' && effectiveThemeId === 'gothic-lily' && (
         <g aria-hidden="true">

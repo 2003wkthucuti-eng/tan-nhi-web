@@ -69,7 +69,7 @@ function getThemePassSubtitle(themeId: SiteThemeId): {
     case 'celestial-scroll':
       return { title: 'Ngọc Bài Khách Thăm', ornamentSymbol: '☾', tagText: 'Vân Ngọc' };
     default:
-      return { title: 'Thẻ Căn Cước Khách Thăm', ornamentSymbol: '✦', tagText: 'Ngôi Nhà Nhỏ' };
+      return { title: 'Thẻ Căn Cước Khách Thăm', ornamentSymbol: '✦', tagText: 'Ổ Rắn Lười' };
   }
 }
 

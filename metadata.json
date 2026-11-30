@@ -1,6 +1,6 @@
 {
-  "name": "Ngôi Nhà Nhỏ Của Tần Nhi",
-  "description": "Ngôi nhà nhỏ ấm cúng tổng hợp các nhân vật AI Chatbot tuyển chọn của Tần Nhi.",
+  "name": "Ổ Rắn Lười Của Tần Nhi",
+  "description": "Ổ Rắn Lười Của Tần Nhi — không gian lưu giữ các nhân vật AI Chatbot tuyển chọn giữa màn đêm tím khói.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

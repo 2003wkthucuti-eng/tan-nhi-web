@@ -116,7 +116,7 @@ export const IntroSealDoors: React.FC<IntroSealDoorsProps> = ({
     <section
       key="intro-seal-doors"
       className={`fixed inset-0 z-50 overflow-hidden ${isOpening ? 'pointer-events-none' : ''}`}
-      aria-label="Màn hình chào Ngôi Nhà Nhỏ Của Tần Nhi"
+      aria-label="Màn hình chào Ổ Rắn Lười Của Tần Nhi"
     >
       {/* Nút đổi Theme nhỏ gọn ở góc trên phải -> bấm vào mở ra khung vuông chứa loạt Theme để chọn */}
       <motion.div
@@ -168,7 +168,7 @@ export const IntroSealDoors: React.FC<IntroSealDoorsProps> = ({
               exit={{ opacity: 0, y: 4, scale: 0.96 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               role="dialog"
-              aria-label="Chọn giao diện Ngôi Nhà Nhỏ"
+              aria-label="Chọn giao diện Ổ Rắn Lười"
               style={{
                 backgroundColor: `${activeTheme.surfaceColor}F5`,
                 borderColor: `${accentColor}75`,
@@ -530,7 +530,7 @@ export const IntroSealDoors: React.FC<IntroSealDoorsProps> = ({
               </p>
 
               <h1 className="font-display text-[26px] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.14] [text-wrap:balance] break-words max-w-full gold-shimmer-text">
-                Ngôi Nhà Nhỏ Của Tần Nhi
+                Ổ Rắn Lười Của Tần Nhi
               </h1>
 
               <div
@@ -1487,7 +1487,7 @@ export const IntroSealDoors: React.FC<IntroSealDoorsProps> = ({
             type="button"
             onClick={onOpenDoor}
             disabled={isOpening}
-            aria-label="Chạm vào con dấu sáp để mở cửa Ngôi Nhà Nhỏ Của Tần Nhi"
+            aria-label="Chạm vào con dấu sáp để mở cửa Ổ Rắn Lười Của Tần Nhi"
             className="group relative z-10 flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0A0A0E] rounded-full"
           >
             {/* Vòng hào quang nhẹ phía sau con dấu */}
@@ -1547,7 +1547,7 @@ export const IntroSealDoors: React.FC<IntroSealDoorsProps> = ({
             style={{ color: brightColor }}
             className="mt-3.5 text-xs sm:text-sm font-medium tracking-widest uppercase transition-colors duration-300"
           >
-            Chạm con dấu · Gõ cửa nhà nhỏ
+            Chạm con dấu · Bước vào Ổ Rắn Lười
           </motion.span>
             </div>
           </div>
@@ -1623,120 +1623,170 @@ const WaxSealArtwork: React.FC = () => {
       <path d="M60 21L61.2 24.8L65 26L61.2 27.2L60 31L58.8 27.2L55 26L58.8 24.8Z" fill={o0} fillOpacity="0.85" />
       <path d="M60 89L61.2 92.8L65 94L61.2 95.2L60 99L58.8 95.2L55 94L58.8 92.8Z" fill={o0} fillOpacity="0.72" />
 
-      {/* Hình chú mèo khắc nổi ở trung tâm con dấu */}
-      <g transform="translate(0, 2)">
-        {/* Đuôi cong */}
-        <path
-          d="M72 78C82 78 88 72 88 64C88 58 83 56 81 59"
-          stroke="#120E06"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        {/* Thân mèo */}
-        <path
-          d="M46 80C45 68 48 59 53 56H67C72 59 75 68 74 80C67 82 53 82 46 80Z"
-          fill="#161108"
-          stroke={o0}
-          strokeOpacity="0.45"
-          strokeWidth="0.9"
-        />
-        {/* Đầu & tai mèo */}
-        <path
-          d="M45 45L43.5 31L53 38C57 36.5 63 36.5 67 38L76.5 31L75 45C76.5 51 71 57 60 57C49 57 43.5 51 45 45Z"
-          fill="#161108"
-          stroke={o0}
-          strokeOpacity="0.5"
-          strokeWidth="0.9"
-        />
-
-        {/* Dấu ấn phụ kiện nhỏ theo theme ngay trên con dấu */}
-        {themeId === 'gothic-lily' && (
-          <path d="M54 58L60 61L66 58L64 63L60 60.5L56 63Z" fill={o0} fillOpacity="0.85" />
-        )}
-        {themeId === 'velvet-vinyl' && (
-          <path d="M43 44C43 32 50 26 60 26C70 26 77 32 77 44" stroke={o0} strokeWidth="1.5" strokeOpacity="0.85" />
-        )}
-        {themeId === 'rose-nebula' && (
-          <path d="M56 36L58 31L60 34L62 31L64 36Z" fill={o0} fillOpacity="0.9" />
-        )}
-        {themeId === 'bong-bong-sua' && (
-          <g fill="none" stroke={o0} strokeOpacity="0.82">
-            <circle cx="43" cy="29" r="3.4" strokeWidth="1" />
-            <circle cx="77" cy="30" r="2.6" strokeWidth="0.9" />
-          </g>
-        )}
-        {themeId === 'collage-hai-be' && (
-          <path d="M72 32L73.2 35L76.2 36L73.2 37L72 40L70.8 37L67.8 36L70.8 35Z" fill={o0} fillOpacity="0.9" />
-        )}
-        {themeId === 'bien-dem-sua' && (
-          <path d="M40 31C40 27.5 42.5 25.5 45 25.5C47.5 25.5 50 27.5 50 31H40Z" fill={o0} fillOpacity="0.78" />
-        )}
-        {themeId === 'bao-cu-nhac' && (
-          <circle cx="66.5" cy="46.5" r="4.2" stroke={o0} strokeWidth="0.95" fill="none" strokeOpacity="0.85" />
-        )}
-        {themeId === 'pixel-doodles' && (
-          <path d="M58 29H60V30.5H61.5V29H63.5V31.5H61.5V33H60V34.5H58.5V33H57V31.5H56.5V29H58Z" fill={o0} fillOpacity="0.92" />
-        )}
-        {themeId === 'sabbath-crew' && (
-          <path d="M61 28L56.5 34.5H60L59 40L64 33H60.5L61 28Z" fill={o0} fillOpacity="0.92" />
-        )}
-        {themeId === 'night-ride' && (
-          <g fill={o0} fillOpacity="0.9">
-            <circle cx="51" cy="31" r="1.4" />
-            <circle cx="60" cy="29" r="1.7" />
-            <circle cx="69" cy="31" r="1.4" />
-          </g>
-        )}
-        {themeId === 'ilay-riegrow' && (
-          <path d="M60 27L61.6 31.4L66 33L61.6 34.6L60 39L58.4 34.6L54 33L58.4 31.4Z" fill={o0} fillOpacity="0.94" />
-        )}
-        {themeId === 'joo-jaekyung' && (
+      {themeId === 'classic-gold' ? (
+        /* Dấu ấn Rắn Lười cuộn tròn & ánh mắt xanh ngọc nhạt cho theme mặc định */
+        <g transform="translate(0, 1)">
+          {/* Vòng thân rắn trắng-tím uốn lượn */}
           <path
-            d="M60 27.5C60 27.5 56 31 56 33.4C56 34.8 57.1 35.6 58.3 35.6C59 35.6 59.6 35.2 60 34.6C60.4 35.2 61 35.6 61.7 35.6C62.9 35.6 64 34.8 64 33.4C64 31 60 27.5 60 27.5ZM59.2 35L58.3 37.5H61.7L60.8 35H59.2Z"
-            fill={o0}
-            fillOpacity="0.92"
-          />
-        )}
-        {themeId === 'zhenya' && (
-          <path d="M55 34L57 29L60 32L63 29L65 34Z" fill={o0} fillOpacity="0.95" />
-        )}
-        {themeId === 'caesar' && (
-          <g fill={o0} fillOpacity="0.94">
-            <path d="M59 59L52.5 55.5C51.8 58 52.2 60.5 54 62L59 59.8Z" />
-            <path d="M61 59L67.5 55.5C68.2 58 67.8 60.5 66 62L61 59.8Z" />
-            <circle cx="60" cy="59.4" r="1.4" />
-          </g>
-        )}
-        {themeId === 'sanzu-haruchiyo' && (
-          <path
-            d="M60 27L61.8 31.2L66.4 31.6L62.8 34.6L63.8 39L60 36.6L56.2 39L57.2 34.6L53.6 31.6L58.2 31.2Z"
-            fill={o0}
-            fillOpacity="0.95"
-          />
-        )}
-        {themeId === 'yeo-taeju' && (
-          <path
-            d="M55.5 29L64.5 38M64.5 29L55.5 38"
-            stroke={o0}
-            strokeWidth="2.2"
+            d="M40 73C38 61 48 53 60 55C71 57 81 64 78 74C75 82 61 84 49 80C41 77 37 70 40 62"
+            stroke="#160F24"
+            strokeWidth="7.5"
             strokeLinecap="round"
-            strokeOpacity="0.94"
           />
-        )}
-        {themeId === 'be-tho' && (
-          <g fill={o0} fillOpacity="0.95">
-            <path d="M59 59L52 55.5L53 62L59 59.8Z" />
-            <path d="M61 59L68 55.5L67 62L61 59.8Z" />
-            <polygon points="60,57.5 61.6,59.2 60,60.9 58.4,59.2" />
-          </g>
-        )}
+          <path
+            d="M40 73C38 61 48 53 60 55C71 57 81 64 78 74C75 82 61 84 49 80C41 77 37 70 40 62"
+            stroke={o0}
+            strokeOpacity="0.58"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeDasharray="4 4"
+          />
+          {/* Đầu rắn hướng lên trên & lưỡi chẻ đôi */}
+          <path
+            d="M52 46C52 38 56 34 60 34C64 34 68 38 68 46C68 51 64 55 60 55C56 55 52 51 52 46Z"
+            fill="#160F24"
+            stroke={o0}
+            strokeOpacity="0.65"
+            strokeWidth="1.1"
+          />
+          {/* Lưỡi rắn tím khói chẻ đôi */}
+          <path
+            d="M60 55V61M60 60L57.5 63.5M60 60L62.5 63.5"
+            stroke="#C7A9ED"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Đôi mắt xanh ngọc nhạt sắc lạnh */}
+          <ellipse cx="56.5" cy="44" rx="1.6" ry="2.2" fill="#9ED3BD" />
+          <ellipse cx="63.5" cy="44" rx="1.6" ry="2.2" fill="#9ED3BD" />
+          <ellipse cx="56.5" cy="44" rx="0.55" ry="1.5" fill="#160F24" />
+          <ellipse cx="63.5" cy="44" rx="0.55" ry="1.5" fill="#160F24" />
+          {/* Thánh giá bạc mảnh phía trên */}
+          <path
+            d="M60 25V31M57.5 27.5H62.5"
+            stroke={o0}
+            strokeOpacity="0.88"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+        </g>
+      ) : (
+        /* Hình chú mèo khắc nổi ở trung tâm con dấu cho các theme khác */
+        <g transform="translate(0, 2)">
+          {/* Đuôi cong */}
+          <path
+            d="M72 78C82 78 88 72 88 64C88 58 83 56 81 59"
+            stroke="#120E06"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          {/* Thân mèo */}
+          <path
+            d="M46 80C45 68 48 59 53 56H67C72 59 75 68 74 80C67 82 53 82 46 80Z"
+            fill="#161108"
+            stroke={o0}
+            strokeOpacity="0.45"
+            strokeWidth="0.9"
+          />
+          {/* Đầu & tai mèo */}
+          <path
+            d="M45 45L43.5 31L53 38C57 36.5 63 36.5 67 38L76.5 31L75 45C76.5 51 71 57 60 57C49 57 43.5 51 45 45Z"
+            fill="#161108"
+            stroke={o0}
+            strokeOpacity="0.5"
+            strokeWidth="0.9"
+          />
 
-        {/* Đôi mắt sáng nổi bật trên nền khắc đen */}
-        <ellipse cx="53.5" cy="46.5" rx="2.3" ry="2.8" fill={o0} />
-        <ellipse cx="66.5" cy="46.5" rx="2.3" ry="2.8" fill={o0} />
-        <ellipse cx="53.6" cy="46.5" rx="0.8" ry="1.9" fill="#161108" />
-        <ellipse cx="66.6" cy="46.5" rx="0.8" ry="1.9" fill="#161108" />
-      </g>
+          {/* Dấu ấn phụ kiện nhỏ theo theme ngay trên con dấu */}
+          {themeId === 'gothic-lily' && (
+            <path d="M54 58L60 61L66 58L64 63L60 60.5L56 63Z" fill={o0} fillOpacity="0.85" />
+          )}
+          {themeId === 'velvet-vinyl' && (
+            <path d="M43 44C43 32 50 26 60 26C70 26 77 32 77 44" stroke={o0} strokeWidth="1.5" strokeOpacity="0.85" />
+          )}
+          {themeId === 'rose-nebula' && (
+            <path d="M56 36L58 31L60 34L62 31L64 36Z" fill={o0} fillOpacity="0.9" />
+          )}
+          {themeId === 'bong-bong-sua' && (
+            <g fill="none" stroke={o0} strokeOpacity="0.82">
+              <circle cx="43" cy="29" r="3.4" strokeWidth="1" />
+              <circle cx="77" cy="30" r="2.6" strokeWidth="0.9" />
+            </g>
+          )}
+          {themeId === 'collage-hai-be' && (
+            <path d="M72 32L73.2 35L76.2 36L73.2 37L72 40L70.8 37L67.8 36L70.8 35Z" fill={o0} fillOpacity="0.9" />
+          )}
+          {themeId === 'bien-dem-sua' && (
+            <path d="M40 31C40 27.5 42.5 25.5 45 25.5C47.5 25.5 50 27.5 50 31H40Z" fill={o0} fillOpacity="0.78" />
+          )}
+          {themeId === 'bao-cu-nhac' && (
+            <circle cx="66.5" cy="46.5" r="4.2" stroke={o0} strokeWidth="0.95" fill="none" strokeOpacity="0.85" />
+          )}
+          {themeId === 'pixel-doodles' && (
+            <path d="M58 29H60V30.5H61.5V29H63.5V31.5H61.5V33H60V34.5H58.5V33H57V31.5H56.5V29H58Z" fill={o0} fillOpacity="0.92" />
+          )}
+          {themeId === 'sabbath-crew' && (
+            <path d="M61 28L56.5 34.5H60L59 40L64 33H60.5L61 28Z" fill={o0} fillOpacity="0.92" />
+          )}
+          {themeId === 'night-ride' && (
+            <g fill={o0} fillOpacity="0.9">
+              <circle cx="51" cy="31" r="1.4" />
+              <circle cx="60" cy="29" r="1.7" />
+              <circle cx="69" cy="31" r="1.4" />
+            </g>
+          )}
+          {themeId === 'ilay-riegrow' && (
+            <path d="M60 27L61.6 31.4L66 33L61.6 34.6L60 39L58.4 34.6L54 33L58.4 31.4Z" fill={o0} fillOpacity="0.94" />
+          )}
+          {themeId === 'joo-jaekyung' && (
+            <path
+              d="M60 27.5C60 27.5 56 31 56 33.4C56 34.8 57.1 35.6 58.3 35.6C59 35.6 59.6 35.2 60 34.6C60.4 35.2 61 35.6 61.7 35.6C62.9 35.6 64 34.8 64 33.4C64 31 60 27.5 60 27.5ZM59.2 35L58.3 37.5H61.7L60.8 35H59.2Z"
+              fill={o0}
+              fillOpacity="0.92"
+            />
+          )}
+          {themeId === 'zhenya' && (
+            <path d="M55 34L57 29L60 32L63 29L65 34Z" fill={o0} fillOpacity="0.95" />
+          )}
+          {themeId === 'caesar' && (
+            <g fill={o0} fillOpacity="0.94">
+              <path d="M59 59L52.5 55.5C51.8 58 52.2 60.5 54 62L59 59.8Z" />
+              <path d="M61 59L67.5 55.5C68.2 58 67.8 60.5 66 62L61 59.8Z" />
+              <circle cx="60" cy="59.4" r="1.4" />
+            </g>
+          )}
+          {themeId === 'sanzu-haruchiyo' && (
+            <path
+              d="M60 27L61.8 31.2L66.4 31.6L62.8 34.6L63.8 39L60 36.6L56.2 39L57.2 34.6L53.6 31.6L58.2 31.2Z"
+              fill={o0}
+              fillOpacity="0.95"
+            />
+          )}
+          {themeId === 'yeo-taeju' && (
+            <path
+              d="M55.5 29L64.5 38M64.5 29L55.5 38"
+              stroke={o0}
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeOpacity="0.94"
+            />
+          )}
+          {themeId === 'be-tho' && (
+            <g fill={o0} fillOpacity="0.95">
+              <path d="M59 59L52 55.5L53 62L59 59.8Z" />
+              <path d="M61 59L68 55.5L67 62L61 59.8Z" />
+              <polygon points="60,57.5 61.6,59.2 60,60.9 58.4,59.2" />
+            </g>
+          )}
+
+          {/* Đôi mắt sáng nổi bật trên nền khắc đen */}
+          <ellipse cx="53.5" cy="46.5" rx="2.3" ry="2.8" fill={o0} />
+          <ellipse cx="66.5" cy="46.5" rx="2.3" ry="2.8" fill={o0} />
+          <ellipse cx="53.6" cy="46.5" rx="0.8" ry="1.9" fill="#161108" />
+          <ellipse cx="66.6" cy="46.5" rx="0.8" ry="1.9" fill="#161108" />
+        </g>
+      )}
     </svg>
   );
 };

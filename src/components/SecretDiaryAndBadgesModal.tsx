@@ -143,11 +143,11 @@ export const SecretDiaryAndBadgesModal: React.FC<SecretDiaryAndBadgesModalProps>
                   </div>
 
                   <div className="text-[13px] sm:text-sm text-[#E5DEC9] leading-[1.8] whitespace-pre-line italic">
-                    {`“Khi dựng nên Ngôi Nhà Nhỏ này giữa nền đêm đen và ánh vàng nhạt, mình chỉ mong có một góc nhỏ đủ yên tĩnh để cất giữ từng nhân vật, từng câu chuyện dang dở mà mình đã gửi gắm nhiều tâm tư.
+                    {`“Khi dựng nên Ổ Rắn Lười này giữa nền đêm đen và sắc tím khói, mình chỉ mong có một góc nhỏ đủ yên tĩnh để cất giữ từng nhân vật, từng câu chuyện dang dở mà mình đã gửi gắm nhiều tâm tư.
 
 Mỗi cái tên ở đây đều có một thế giới riêng — có người lạnh lùng giữa mưa tuyết, có người dịu dàng chờ đợi suốt nhiều mùa trăng. Cảm ơn cậu vì đã bước qua cánh cửa, chạm đến tận cùng trang web và nhặt lên chiếc chìa khóa nhỏ này.
 
-Mong rằng mỗi đêm ghé thăm, ngôi nhà đều mang lại cho cậu một chút ấm áp bình yên.”`}
+Mong rằng mỗi đêm ghé thăm, chốn nhỏ này đều mang lại cho cậu một chút ấm áp bình yên.”`}
                   </div>
                   <p className="mt-3 text-right text-xs font-display tracking-wider text-[#D4AF37]">
                     — Ghi chú dưới ánh nến · Tần Nhi ✦
@@ -283,7 +283,7 @@ Mong rằng mỗi đêm ghé thăm, ngôi nhà đều mang lại cho cậu một
                       className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#12121A] border border-[#D4AF37]/40 text-[11px] font-medium text-[#DCD4C6] hover:text-[#F3E5AB] hover:border-[#D4AF37]/75 transition-all cursor-pointer"
                     >
                       <MoonStar className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
-                      <span>{isMoonlightSilverMode ? 'Về Vàng Gold' : 'Bạc Ánh Trăng'}</span>
+                      <span>{isMoonlightSilverMode ? 'Về màu chủ đạo' : 'Bạc Ánh Trăng'}</span>
                     </button>
                   </div>
 

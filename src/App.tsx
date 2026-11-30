@@ -712,7 +712,7 @@ const ITEMS_PER_PAGE = 12;
 
 const HOST_CAT_GREETINGS: string[] = [
   'Hôm nay cậu mệt không? Chọn một người trò chuyện nhé~',
-  'Chào mừng ghé thăm nhà nhỏ của Tần Nhi!',
+  'Chào mừng ghé thăm Ổ Rắn Lười của Tần Nhi!',
   'Gặp được nhau giữa thế gian này đều là duyên phận...',
   'Đêm nay gió nhẹ lắm, vào sưởi ấm cùng tách trà nhé~',
   'Meow~ Chuyện vui hay buồn đều có thể kể ở đây nè.',
@@ -919,7 +919,7 @@ function AppContent() {
   const titleTapResetTimerRef = useRef<number | null>(null);
   const keywordBufferRef = useRef('');
   const shareToastTimerRef = useRef<number | null>(null);
-  const originalTitleRef = useRef('Ngôi Nhà Nhỏ Của Tần Nhi');
+  const originalTitleRef = useRef('Ổ Rắn Lười Của Tần Nhi');
   const wasTabHiddenRef = useRef(false);
   const idleWhisperArmedRef = useRef(false);
   const idleWhisperTimerRef = useRef<number | null>(null);
@@ -1544,8 +1544,8 @@ function AppContent() {
     const shareUrl = buildCharacterShareUrl(char.id);
     const cleanQuote = char.description.trim().replace(/^["“]+|["”]+$/g, '');
     const outcome = await shareOrCopyLink({
-      title: `${char.name} · Ngôi Nhà Nhỏ Của Tần Nhi`,
-      text: `✨ ${char.name} — “${cleanQuote}”\nGhé xem hồ sơ nhân vật tại Ngôi Nhà Nhỏ Của Tần Nhi:`,
+      title: `${char.name} · Ổ Rắn Lười Của Tần Nhi`,
+      text: `✨ ${char.name} — “${cleanQuote}”\nGhé xem hồ sơ nhân vật tại Ổ Rắn Lười Của Tần Nhi:`,
       url: shareUrl,
     });
     if (outcome === 'copied') {
@@ -1564,18 +1564,18 @@ function AppContent() {
     playSoftTap('card');
     const siteUrl = buildWebsiteShareUrl();
     const outcome = await shareOrCopyLink({
-      title: 'Ngôi Nhà Nhỏ Của Tần Nhi',
-      text: '✨ Ghé thăm Ngôi Nhà Nhỏ Của Tần Nhi — Bộ sưu tập nhân vật AI Chatbot & Góc Huyền Bí:',
+      title: 'Ổ Rắn Lười Của Tần Nhi',
+      text: '✨ Ghé thăm Ổ Rắn Lười Của Tần Nhi — Bộ sưu tập nhân vật AI Chatbot & Góc Huyền Bí:',
       url: siteUrl,
     });
     if (outcome === 'copied') {
       triggerShareToast('✨ Đã sao chép liên kết trang web!');
     } else if (outcome === 'shared') {
-      triggerShareToast('✨ Đã chia sẻ Ngôi Nhà Nhỏ Của Tần Nhi!');
+      triggerShareToast('✨ Đã chia sẻ Ổ Rắn Lười Của Tần Nhi!');
     }
     unlockAvatarFrame(
       'kim-lien-pho-do',
-      'Cậu vừa chia sẻ Ngôi Nhà Nhỏ Của Tần Nhi — mở khóa Khung Ảnh Kim Liên & Phổ Độ!',
+      'Cậu vừa chia sẻ Ổ Rắn Lười Của Tần Nhi — mở khóa Khung Ảnh Kim Liên & Phổ Độ!',
       { showModal: true }
     );
   };
@@ -1699,7 +1699,7 @@ function AppContent() {
 
   useEffect(() => {
     if (!hasEntered || typeof document === 'undefined') return;
-    originalTitleRef.current = document.title || 'Ngôi Nhà Nhỏ Của Tần Nhi';
+    originalTitleRef.current = document.title || 'Ổ Rắn Lười Của Tần Nhi';
 
     const scheduleIdleTimer = () => {
       if (idleWhisperTimerRef.current) {
@@ -1848,7 +1848,7 @@ function AppContent() {
           : '🌕 Mặt trăng đã đổi sắc Bạc Ánh Trăng...'
       );
     } else {
-      triggerShareToast('✨ Ánh sáng đã trở về sắc Vàng Gold truyền thống.');
+      triggerShareToast('✨ Ánh sáng đã trở về sắc màu chủ đạo.');
     }
   };
 
@@ -1910,7 +1910,7 @@ function AppContent() {
     <div
       data-site-theme={activeTheme.id}
       data-form-variant={activeTheme.formVariant ?? 'default'}
-      className={`min-h-screen w-full max-w-full overflow-x-clip bg-[#0B0B0F] text-[#F5EFE0] relative selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB] transition-colors duration-500 ${
+      className={`min-h-screen w-full max-w-full overflow-x-clip bg-[#07060B] text-[#F4F0FA] relative selection:bg-[#9E83C7]/30 selection:text-[#EBE5F6] transition-colors duration-500 ${
         isMoonlightSilverMode ? 'moonlight-silver-mode' : ''
       }`}
     >
@@ -2011,14 +2011,14 @@ function AppContent() {
               <button
                 type="button"
                 onClick={handleHeaderCatClick}
-                aria-label="Chạm vào chú mèo đen để nhận lời chào"
-                title="Meow~ Chạm vào mình đi!"
-                className="relative p-0.5 rounded-xl hover:bg-[#D4AF37]/10 active:scale-95 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] shrink-0"
+                aria-label="Chạm vào biểu tượng Ổ Rắn Lười để nhận lời chào"
+                title="Chạm vào mình đi~"
+                className="relative p-0.5 rounded-full hover:bg-[#D4AF37]/10 active:scale-95 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] shrink-0"
               >
                 <BlackCatMascot
                   size={32}
                   variant="badge"
-                  className="shrink-0 drop-shadow-[0_0_10px_rgba(212,175,55,0.4)]"
+                  className="shrink-0 drop-shadow-[0_0_10px_rgba(158,131,199,0.4)]"
                 />
               </button>
 
@@ -2028,7 +2028,7 @@ function AppContent() {
                 className="min-w-0 flex-1 sm:flex-initial focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] rounded-lg py-0.5 sm:py-1"
               >
                 <span className="font-display text-[16px] sm:text-xl lg:text-2xl font-semibold tracking-tight leading-tight gold-shimmer-text block sm:inline break-words">
-                  Ngôi Nhà Nhỏ Của{' '}
+                  Ổ Rắn Lười Của{' '}
                   <span
                     onPointerDown={(e) => startSignatureHold('header', e)}
                     onPointerMove={moveSignatureHold}
@@ -2723,13 +2723,13 @@ function AppContent() {
               <BlackCatMascot size={82} variant="hero" className="mb-4 opacity-90" />
               <h3 className="font-display text-2xl font-semibold text-[#F3E5AB]">
                 {CHARACTERS.length === 0
-                  ? 'Ngôi nhà nhỏ hiện chưa có nhân vật nào'
+                  ? 'Ổ Rắn Lười hiện chưa có nhân vật nào'
                   : 'Chưa tìm thấy nhân vật phù hợp'}
               </h3>
               <p className="mt-2 text-sm text-[#B8B0A0] max-w-md">
                 {CHARACTERS.length === 0
-                  ? 'Chú mèo nhỏ đang dọn sẵn chỗ ngồi ấm áp, chờ bạn thêm những nhân vật đầu tiên vào danh sách.'
-                  : 'Chú mèo nhỏ đã lùng sục khắp phòng trà nhưng chưa thấy ai khớp với từ khóa hoặc thể loại bạn đang chọn.'}
+                  ? 'Chốn nhỏ đang dọn sẵn chỗ ngồi êm ái, chờ bạn thêm những nhân vật đầu tiên vào danh sách.'
+                  : 'Chốn nhỏ đã tìm khắp các thẻ hồ sơ nhưng chưa thấy ai khớp với từ khóa hoặc thể loại bạn đang chọn.'}
               </p>
               {CHARACTERS.length > 0 && (
                 <button
@@ -2754,7 +2754,7 @@ function AppContent() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-3">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#8E877A]">
               <p className="text-[#B8B0A0]">
-                Ngôi Nhà Nhỏ Của{' '}
+                Ổ Rắn Lười Của{' '}
                 <span
                   role="button"
                   tabIndex={0}
@@ -2861,7 +2861,7 @@ function AppContent() {
                 aria-label="Bấm đúp để bật hoặc tắt chế độ Bạc Ánh Trăng"
                 title={
                   isMoonlightSilverMode
-                    ? 'Đang ở chế độ Bạc Ánh Trăng · Bấm đúp để trở về Vàng Gold'
+                    ? 'Đang ở chế độ Bạc Ánh Trăng · Bấm đúp để trở về màu chủ đạo'
                     : 'Bấm đúp để đánh thức sắc Bạc Ánh Trăng'
                 }
                 style={{ touchAction: 'manipulation' }}
@@ -2920,7 +2920,7 @@ function AppContent() {
                     transition={{ duration: 0.18 }}
                     className="max-w-[230px] rounded-xl bg-[#121218] border border-[#D4AF37]/45 px-3.5 py-2.5 text-xs text-[#F3E5AB] shadow-lg"
                   >
-                    Meow~ Chào mừng bạn ghé thăm Ngôi Nhà Nhỏ Của Tần Nhi.
+                    Chào mừng bạn ghé thăm Ổ Rắn Lười Của Tần Nhi~
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -2929,7 +2929,7 @@ function AppContent() {
                 aria-label="Trình phát nhạc nền"
                 className="flex items-center gap-2.5 sm:gap-3 rounded-2xl bg-[#121218]/95 backdrop-blur-md border border-[#D4AF37]/45 px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.7),0_0_20px_rgba(212,175,55,0.12)]"
               >
-                {/* Mèo đen đồng hành */}
+                {/* Linh vật đồng hành */}
                 <button
                   type="button"
                   onClick={() => {
@@ -2937,8 +2937,8 @@ function AppContent() {
                     playSoftTap('music');
                     setCatGreetingOpen((prev) => !prev);
                   }}
-                  aria-label="Chú mèo đen đồng hành"
-                  title="Chú mèo đen đồng hành"
+                  aria-label="Linh vật đồng hành Ổ Rắn Lười"
+                  title="Linh vật đồng hành Ổ Rắn Lười"
                   className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#0B0B0F] border border-[#D4AF37]/35 hover:border-[#F3E5AB] flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                 >
                   <BlackCatMascot size={34} variant="companion" />

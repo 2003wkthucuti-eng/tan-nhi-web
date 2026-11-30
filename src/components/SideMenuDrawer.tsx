@@ -129,7 +129,7 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
           transition={{ duration: 0.22 }}
           role="dialog"
           aria-modal="true"
-          aria-label="Menu chức năng Ngôi Nhà Nhỏ"
+          aria-label="Menu chức năng Ổ Rắn Lười"
           className="fixed inset-0 z-[65] flex"
         >
           {/* Lớp nền mờ bên ngoài: chạm/bấm vào là tự thu gọn menu */}
@@ -181,7 +181,7 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
                 />
                 <div className="min-w-0">
                   <p className="font-display text-base sm:text-lg font-semibold text-[#F3E5AB] leading-tight truncate">
-                    Ngôi Nhà Nhỏ
+                    Ổ Rắn Lười
                   </p>
                   <p className="text-[11px] text-[#B8B0A0] truncate">
                     {activeTheme.name}

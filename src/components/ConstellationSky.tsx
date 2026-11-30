@@ -28,7 +28,7 @@ const STAR_BLESSINGS: string[] = [
   '“Lời chúc phúc của sao đêm: Mọi mỏi mệt ban ngày sẽ hóa thành bụi sáng dịu dàng, để lại cho trái tim bạn một giấc mơ thật bình yên.”',
   '“Khi 5 ngôi sao cùng bừng sáng, vận may và những cuộc gặp gỡ dịu dàng nhất đang lặng lẽ tìm đường đến bên bạn.”',
   '“Giữa muôn vàn tinh tú xa xôi, ánh mắt tinh tế của bạn đã đánh thức cả một chòm sao. Chúc bạn đêm nay được yêu thương thật trọn vẹn.”',
-  '“Sao đêm nhắn gửi: Dù câu chuyện ngoài kia có vội vã đến đâu, ngôi nhà nhỏ này luôn giữ lại một góc trời lấp lánh dành riêng cho bạn.”',
+  '“Sao đêm nhắn gửi: Dù câu chuyện ngoài kia có vội vã đến đâu, Ổ Rắn Lười này luôn giữ lại một góc trời lấp lánh dành riêng cho bạn.”',
 ];
 
 interface ConstellationSkyProps {

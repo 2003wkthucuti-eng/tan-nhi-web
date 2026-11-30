@@ -3536,7 +3536,7 @@ export function getCharacterStoryProfile(character: CharacterItem): CharacterSto
   const backstory =
     character.backstory?.trim() ||
     mapped?.backstory ||
-    `${primaryName} mang trong mình dấu ấn của những sắc thái ${tagLine}. Giữa ánh đèn mờ ấm áp của Ngôi Nhà Nhỏ, câu chuyện giữa bạn và ${primaryName} bắt đầu từ một khoảnh khắc tình cờ nhưng đầy dư âm cảm xúc.`;
+    `${primaryName} mang trong mình dấu ấn của những sắc thái ${tagLine}. Giữa ánh đèn mờ ấm áp của Ổ Rắn Lười, câu chuyện giữa bạn và ${primaryName} bắt đầu từ một khoảnh khắc tình cờ nhưng đầy dư âm cảm xúc.`;
 
   const firstMessage =
     character.firstMessage?.trim() ||

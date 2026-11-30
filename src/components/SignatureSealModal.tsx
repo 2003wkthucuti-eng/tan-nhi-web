@@ -121,7 +121,7 @@ export const SignatureSealModal: React.FC<SignatureSealModalProps> = ({
                   <p className="text-xs sm:text-[13.5px] text-[#EDE6D6] leading-[1.82] whitespace-pre-line italic">
                     {`“Tái bút dành riêng cho người đã kiên nhẫn đặt tay giữ lâu trên cái tên Tần Nhi:
 
-Không phải ai cũng dừng lại đủ lâu để lắng nghe nhịp tim ẩn sau từng con chữ. Cảm ơn cậu vì đã trân trọng ngôi nhà nhỏ này, trân trọng từng nhân vật và cả những tâm tình lặng lẽ nhất của mình.
+Không phải ai cũng dừng lại đủ lâu để lắng nghe nhịp tim ẩn sau từng con chữ. Cảm ơn cậu vì đã trân trọng Ổ Rắn Lười này, trân trọng từng nhân vật và cả những tâm tình lặng lẽ nhất của mình.
 
 Từ khoảnh khắc con dấu này đóng xuống, cánh cửa phòng trà luôn mở sẵn dành cho cậu — vị tri kỷ dịu dàng của Tần Nhi.”`}
                   </p>

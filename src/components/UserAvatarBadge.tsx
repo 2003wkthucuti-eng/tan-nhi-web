@@ -9,7 +9,7 @@ export const DEFAULT_AVATAR_OPTIONS: Array<{
   id: DefaultAvatarIconId;
   label: string;
 }> = [
-  { id: 'black-cat', label: 'Mèo Đen' },
+  { id: 'black-cat', label: 'Biểu Tượng' },
   { id: 'crescent-moon', label: 'Trăng Khuyết' },
   { id: 'tarot-star', label: 'Sao Tarot' },
   { id: 'royal-crown', label: 'Vương Miện' },

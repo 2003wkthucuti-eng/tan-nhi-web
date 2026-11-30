@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Palette, X } from 'lucide-react';
 import { BlackCatMascot } from './BlackCatMascot';
+import { SerpentBorderFrame } from './SerpentBorderFrame';
 import { getThemeOriginFromEvent, useSiteTheme } from '../themes/siteThemes';
 import { playSoftTap } from '../utils/soundEffects';
 
@@ -64,9 +65,10 @@ export const ThemeSelectorButton: React.FC = () => {
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             role="dialog"
             aria-label="Danh sách Theme"
-            className="fixed right-3 top-[86px] sm:absolute sm:right-0 sm:top-full sm:mt-2 z-50 w-[min(248px,calc(100vw-1.5rem))] rounded-2xl bg-[#121218]/96 backdrop-blur-xl border border-[#D4AF37]/60 p-2.5 shadow-[0_18px_42px_rgba(0,0,0,0.88),0_0_24px_rgba(212,175,55,0.22)]"
+            className="has-serpent-frame fixed right-3 top-[86px] sm:absolute sm:right-0 sm:top-full sm:mt-2 z-50 w-[min(248px,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-[#121218]/96 backdrop-blur-xl border border-transparent p-3.5 shadow-[0_18px_42px_rgba(0,0,0,0.88),0_0_24px_rgba(212,175,55,0.22)]"
           >
-            <div className="flex items-center justify-between gap-1.5 pb-1.5 mb-2 border-b border-[#D4AF37]/20">
+            <SerpentBorderFrame variant="panel" />
+            <div className="relative z-10 flex items-center justify-between gap-1.5 pb-1.5 mb-2 border-b border-[#D4AF37]/20">
               <span className="text-[11px] font-semibold tracking-wide text-[#F3E5AB] pl-0.5">
                 Chọn Theme
               </span>

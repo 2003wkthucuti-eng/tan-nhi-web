@@ -5,6 +5,7 @@ import type { CharacterItem } from '../App';
 import { BlackCatMascot } from './BlackCatMascot';
 import { GoldenStardust } from './GoldenStardust';
 import { HolographicTiltCard } from './HolographicTiltCard';
+import { SerpentBorderFrame } from './SerpentBorderFrame';
 import { playDestinyChime, playSoftTap, playTarotSpreadChime } from '../utils/soundEffects';
 
 interface DestinyTarotModalProps {
@@ -164,12 +165,14 @@ export const DestinyTarotModal: React.FC<DestinyTarotModalProps> = ({
             exit={{ opacity: 0, scale: 0.95, y: 14 }}
             transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl my-auto rounded-[28px] border border-[#D4AF37]/55 shadow-[0_28px_90px_rgba(0,0,0,0.95),0_0_64px_rgba(212,175,55,0.2)] p-4 sm:p-8 overflow-hidden"
+            className="has-serpent-frame relative w-full max-w-4xl my-auto rounded-[28px] border border-transparent shadow-[0_28px_90px_rgba(0,0,0,0.95),0_0_64px_rgba(212,175,55,0.2)] p-5 sm:p-8 overflow-hidden"
             style={{
               background:
                 'radial-gradient(ellipse at 50% 48%, #1A1622 0%, #0C0B11 54%, #050508 100%)',
             }}
           >
+            <SerpentBorderFrame variant="modal" />
+
             {/* Ánh nến vàng ấm tỏa trên mặt bàn nhung đen huyền bí */}
             <div
               aria-hidden="true"
@@ -182,16 +185,6 @@ export const DestinyTarotModal: React.FC<DestinyTarotModalProps> = ({
 
             {/* Bụi sao nhẹ trên bàn bọc nhung */}
             <GoldenStardust className="z-0 opacity-60" />
-
-            {/* Đường viền mạ vàng bàn bọc nhung */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-2.5 sm:inset-4 rounded-2xl border border-[#D4AF37]/25"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-4 sm:inset-5 rounded-xl border border-[#D4AF37]/12"
-            />
 
             {/* Nút Đóng góc trên bên phải */}
             <button
@@ -263,13 +256,9 @@ export const DestinyTarotModal: React.FC<DestinyTarotModalProps> = ({
                       >
                         <HolographicTiltCard
                           maxTilt={10}
-                          className="w-full h-full rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#1A1826] via-[#0D0D15] to-[#171420] border border-[#D4AF37]/75 group-hover:border-[#FFF4C4] shadow-[0_14px_30px_rgba(0,0,0,0.82),0_0_18px_rgba(212,175,55,0.2)] group-hover:shadow-[0_22px_42px_rgba(0,0,0,0.9),0_0_34px_rgba(243,229,171,0.52)] flex flex-col items-center justify-between p-1.5 sm:p-3 transition-colors duration-200"
+                          serpentVariant="button"
+                          className="w-full h-full overflow-hidden rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#1A1826] via-[#0D0D15] to-[#171420] border border-transparent shadow-[0_14px_30px_rgba(0,0,0,0.82),0_0_18px_rgba(212,175,55,0.2)] group-hover:shadow-[0_22px_42px_rgba(0,0,0,0.9),0_0_34px_rgba(243,229,171,0.52)] flex flex-col items-center justify-between p-2 sm:p-3.5 transition-colors duration-200"
                         >
-                          {/* Viền mảnh trang trí mặt lưng Tarot */}
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-1 sm:inset-1.5 rounded-lg sm:rounded-xl border border-[#D4AF37]/40 group-hover:border-[#F3E5AB]/75 transition-colors"
-                          />
                           {/* Số La Mã & sao nhỏ trên đỉnh */}
                           <div className="relative z-10 flex items-center gap-0.5 sm:gap-1 text-[8px] sm:text-[11px] font-display tracking-widest text-[#D4AF37] group-hover:text-[#F3E5AB]">
                             <span>✦</span>
@@ -388,7 +377,8 @@ export const DestinyTarotModal: React.FC<DestinyTarotModalProps> = ({
                   <div className="relative z-10 max-w-[350px] sm:max-w-[376px] mx-auto">
                     <HolographicTiltCard
                       maxTilt={7}
-                      className="destiny-card-glow shimmer-card-border bg-[#121218]/96 border-2 border-[#F3E5AB]/85 rounded-2xl p-4 sm:p-5 flex flex-col"
+                      serpentVariant="card"
+                      className="destiny-card-glow shimmer-card-border overflow-hidden bg-[#121218]/96 border border-transparent rounded-2xl p-4 sm:p-6 flex flex-col"
                     >
                       {/* Huy hiệu lá bài Tarot trên cùng */}
                       <div className="relative z-10 flex items-center justify-between gap-2 mb-3">

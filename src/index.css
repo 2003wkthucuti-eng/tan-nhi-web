@@ -554,8 +554,8 @@ html[data-site-theme] ::-webkit-scrollbar-thumb:hover {
   border-radius: inherit;
   pointer-events: none;
   background:
-    linear-gradient(90deg, transparent 8%, rgba(235, 229, 246, 0.42) 38%, rgba(158, 211, 189, 0.48) 52%, rgba(158, 131, 199, 0.42) 66%, transparent 92%) top center / 100% 1.5px no-repeat,
-    radial-gradient(circle at 12px 12px, rgba(158, 211, 189, 0.45) 0 1.5px, transparent 2px) top left / 24px 24px no-repeat;
+    radial-gradient(ellipse 75% 24% at 50% 0%, rgba(235, 229, 246, 0.1), transparent 72%),
+    radial-gradient(ellipse 65% 24% at 50% 100%, rgba(158, 211, 189, 0.08), transparent 72%);
 }
 
 [data-site-theme="classic-gold"] .shimmer-card-border .aspect-square {
@@ -2940,6 +2940,37 @@ html[data-site-theme] ::-webkit-scrollbar-thumb:hover {
     transform: none;
   }
 }
+
+/* ============================================================================
+   HÀI HÒA KHUNG VIỀN THÂN RẮN UỐN LƯỢN TRÊN MỌI THEME & MỌI MÀN HÌNH
+   ============================================================================ */
+[data-site-theme] .has-serpent-frame.has-serpent-frame,
+[data-site-theme] button.has-serpent-frame.has-serpent-frame,
+[data-site-theme] a.has-serpent-frame.has-serpent-frame {
+  border-radius: 0.45rem;
+  border-width: 1px;
+  border-color: transparent;
+  outline: none;
+  outline-offset: 0;
+}
+
+[data-site-theme] button.has-serpent-frame.has-serpent-frame {
+  border-radius: 0.35rem;
+}
+
+[data-site-theme] .has-serpent-frame.shimmer-card-border::before {
+  inset: 6px;
+  border-radius: 0.3rem;
+}
+
+[data-site-theme] .has-serpent-frame .serpent-border-overlay {
+  border-radius: 0 !important;
+}
+
+[data-site-theme] .has-serpent-frame.destiny-card-glow {
+  border-color: transparent !important;
+}
+
 
 
 

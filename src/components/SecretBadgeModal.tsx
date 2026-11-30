@@ -77,12 +77,9 @@ export const SecretBadgeModal: React.FC<SecretBadgeModalProps> = ({
           >
             <HolographicTiltCard
               maxTilt={7}
-              className="destiny-card-glow rounded-[28px] bg-gradient-to-b from-[#1A1722] via-[#0D0C12] to-[#15121B] border-2 border-[#F3E5AB]/85 shadow-[0_28px_80px_rgba(0,0,0,0.94),0_0_56px_rgba(212,175,55,0.38)] p-6 sm:p-8 text-center"
+              serpentVariant="modal"
+              className="destiny-card-glow overflow-hidden rounded-[28px] bg-gradient-to-b from-[#1A1722] via-[#0D0C12] to-[#15121B] border border-transparent shadow-[0_28px_80px_rgba(0,0,0,0.94),0_0_56px_rgba(212,175,55,0.38)] p-6 sm:p-8 text-center"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-2.5 rounded-[22px] border border-[#D4AF37]/40"
-              />
 
               <button
                 type="button"

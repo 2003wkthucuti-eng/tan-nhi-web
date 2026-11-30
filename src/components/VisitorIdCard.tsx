@@ -4,6 +4,7 @@ import { AVATAR_FRAME_MAP } from '../data/avatarFrames';
 import { useSiteTheme, type SiteThemeId } from '../themes/siteThemes';
 import type { AvatarFrameId, DefaultAvatarIconId } from '../types/user';
 import { BlackCatMascot } from './BlackCatMascot';
+import { SerpentBorderFrame } from './SerpentBorderFrame';
 import { SessionFootprintBar, type SessionFootprintStats } from './SessionFootprintBar';
 import { AvatarFrameInlineTag, UserAvatarBadge } from './UserAvatarBadge';
 
@@ -220,8 +221,10 @@ export const VisitorIdCard: React.FC<VisitorIdCardProps> = ({
   return (
     <article
       aria-label={`Thẻ Căn Cước Khách Thăm của ${cleanName}`}
-      className="shimmer-card-border relative w-full overflow-hidden rounded-[24px] bg-[#121218]/96 border border-[#D4AF37]/65 shadow-[0_18px_46px_rgba(0,0,0,0.84),0_0_26px_rgba(212,175,55,0.2)] p-4 sm:p-5 text-left"
+      className="has-serpent-frame shimmer-card-border relative w-full overflow-hidden rounded-[24px] bg-[#121218]/96 border border-transparent shadow-[0_18px_46px_rgba(0,0,0,0.84),0_0_26px_rgba(212,175,55,0.2)] p-5 sm:p-6 text-left"
     >
+      <SerpentBorderFrame variant="card" />
+
       {/* Ảnh nền theme mờ nhẹ bên trong thẻ thành viên */}
       {activeTheme.bgImageUrl && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
@@ -240,12 +243,6 @@ export const VisitorIdCard: React.FC<VisitorIdCardProps> = ({
           />
         </div>
       )}
-
-      {/* Khung viền trang trí bên trong */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-2 rounded-[16px] border border-[#D4AF37]/20"
-      />
 
       <div className="relative z-10 space-y-3.5">
         {/* Header của Thẻ Căn Cước */}

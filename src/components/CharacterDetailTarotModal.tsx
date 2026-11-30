@@ -243,17 +243,10 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
           >
             <HolographicTiltCard
               disableTilt
-              className="rounded-[26px] sm:rounded-[28px] bg-gradient-to-b from-[#171620] via-[#0D0D14] to-[#14121B] border-2 border-[#D4AF37]/80 shadow-[0_26px_80px_rgba(0,0,0,0.92),0_0_48px_rgba(212,175,55,0.28)] p-4 sm:p-6 max-h-[88vh] overflow-y-auto scroll-smooth"
+              serpentVariant="modal"
+              className="overflow-hidden rounded-[26px] sm:rounded-[28px] bg-gradient-to-b from-[#171620] via-[#0D0D14] to-[#14121B] border border-transparent shadow-[0_26px_80px_rgba(0,0,0,0.92),0_0_48px_rgba(212,175,55,0.28)]"
             >
-              {/* Khung viền hoa văn Tarot chạm trổ ánh kim bên trong */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-2 rounded-[20px] sm:rounded-[22px] border border-[#F3E5AB]/30"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-3.5 rounded-[14px] sm:rounded-[16px] border border-[#D4AF37]/15"
-              />
+              <div className="max-h-[88vh] overflow-y-auto scroll-smooth p-5 sm:p-7">
 
               {/* Thanh đầu lá bài Tarot: Nút quay lại (nếu mở từ Tarot) · Tiêu đề · Nút đóng */}
               <div className="relative z-20 flex items-center justify-between gap-2 pb-3.5">
@@ -776,8 +769,9 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
                 className="relative z-10 mt-5 pt-2 border-t border-[#D4AF37]/15 flex items-center justify-center gap-2 text-[10px] tracking-[0.2em] text-[#D4AF37]/75"
               >
                 <span>✧</span>
-                <span>NGÔI NHÀ NHỎ</span>
+                <span>Ổ RẮN LƯỜI</span>
                 <span>✧</span>
+              </div>
               </div>
             </HolographicTiltCard>
           </motion.div>

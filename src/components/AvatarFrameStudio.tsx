@@ -617,18 +617,15 @@ export const AvatarFrameStudioModal: React.FC<AvatarFrameStudioModalProps> = ({
           >
             <HolographicTiltCard
               disableTilt
-              className="rounded-[26px] bg-gradient-to-b from-[#181521] via-[#0C0B11] to-[#14111A] border-2 border-[#D4AF37]/80 shadow-[0_28px_84px_rgba(0,0,0,0.95),0_0_52px_rgba(212,175,55,0.28)] p-4 sm:p-6 max-h-[90vh] overflow-y-auto"
+              serpentVariant="modal"
+              className="overflow-hidden rounded-[26px] bg-gradient-to-b from-[#181521] via-[#0C0B11] to-[#14111A] border border-transparent shadow-[0_28px_84px_rgba(0,0,0,0.95),0_0_52px_rgba(212,175,55,0.28)]"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#F3E5AB]/25"
-              />
-
+              <div className="relative max-h-[90vh] overflow-y-auto p-5 sm:p-7">
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label="Đóng Phòng Chọn Khung Ảnh Đại Diện"
-                className="absolute top-4 right-4 z-30 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0B0F]/90 border border-[#D4AF37]/50 text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/20 active:scale-95 transition-all cursor-pointer"
+                className="absolute top-4.5 right-4.5 z-30 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0B0F]/90 border border-[#D4AF37]/50 text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/20 active:scale-95 transition-all cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -658,6 +655,7 @@ export const AvatarFrameStudioModal: React.FC<AvatarFrameStudioModalProps> = ({
                     <span>Hoàn tất</span>
                   </button>
                 </div>
+              </div>
               </div>
             </HolographicTiltCard>
           </motion.div>

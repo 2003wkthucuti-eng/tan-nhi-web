@@ -5,6 +5,7 @@ import type { CharacterItem } from '../App';
 import { useSiteTheme } from '../themes/siteThemes';
 import { playSoftTap, playTarotSpreadChime } from '../utils/soundEffects';
 import { BlackCatMascot } from './BlackCatMascot';
+import { SerpentBorderFrame } from './SerpentBorderFrame';
 
 interface WhisperMailboxModalProps {
   isOpen: boolean;
@@ -180,18 +181,16 @@ export const WhisperMailboxModal: React.FC<WhisperMailboxModalProps> = ({
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl my-auto rounded-[24px] bg-gradient-to-b from-[#171620] via-[#0E0E15] to-[#13111A] border border-[#D4AF37]/65 shadow-[0_24px_70px_rgba(0,0,0,0.92),0_0_40px_rgba(212,175,55,0.22)] p-4 sm:p-6 max-h-[90vh] overflow-y-auto"
+            className="has-serpent-frame relative w-full max-w-2xl my-auto overflow-hidden rounded-[24px] bg-gradient-to-b from-[#171620] via-[#0E0E15] to-[#13111A] border border-transparent shadow-[0_24px_70px_rgba(0,0,0,0.92),0_0_40px_rgba(212,175,55,0.22)]"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-2 rounded-[18px] border border-[#D4AF37]/20"
-            />
+            <SerpentBorderFrame variant="modal" />
 
+            <div className="relative max-h-[90vh] overflow-y-auto p-5 sm:p-7">
             <button
               type="button"
               onClick={handleClose}
               aria-label="Đóng Hộp Thư Thì Thầm"
-              className="absolute top-3.5 right-3.5 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0B0F]/90 border border-[#D4AF37]/45 text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/20 transition-colors cursor-pointer"
+              className="absolute top-4 right-4 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0B0F]/90 border border-[#D4AF37]/45 text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/20 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -379,6 +378,7 @@ export const WhisperMailboxModal: React.FC<WhisperMailboxModalProps> = ({
               >
                 Đóng hộp thư
               </button>
+            </div>
             </div>
           </motion.div>
         </motion.div>

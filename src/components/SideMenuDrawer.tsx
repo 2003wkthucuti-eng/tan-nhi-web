@@ -22,6 +22,7 @@ import { getThemeOriginFromEvent, useSiteTheme } from '../themes/siteThemes';
 import type { AvatarFrameId, DefaultAvatarIconId, UserProfile } from '../types/user';
 import { playSoftTap } from '../utils/soundEffects';
 import { BlackCatMascot } from './BlackCatMascot';
+import { SerpentBorderFrame } from './SerpentBorderFrame';
 import { SessionFootprintBar, type SessionFootprintStats } from './SessionFootprintBar';
 import { UserAvatarBadge } from './UserAvatarBadge';
 
@@ -147,8 +148,9 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
             exit={{ x: '-102%' }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative z-10 m-1.5 sm:m-2.5 w-[min(344px,calc(100vw-0.75rem))] sm:w-[374px] h-[calc(100%-0.75rem)] sm:h-[calc(100%-1.25rem)] rounded-[24px] bg-[#121218]/96 border border-[#D4AF37]/65 shadow-[0_24px_70px_rgba(0,0,0,0.92),0_0_36px_rgba(212,175,55,0.22)] flex flex-col overflow-hidden"
+            className="has-serpent-frame relative z-10 m-1.5 sm:m-2.5 w-[min(344px,calc(100vw-0.75rem))] sm:w-[374px] h-[calc(100%-0.75rem)] sm:h-[calc(100%-1.25rem)] rounded-[24px] bg-[#121218]/96 border border-transparent shadow-[0_24px_70px_rgba(0,0,0,0.92),0_0_36px_rgba(212,175,55,0.22)] flex flex-col overflow-hidden"
           >
+            <SerpentBorderFrame variant="drawer" />
             {/* Ảnh nền theme mờ nhẹ trong ngăn kéo */}
             {activeTheme.bgImageUrl && (
               <div
@@ -172,7 +174,7 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
             )}
 
             {/* Header của ngăn kéo */}
-            <div className="relative z-10 px-4 py-3.5 border-b border-[#D4AF37]/25 flex items-center justify-between gap-2.5 shrink-0">
+            <div className="relative z-10 px-5 py-4 border-b border-[#D4AF37]/25 flex items-center justify-between gap-2.5 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
                 <BlackCatMascot
                   size={34}
@@ -200,7 +202,7 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
             </div>
 
             {/* Nội dung cuộn bên trong ngăn kéo */}
-            <div className="relative z-10 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-3.5 sm:p-4 space-y-3.5">
+            <div className="relative z-10 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-4 sm:p-5 space-y-3.5">
               {/* 1. Hồ sơ & Avatar / Khung Ảnh Đại Diện */}
               <section
                 aria-label="Hồ sơ và Khung Ảnh Đại Diện"

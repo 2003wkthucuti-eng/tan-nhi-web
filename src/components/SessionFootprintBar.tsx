@@ -1,6 +1,7 @@
 import React from 'react';
 import { Award, Compass, Palette, Users } from 'lucide-react';
 import { useSiteTheme } from '../themes/siteThemes';
+import { SerpentBorderFrame } from './SerpentBorderFrame';
 
 export interface SessionFootprintStats {
   viewedCharactersCount: number;
@@ -66,13 +67,14 @@ export const SessionFootprintBar: React.FC<SessionFootprintBarProps> = ({
   return (
     <section
       aria-label="Nhật Ký Dấu Chân trong phiên"
-      className={`${
+      className={`has-serpent-frame relative overflow-hidden ${
         isCard
-          ? 'rounded-xl bg-[#0B0B0F]/75 border border-[#D4AF37]/30 p-3'
-          : 'rounded-2xl bg-[#0B0B0F]/75 border border-[#D4AF37]/30 p-3'
+          ? 'rounded-xl bg-[#0B0B0F]/75 border border-transparent p-3.5 sm:p-4'
+          : 'rounded-2xl bg-[#0B0B0F]/75 border border-transparent p-3.5 sm:p-4'
       } space-y-2.5 min-w-0 ${className}`}
     >
-      <div className="flex items-center justify-between gap-2">
+      <SerpentBorderFrame variant="panel" />
+      <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 text-[10px] font-medium tracking-widest uppercase text-[#D4AF37] truncate">
           <Compass className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span className="truncate">Nhật Ký Dấu Chân</span>

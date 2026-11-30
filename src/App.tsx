@@ -45,6 +45,7 @@ import { SecretBadgeModal } from './components/SecretBadgeModal';
 import { SecretDiaryAndBadgesModal } from './components/SecretDiaryAndBadgesModal';
 import { SecretRoomModal } from './components/SecretRoomModal';
 import type { SessionFootprintStats } from './components/SessionFootprintBar';
+import { SerpentBorderFrame } from './components/SerpentBorderFrame';
 import { SideMenuDrawer } from './components/SideMenuDrawer';
 import { SignatureSealModal } from './components/SignatureSealModal';
 import { SoulmateCornerModal } from './components/SoulmateCornerModal';
@@ -2096,10 +2097,11 @@ function AppContent() {
                 type="button"
                 onClick={handleOpenMysticCorner}
                 aria-label="Mở Mini Game"
-                className="shimmer-gold-btn inline-flex items-center justify-center gap-1.5 min-h-[36px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 rounded-xl border border-[#D4AF37]/75 bg-gradient-to-r from-[#19150A] via-[#271F0A] to-[#19150A] text-[11px] sm:text-xs font-semibold text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.2)] hover:border-[#FFF4C4] hover:shadow-[0_0_24px_rgba(212,175,55,0.38)] active:scale-95 transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
+                className="has-serpent-frame shimmer-gold-btn relative overflow-hidden inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[42px] px-3.5 sm:px-4.5 py-2 rounded-xl border border-transparent bg-gradient-to-r from-[#19150A] via-[#271F0A] to-[#19150A] text-[11px] sm:text-xs font-semibold text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.2)] hover:shadow-[0_0_24px_rgba(212,175,55,0.38)] active:scale-95 transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
               >
-                <Gamepad2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
-                <span>Mini Game</span>
+                <SerpentBorderFrame variant="button" />
+                <Gamepad2 className="relative z-10 w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                <span className="relative z-10">Mini Game</span>
               </button>
 
               <button
@@ -2110,14 +2112,15 @@ function AppContent() {
                 }}
                 aria-label={userProfile ? `Hồ sơ của ${userProfile.displayName}` : 'Login User'}
                 title={userProfile ? 'Chỉnh sửa hồ sơ người dùng' : 'Đăng nhập / Tạo hồ sơ người dùng'}
-                className={`inline-flex items-center justify-center gap-1.5 min-h-[36px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 rounded-xl border text-[11px] sm:text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+                className={`has-serpent-frame relative overflow-hidden inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[42px] px-3.5 sm:px-4.5 py-2 rounded-xl border border-transparent text-[11px] sm:text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
                   userProfile
-                    ? 'bg-[#17140E] border-[#D4AF37]/65 text-[#F3E5AB] hover:border-[#F3E5AB] shadow-[0_0_14px_rgba(212,175,55,0.16)]'
-                    : 'bg-[#121218] border-[#D4AF37]/45 text-[#F3E5AB] hover:bg-[#D4AF37]/15 hover:border-[#D4AF37]'
+                    ? 'bg-[#17140E] text-[#F3E5AB] shadow-[0_0_14px_rgba(212,175,55,0.16)]'
+                    : 'bg-[#121218] text-[#F3E5AB] hover:bg-[#D4AF37]/15'
                 }`}
               >
+                <SerpentBorderFrame variant="button" />
                 {userProfile ? (
-                  <>
+                  <span className="relative z-10 inline-flex items-center gap-1.5 min-w-0">
                     <UserAvatarBadge
                       avatarUrl={userProfile.avatarUrl}
                       avatarIcon={userProfile.avatarIcon}
@@ -2128,12 +2131,12 @@ function AppContent() {
                     <span className="max-w-[82px] sm:max-w-[120px] truncate">
                       {userProfile.displayName}
                     </span>
-                  </>
+                  </span>
                 ) : (
-                  <>
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
                     <User className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
                     <span>Login User</span>
-                  </>
+                  </span>
                 )}
               </button>
             </div>
@@ -2159,8 +2162,9 @@ function AppContent() {
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 aria-label="Thông báo Khung Giờ Ma Thuật"
-                className="mb-5 sm:mb-6 rounded-2xl bg-[#110F18]/88 backdrop-blur-md border border-[#D4AF37]/45 px-3.5 py-2.5 sm:px-5 sm:py-3 shadow-[0_8px_28px_rgba(0,0,0,0.6),0_0_24px_rgba(212,175,55,0.16)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                className="has-serpent-frame relative overflow-hidden mb-5 sm:mb-6 rounded-2xl bg-[#110F18]/88 backdrop-blur-md border border-transparent px-4 py-3.5 sm:px-6 sm:py-4 shadow-[0_8px_28px_rgba(0,0,0,0.6),0_0_24px_rgba(212,175,55,0.16)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
               >
+                <SerpentBorderFrame variant="panel" />
                 <p className="text-xs sm:text-[13px] text-[#F3E5AB] leading-relaxed italic">
                   🌙 Đã quá nửa đêm rồi, sao bạn vẫn chưa ngủ? Những tâm hồn ở đây vẫn đang thức chờ bạn...
                 </p>
@@ -2419,8 +2423,9 @@ function AppContent() {
               <div
                 role="group"
                 aria-label="Tất cả thể loại"
-                className="p-3 rounded-xl bg-[#121218]/90 border border-[#D4AF37]/25 flex flex-wrap items-center gap-1.5"
+                className="has-serpent-frame relative overflow-hidden p-4 sm:p-4.5 rounded-xl bg-[#121218]/90 border border-transparent flex flex-wrap items-center gap-1.5"
               >
+                <SerpentBorderFrame variant="panel" />
                 {GENRE_FILTERS.map((genre) => {
                   const isActive = selectedGenre === genre;
                   return (
@@ -2478,11 +2483,12 @@ function AppContent() {
                     >
                       <HolographicTiltCard
                         maxTilt={6.5}
+                        serpentVariant="card"
                         onClick={() => {
                           playSoftTap('card');
                           openCharacterProfileModal(char);
                         }}
-                        className="shimmer-card-border group h-full min-w-0 w-full overflow-hidden bg-[#121218]/92 backdrop-blur-sm border border-[#D4AF37]/25 hover:border-[#D4AF37]/70 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 lg:p-5 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_0_32px_-6px_rgba(212,175,55,0.32)] cursor-pointer"
+                        className="shimmer-card-border group h-full min-w-0 w-full overflow-hidden bg-[#121218]/92 backdrop-blur-sm border border-transparent rounded-xl sm:rounded-2xl p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_0_32px_-6px_rgba(212,175,55,0.32)] cursor-pointer"
                       >
                     <div>
                       {/* 1. Ảnh đại diện vuông bo góc tinh tế trên cùng */}
@@ -2656,7 +2662,9 @@ function AppContent() {
                   aria-label="Phân trang danh sách nhân vật"
                   className="mt-8 sm:mt-10 flex flex-col items-center gap-3"
                 >
-                  <div className="inline-flex max-w-full overflow-x-auto no-scrollbar items-center gap-1 sm:gap-2 p-1.5 rounded-2xl bg-[#121218]/92 border border-[#D4AF37]/25 shadow-[0_6px_24px_rgba(0,0,0,0.45)]">
+                  <div className="has-serpent-frame relative inline-flex max-w-full overflow-hidden rounded-2xl bg-[#121218]/92 border border-transparent shadow-[0_6px_24px_rgba(0,0,0,0.45)]">
+                    <SerpentBorderFrame variant="panel" />
+                    <div className="relative z-10 inline-flex max-w-full overflow-x-auto no-scrollbar items-center gap-1 sm:gap-2 p-2.5 sm:p-3">
                     <button
                       type="button"
                       onClick={() => handlePageChange(safeCurrentPage - 1)}
@@ -2707,6 +2715,7 @@ function AppContent() {
                       <span className="hidden sm:inline mr-1 whitespace-nowrap">Trang sau</span>
                       <ChevronRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </button>
+                    </div>
                   </div>
 
                   <p className="text-xs text-[#B8B0A0] tabular-nums">
@@ -2719,7 +2728,8 @@ function AppContent() {
             </>
           ) : (
             /* Trạng thái trống hoặc không tìm thấy nhân vật */
-            <section className="py-16 px-6 rounded-2xl bg-[#121218] border border-[#D4AF37]/20 text-center flex flex-col items-center">
+            <section className="has-serpent-frame relative overflow-hidden py-16 px-7 sm:px-10 rounded-2xl bg-[#121218] border border-transparent text-center flex flex-col items-center">
+              <SerpentBorderFrame variant="card" />
               <BlackCatMascot size={82} variant="hero" className="mb-4 opacity-90" />
               <h3 className="font-display text-2xl font-semibold text-[#F3E5AB]">
                 {CHARACTERS.length === 0
@@ -2927,8 +2937,9 @@ function AppContent() {
 
               <aside
                 aria-label="Trình phát nhạc nền"
-                className="flex items-center gap-2.5 sm:gap-3 rounded-2xl bg-[#121218]/95 backdrop-blur-md border border-[#D4AF37]/45 px-2.5 py-2 sm:px-3.5 sm:py-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.7),0_0_20px_rgba(212,175,55,0.12)]"
+                className="has-serpent-frame relative overflow-hidden flex items-center gap-2.5 sm:gap-3 rounded-2xl bg-[#121218]/95 backdrop-blur-md border border-transparent px-3.5 py-3 sm:px-4.5 sm:py-3.5 shadow-[0_10px_30px_rgba(0,0,0,0.7),0_0_20px_rgba(212,175,55,0.12)]"
               >
+                <SerpentBorderFrame variant="panel" />
                 {/* Linh vật đồng hành */}
                 <button
                   type="button"
@@ -3187,8 +3198,9 @@ function AppContent() {
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="fixed bottom-24 sm:bottom-8 left-1/2 -translate-x-1/2 z-[60] pointer-events-none w-max max-w-[calc(100vw-2rem)]"
           >
-            <div className="px-4 py-2.5 rounded-2xl bg-[#121218]/95 backdrop-blur-md border border-[#D4AF37]/80 text-xs sm:text-sm font-medium text-[#F3E5AB] shadow-[0_14px_36px_rgba(0,0,0,0.88),0_0_24px_rgba(212,175,55,0.3)] text-center leading-snug break-words">
-              {shareToast}
+            <div className="has-serpent-frame relative overflow-hidden px-5 py-3 rounded-2xl bg-[#121218]/95 backdrop-blur-md border border-transparent text-xs sm:text-sm font-medium text-[#F3E5AB] shadow-[0_14px_36px_rgba(0,0,0,0.88),0_0_24px_rgba(212,175,55,0.3)] text-center leading-snug break-words">
+              <SerpentBorderFrame variant="button" />
+              <span className="relative z-10">{shareToast}</span>
             </div>
           </motion.div>
         )}

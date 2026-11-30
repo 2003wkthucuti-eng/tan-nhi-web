@@ -103,18 +103,15 @@ export const SecretDiaryAndBadgesModal: React.FC<SecretDiaryAndBadgesModalProps>
           >
             <HolographicTiltCard
               disableTilt
-              className="rounded-[26px] sm:rounded-[28px] bg-gradient-to-b from-[#17141D] via-[#0C0B10] to-[#141118] border-2 border-[#D4AF37]/80 shadow-[0_28px_84px_rgba(0,0,0,0.95),0_0_52px_rgba(212,175,55,0.28)] p-5 sm:p-7 max-h-[88vh] overflow-y-auto scroll-smooth"
+              serpentVariant="modal"
+              className="overflow-hidden rounded-[26px] sm:rounded-[28px] bg-gradient-to-b from-[#17141D] via-[#0C0B10] to-[#141118] border border-transparent shadow-[0_28px_84px_rgba(0,0,0,0.95),0_0_52px_rgba(212,175,55,0.28)]"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#F3E5AB]/25"
-              />
-
+              <div className="relative max-h-[88vh] overflow-y-auto scroll-smooth p-5 sm:p-7">
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label="Đóng Nhật Ký & Bộ Sưu Tập Khung Ảnh Đại Diện"
-                className="absolute top-4 right-4 z-30 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0B0F]/90 border border-[#D4AF37]/50 text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/20 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
+                className="absolute top-4.5 right-4.5 z-30 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0B0F]/90 border border-[#D4AF37]/50 text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/20 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -296,6 +293,7 @@ Mong rằng mỗi đêm ghé thăm, chốn nhỏ này đều mang lại cho cậ
                     <span>Khép sổ tay lại</span>
                   </button>
                 </div>
+              </div>
               </div>
             </HolographicTiltCard>
           </motion.div>

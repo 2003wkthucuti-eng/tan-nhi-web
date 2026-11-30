@@ -94,18 +94,15 @@ export const DualCharacterMatchupModal: React.FC<DualCharacterMatchupModalProps>
           >
             <HolographicTiltCard
               disableTilt
-              className="rounded-[26px] sm:rounded-[28px] bg-gradient-to-b from-[#191522] via-[#0B0B11] to-[#15121B] border-2 border-[#D4AF37]/85 shadow-[0_28px_84px_rgba(0,0,0,0.95),0_0_54px_rgba(212,175,55,0.34)] p-4 sm:p-7 max-h-[88vh] overflow-y-auto"
+              serpentVariant="modal"
+              className="overflow-hidden rounded-[26px] sm:rounded-[28px] bg-gradient-to-b from-[#191522] via-[#0B0B11] to-[#15121B] border border-transparent shadow-[0_28px_84px_rgba(0,0,0,0.95),0_0_54px_rgba(212,175,55,0.34)]"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#F3E5AB]/28"
-              />
-
+              <div className="relative max-h-[88vh] overflow-y-auto p-5 sm:p-7">
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label="Đóng Hai Cánh Cửa Định Mệnh"
-                className="absolute top-4 right-4 z-30 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0B0F]/90 border border-[#D4AF37]/50 text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/20 active:scale-95 transition-all cursor-pointer"
+                className="absolute top-4.5 right-4.5 z-30 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#0B0B0F]/90 border border-[#D4AF37]/50 text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/20 active:scale-95 transition-all cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -248,6 +245,7 @@ export const DualCharacterMatchupModal: React.FC<DualCharacterMatchupModalProps>
                     <span>Trở về danh sách</span>
                   </button>
                 </div>
+              </div>
               </div>
             </HolographicTiltCard>
           </motion.div>

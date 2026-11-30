@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Award, Ghost, Sparkles, X } from 'lucide-react';
 import type { CharacterItem } from '../App';
 import { playSoftTap } from '../utils/soundEffects';
+import { SerpentBorderFrame } from './SerpentBorderFrame';
 
 export interface TabWhisperPayload {
   id: number;
@@ -37,8 +38,9 @@ export const TabWhisperToast: React.FC<TabWhisperToastProps> = ({
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 left-3 sm:bottom-5 sm:left-5 z-[55] w-[calc(100vw-1.5rem)] max-w-xs sm:max-w-sm rounded-2xl bg-[#111018]/96 backdrop-blur-md border border-[#D4AF37]/70 p-3.5 shadow-[0_16px_42px_rgba(0,0,0,0.88),0_0_26px_rgba(212,175,55,0.22)]"
+          className="has-serpent-frame fixed bottom-20 left-3 sm:bottom-5 sm:left-5 z-[55] w-[calc(100vw-1.5rem)] max-w-xs sm:max-w-sm overflow-hidden rounded-2xl bg-[#111018]/96 backdrop-blur-md border border-transparent p-4.5 shadow-[0_16px_42px_rgba(0,0,0,0.88),0_0_26px_rgba(212,175,55,0.22)]"
         >
+          <SerpentBorderFrame variant="panel" />
           <button
             type="button"
             onClick={() => {
@@ -46,12 +48,12 @@ export const TabWhisperToast: React.FC<TabWhisperToastProps> = ({
               onDismiss();
             }}
             aria-label="Đóng lời thì thầm"
-            className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full inline-flex items-center justify-center text-[#B8B0A0] hover:text-[#F3E5AB] hover:bg-[#D4AF37]/15 transition-colors cursor-pointer"
+            className="absolute top-3 right-3 z-20 w-7 h-7 rounded-full inline-flex items-center justify-center text-[#B8B0A0] hover:text-[#F3E5AB] hover:bg-[#D4AF37]/15 transition-colors cursor-pointer"
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
 
-          <div className="pr-6">
+          <div className="relative z-10 pr-6">
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F3E5AB]">
               <Ghost className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
               <span>Cuối cùng bạn cũng quay lại rồi...</span>

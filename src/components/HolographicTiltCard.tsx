@@ -1,22 +1,25 @@
 import React, { useRef } from 'react';
+import { SerpentBorderFrame, type SerpentBorderVariant } from './SerpentBorderFrame';
 
 interface HolographicTiltCardProps {
   children: React.ReactNode;
   className?: string;
   maxTilt?: number;
   disableTilt?: boolean;
+  serpentVariant?: SerpentBorderVariant | false;
   onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
 /**
- * Thẻ nghiêng 3D theo góc chạm/di chuột kết hợp lớp phản chiếu ánh kim (Holographic Foil).
- * Cập nhật trực tiếp biến CSS trên DOM để không gây re-render React, đảm bảo 60fps trên di động.
+ * Thẻ nghiêng 3D theo góc chạm/di chuột kết hợp lớp phản chiếu ánh kim (Holographic Foil)
+ * và viền thân rắn uốn lượn tự co giãn đồng bộ theo Theme.
  */
 export const HolographicTiltCard: React.FC<HolographicTiltCardProps> = ({
   children,
   className = '',
   maxTilt = 7,
   disableTilt = false,
+  serpentVariant = 'card',
   onClick,
 }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -60,10 +63,11 @@ export const HolographicTiltCard: React.FC<HolographicTiltCardProps> = ({
       onPointerLeave={resetTilt}
       onPointerCancel={resetTilt}
       onClick={onClick}
-      className={`tilt-3d-card relative ${className}`}
+      className={`tilt-3d-card relative ${serpentVariant ? 'has-serpent-frame' : ''} ${className}`}
     >
       {children}
       <div aria-hidden="true" className="holo-foil-layer z-20" />
+      {serpentVariant && <SerpentBorderFrame variant={serpentVariant} />}
     </div>
   );
 };

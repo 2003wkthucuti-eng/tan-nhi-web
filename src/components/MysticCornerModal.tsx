@@ -20,6 +20,7 @@ import { GoldenStardust } from './GoldenStardust';
 import { HeartbeatResonanceGame } from './HeartbeatResonanceGame';
 import { HolographicTiltCard } from './HolographicTiltCard';
 import { SealedLetterGame } from './SealedLetterGame';
+import { SerpentBorderFrame } from './SerpentBorderFrame';
 import {
   playAchievementChime,
   playDestinyChime,
@@ -635,20 +636,18 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl my-auto rounded-[28px] border border-[#D4AF37]/60 shadow-[0_28px_90px_rgba(0,0,0,0.95),0_0_64px_rgba(212,175,55,0.2)] p-4 sm:p-7 overflow-hidden max-h-[92vh] overflow-y-auto"
+            className="has-serpent-frame relative w-full max-w-4xl my-auto rounded-[28px] border border-transparent shadow-[0_28px_90px_rgba(0,0,0,0.95),0_0_64px_rgba(212,175,55,0.2)] overflow-hidden"
             style={{
               background:
                 'radial-gradient(ellipse at 50% 35%, #1A1624 0%, #0C0B12 58%, #050508 100%)',
             }}
           >
+            <SerpentBorderFrame variant="modal" />
+
             {/* Bụi vàng nền */}
             <GoldenStardust className="z-0 opacity-65" />
 
-            {/* Khung viền vàng mảnh */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-2.5 sm:inset-3.5 rounded-[22px] border border-[#D4AF37]/25"
-            />
+            <div className="relative z-10 max-h-[92vh] overflow-y-auto p-5 sm:p-7">
 
             {/* Thanh điều hướng trên cùng */}
             <div className="relative z-20 flex items-center justify-between gap-2 pb-4 border-b border-[#D4AF37]/18">
@@ -791,8 +790,9 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSwitchView('potion')}
-                    className="group text-left rounded-2xl bg-[#12121A]/95 border border-[#D4AF37]/45 hover:border-[#F3E5AB] p-5 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(212,175,55,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
+                    className="has-serpent-frame group relative overflow-hidden text-left rounded-2xl bg-[#12121A]/95 border border-transparent p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(212,175,55,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
                   >
+                    <SerpentBorderFrame variant="card" />
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#271F0E] to-[#121018] border border-[#D4AF37]/55 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(212,175,55,0.22)] group-hover:scale-105 transition-transform">
@@ -826,8 +826,9 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                       initEavesdropRound();
                       handleSwitchView('eavesdrop');
                     }}
-                    className="group text-left rounded-2xl bg-[#12121A]/95 border border-[#D4AF37]/45 hover:border-[#F3E5AB] p-5 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(212,175,55,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
+                    className="has-serpent-frame group relative overflow-hidden text-left rounded-2xl bg-[#12121A]/95 border border-transparent p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(212,175,55,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
                   >
+                    <SerpentBorderFrame variant="card" />
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#271F0E] to-[#121018] border border-[#D4AF37]/55 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(212,175,55,0.22)] group-hover:scale-105 transition-transform">
@@ -858,8 +859,9 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSwitchView('letter')}
-                    className="group text-left rounded-2xl bg-[#12121A]/95 border border-[#D4AF37]/45 hover:border-[#F3E5AB] p-5 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(212,175,55,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
+                    className="has-serpent-frame group relative overflow-hidden text-left rounded-2xl bg-[#12121A]/95 border border-transparent p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(212,175,55,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
                   >
+                    <SerpentBorderFrame variant="card" />
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#34111B] to-[#121018] border border-[#D4AF37]/55 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(196,37,62,0.26)] group-hover:scale-105 transition-transform">
@@ -890,8 +892,9 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                   <button
                     type="button"
                     onClick={() => handleSwitchView('heartbeat')}
-                    className="group text-left rounded-2xl bg-[#12121A]/95 border border-[#D4AF37]/45 hover:border-[#F3E5AB] p-5 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(212,175,55,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
+                    className="has-serpent-frame group relative overflow-hidden text-left rounded-2xl bg-[#12121A]/95 border border-transparent p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(212,175,55,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
                   >
+                    <SerpentBorderFrame variant="card" />
                     <div>
                       <div className="flex items-center justify-between gap-3 mb-3">
                         <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2C200B] to-[#121018] border border-[#D4AF37]/55 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(212,175,55,0.28)] group-hover:scale-105 transition-transform">
@@ -1630,6 +1633,7 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                 />
               </div>
             )}
+            </div>
           </motion.div>
         </motion.div>
       )}

@@ -64,12 +64,10 @@ export const SignatureSealModal: React.FC<SignatureSealModalProps> = ({
           >
             <HolographicTiltCard
               disableTilt
-              className="destiny-card-glow rounded-[26px] bg-gradient-to-b from-[#1A141E] via-[#0C0B10] to-[#16121A] border-2 border-[#D4AF37]/80 shadow-[0_26px_80px_rgba(0,0,0,0.95),0_0_48px_rgba(212,175,55,0.3)] p-5 sm:p-7 max-h-[88vh] overflow-y-auto"
+              serpentVariant="modal"
+              className="destiny-card-glow overflow-hidden rounded-[26px] bg-gradient-to-b from-[#1A141E] via-[#0C0B10] to-[#16121A] border border-transparent shadow-[0_26px_80px_rgba(0,0,0,0.95),0_0_48px_rgba(212,175,55,0.3)]"
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#F3E5AB]/25"
-              />
+              <div className="relative max-h-[88vh] overflow-y-auto p-5 sm:p-7">
 
               <button
                 type="button"
@@ -152,6 +150,7 @@ Từ khoảnh khắc con dấu này đóng xuống, cánh cửa phòng trà luô
                     <span>Cất giữ dấu ấn</span>
                   </button>
                 </div>
+              </div>
               </div>
             </HolographicTiltCard>
           </motion.div>

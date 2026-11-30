@@ -80,13 +80,10 @@ export const SecretRoomModal: React.FC<SecretRoomModalProps> = ({
           >
             <HolographicTiltCard
               disableTilt
-              className="destiny-card-glow rounded-[26px] sm:rounded-[28px] bg-gradient-to-b from-[#191522] via-[#0B0B11] to-[#15121B] border-2 border-[#D4AF37]/85 shadow-[0_28px_84px_rgba(0,0,0,0.95),0_0_54px_rgba(212,175,55,0.34)] p-5 sm:p-7 max-h-[88vh] overflow-y-auto"
+              serpentVariant="modal"
+              className="destiny-card-glow overflow-hidden rounded-[26px] sm:rounded-[28px] bg-gradient-to-b from-[#191522] via-[#0B0B11] to-[#15121B] border border-transparent shadow-[0_28px_84px_rgba(0,0,0,0.95),0_0_54px_rgba(212,175,55,0.34)]"
             >
-              {/* Viền kép chạm trổ bên trong */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-2.5 rounded-[20px] border border-[#F3E5AB]/28"
-              />
+              <div className="relative max-h-[88vh] overflow-y-auto p-5 sm:p-7">
 
               <button
                 type="button"
@@ -200,6 +197,7 @@ export const SecretRoomModal: React.FC<SecretRoomModalProps> = ({
                     <span>Quay lại phòng trà</span>
                   </button>
                 </div>
+              </div>
               </div>
             </HolographicTiltCard>
           </motion.div>

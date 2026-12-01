@@ -46,6 +46,11 @@ import { SecretDiaryAndBadgesModal } from './components/SecretDiaryAndBadgesModa
 import { SecretRoomModal } from './components/SecretRoomModal';
 import type { SessionFootprintStats } from './components/SessionFootprintBar';
 import { SerpentBorderFrame } from './components/SerpentBorderFrame';
+import {
+  SerpentGgaiEditorModal,
+  SerpentMenuPosterModal,
+  SerpentMenuSection,
+} from './components/SerpentMenuShowcase';
 import { SideMenuDrawer } from './components/SideMenuDrawer';
 import { SignatureSealModal } from './components/SignatureSealModal';
 import { SoulmateCornerModal } from './components/SoulmateCornerModal';
@@ -54,6 +59,14 @@ import { TrendingSpotlight } from './components/TrendingSpotlight';
 import { UserAvatarBadge } from './components/UserAvatarBadge';
 import { WhisperMailboxModal } from './components/WhisperMailboxModal';
 import { AVATAR_FRAMES, AVATAR_FRAME_MAP } from './data/avatarFrames';
+import {
+  classifyCharacterToSerpentFolders,
+  groupCharactersBySerpentFolder,
+  isGgaiCharacter,
+  SERPENT_FOLDER_MAP,
+  type CharacterFolderClassification,
+  type SerpentFolderId,
+} from './data/serpentMenuFolders';
 import {
   SITE_THEMES,
   SiteThemeProvider,
@@ -112,7 +125,7 @@ export interface CharacterItem {
  * - Để thêm nhân vật mới, chỉ cần thêm 1 object vào mảng CHARACTERS bên dưới.
  * - Nếu nhân vật chỉ có 1 trong 2 link (DokiChat hoặc GGAI), để trống '' hoặc bỏ qua trường còn lại.
  */
-const CHARACTERS: CharacterItem[] = [
+const INITIAL_CHARACTERS: CharacterItem[] = [
   {
     id: 'te-ngac',
     name: 'Tề Ngạc',
@@ -599,6 +612,16 @@ const CHARACTERS: CharacterItem[] = [
     ggaiLink:
       'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221BL54JaI2SJgS2_FgNF3stouzsVVvfNuy%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D',
   },
+  {
+    id: 'giang-mac-than',
+    name: 'Giang Mặc Thần — 江墨辰',
+    avatar: '/assets/aistudio/file_00000000b1c88209a46b6e0bc6e04c29_06967f14.png',
+    description: '“Hai năm im lặng, một lời chưa kịp nói”',
+    tags: ['Onlyboygirl', 'TXVT', 'Ngược', 'Hiểu Lầm', 'Gia Đình Phức Tạp', 'Nối Lại Tình Xưa'],
+    dokiLink: 'https://www.dokichat.club/vi/role/01a23392-21cf-70e0-ab3c-627e07f7b0a4?isShare=true',
+    ggaiLink:
+      'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221eLT0sD9jwbUNwEAYYDnSpghsgT1ruZaR%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing',
+  },
 ];
 
 export interface PlaylistTrack {
@@ -659,10 +682,10 @@ const BASE_GENRES: GenreTag[] = [
   'Chữa lành',
 ];
 
-const GENRE_FILTERS: GenreTag[] = (() => {
+function buildGenreFilters(list: CharacterItem[]): GenreTag[] {
   const seen = new Set<string>();
   const result: GenreTag[] = [];
-  for (const tag of [...BASE_GENRES, ...CHARACTERS.flatMap((char) => char.tags)]) {
+  for (const tag of [...BASE_GENRES, ...list.flatMap((char) => char.tags)]) {
     const key = tag.trim().toLowerCase();
     if (!seen.has(key)) {
       seen.add(key);
@@ -670,7 +693,7 @@ const GENRE_FILTERS: GenreTag[] = (() => {
     }
   }
   return result;
-})();
+}
 
 export type MoodVibeType =
   | 'Tất cả'
@@ -831,7 +854,7 @@ function getInitialSharedCharacter(): CharacterItem | null {
   if (typeof window === 'undefined') return null;
   const charId = new URLSearchParams(window.location.search).get('char');
   if (!charId) return null;
-  return CHARACTERS.find((item) => item.id === charId) || null;
+  return INITIAL_CHARACTERS.find((item) => item.id === charId) || null;
 }
 
 function isWithinWitchingHour(): boolean {
@@ -845,8 +868,14 @@ function AppContent() {
   const [introPhase, setIntroPhase] = useState<IntroPhase>(() =>
     initialSharedChar ? 'entered' : 'idle'
   );
+  const [characters, setCharacters] = useState<CharacterItem[]>(INITIAL_CHARACTERS);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGenre, setSelectedGenre] = useState<'Tất cả' | GenreTag>('Tất cả');
+  const [selectedSerpentFolder, setSelectedSerpentFolder] = useState<SerpentFolderId | 'all'>('all');
+  const [onlyGgaiFilter, setOnlyGgaiFilter] = useState(false);
+  const [isMenuPosterOpen, setIsMenuPosterOpen] = useState(false);
+  const [isGgaiEditorOpen, setIsGgaiEditorOpen] = useState(false);
+  const [editingGgaiCharacter, setEditingGgaiCharacter] = useState<CharacterItem | null>(null);
   const [showAllTags, setShowAllTags] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [catGreetingOpen, setCatGreetingOpen] = useState(false);
@@ -943,28 +972,48 @@ function AppContent() {
     () => AVATAR_FRAMES.filter((f) => Boolean(avatarFrames.unlocked[f.id])).length,
     [avatarFrames.unlocked]
   );
+  const genreFilters = useMemo(() => buildGenreFilters(characters), [characters]);
+
+  const classificationByCharId = useMemo<Record<string, CharacterFolderClassification>>(() => {
+    const map: Record<string, CharacterFolderClassification> = {};
+    for (const char of characters) {
+      map[char.id] = classifyCharacterToSerpentFolders(char);
+    }
+    return map;
+  }, [characters]);
+
+  const serpentFolderBuckets = useMemo(
+    () => groupCharactersBySerpentFolder(characters, classificationByCharId),
+    [characters, classificationByCharId]
+  );
+
+  const totalGgaiCount = useMemo(
+    () => characters.filter((char) => isGgaiCharacter(char)).length,
+    [characters]
+  );
+
   const footprintStats = useMemo<SessionFootprintStats>(
     () => ({
       viewedCharactersCount: viewedCharacterIds.length,
-      totalCharactersCount: CHARACTERS.length,
+      totalCharactersCount: characters.length,
       triedThemesCount: triedThemeIds.length,
       totalThemesCount: SITE_THEMES.length,
       unlockedFramesCount,
       totalFramesCount: AVATAR_FRAMES.length,
     }),
-    [viewedCharacterIds.length, triedThemeIds.length, unlockedFramesCount]
+    [viewedCharacterIds.length, characters.length, triedThemeIds.length, unlockedFramesCount]
   );
   const activeAvatarUrl = userProfile?.avatarUrl || previewAvatarUrl;
   const activeAvatarIcon = userProfile?.avatarIcon ?? previewAvatarIcon;
   const activeDisplayName = userProfile?.displayName || 'Tri kỷ của Tần Nhi';
   const characterAvatarSamples = useMemo(
     () =>
-      CHARACTERS.slice(0, 6).map((c) => ({
+      characters.slice(0, 6).map((c) => ({
         id: c.id,
         name: c.name,
         avatar: c.avatar,
       })),
-    []
+    [characters]
   );
 
   useEffect(() => {
@@ -1202,7 +1251,11 @@ function AppContent() {
 
   const filteredCharacters = useMemo(() => {
     const normalizedQuery = normalizeText(searchQuery);
-    const baseFiltered = CHARACTERS.filter((char) => {
+    const baseFiltered = characters.filter((char) => {
+      const matchesFolder =
+        selectedSerpentFolder === 'all' ||
+        Boolean(classificationByCharId[char.id]?.folderIds.includes(selectedSerpentFolder));
+      const matchesGgai = !onlyGgaiFilter || isGgaiCharacter(char);
       const matchesGenre =
         selectedGenre === 'Tất cả' ||
         char.tags.some((t) => t.trim().toLowerCase() === selectedGenre.toLowerCase());
@@ -1210,11 +1263,16 @@ function AppContent() {
       const matchesSearch =
         normalizedQuery === '' ||
         normalizeText(char.name).includes(normalizedQuery);
-      return matchesGenre && matchesMood && matchesSearch;
+      return matchesFolder && matchesGgai && matchesGenre && matchesMood && matchesSearch;
     });
 
-    if (baseFiltered.length === 0 && selectedMood !== 'Tất cả') {
-      return CHARACTERS.filter((char) => {
+    if (
+      baseFiltered.length === 0 &&
+      selectedMood !== 'Tất cả' &&
+      selectedSerpentFolder === 'all' &&
+      !onlyGgaiFilter
+    ) {
+      return characters.filter((char) => {
         const matchesGenre =
           selectedGenre === 'Tất cả' ||
           char.tags.some((t) => t.trim().toLowerCase() === selectedGenre.toLowerCase());
@@ -1226,7 +1284,15 @@ function AppContent() {
     }
 
     return baseFiltered;
-  }, [searchQuery, selectedGenre, selectedMood]);
+  }, [
+    characters,
+    classificationByCharId,
+    selectedSerpentFolder,
+    onlyGgaiFilter,
+    searchQuery,
+    selectedGenre,
+    selectedMood,
+  ]);
 
   const handleRandomPickInMood = () => {
     if (filteredCharacters.length === 0) return;
@@ -1278,6 +1344,45 @@ function AppContent() {
     const galleryEl = document.getElementById('bo-suu-tap');
     if (galleryEl) {
       galleryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleSelectSerpentFolder = (folderId: SerpentFolderId | 'all') => {
+    setSelectedSerpentFolder(folderId);
+    setCurrentPage(1);
+    if (folderId !== 'all') {
+      const galleryEl = document.getElementById('bo-suu-tap');
+      if (galleryEl) {
+        galleryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
+  const handleSaveGgaiCharacter = (savedChar: CharacterItem, mode: 'create' | 'update') => {
+    setCharacters((prev) => {
+      if (mode === 'update') {
+        return prev.map((item) => (item.id === savedChar.id ? savedChar : item));
+      }
+      return [savedChar, ...prev];
+    });
+    if (selectedCharacter && selectedCharacter.id === savedChar.id) {
+      setSelectedCharacter(savedChar);
+    }
+    setCurrentPage(1);
+
+    const nextClassification = classifyCharacterToSerpentFolders(savedChar);
+    const folderNames = nextClassification.folderIds
+      .map((id) => SERPENT_FOLDER_MAP[id]?.name)
+      .filter(Boolean);
+
+    if (folderNames.length > 0) {
+      triggerShareToast(
+        `✨ Đã ${mode === 'create' ? 'thêm' : 'cập nhật'} ${savedChar.name} → tự động vào ${folderNames.join(', ')}!`
+      );
+    } else {
+      triggerShareToast(
+        `✨ Đã ${mode === 'create' ? 'thêm' : 'cập nhật'} ${savedChar.name} vào Ổ Rắn Lười!`
+      );
     }
   };
 
@@ -1416,8 +1521,8 @@ function AppContent() {
   };
 
   const topTrendingEntries = useMemo(
-    () => getTopTrendingCharacters(CHARACTERS, interactionCounts, 3),
-    [interactionCounts]
+    () => getTopTrendingCharacters(characters, interactionCounts, 3),
+    [characters, interactionCounts]
   );
 
   const trackCharacterInteraction = (characterId: string, weight = 1) => {
@@ -1494,7 +1599,7 @@ function AppContent() {
   };
 
   const handleOpenDestinyModal = () => {
-    if (CHARACTERS.length === 0) return;
+    if (characters.length === 0) return;
     playTarotSpreadChime();
     setIsDestinyModalOpen(true);
   };
@@ -1512,7 +1617,7 @@ function AppContent() {
   };
 
   const handleOpenMysticCorner = () => {
-    if (CHARACTERS.length === 0) return;
+    if (characters.length === 0) return;
     playSoftTap('card');
     setIsMysticCornerOpen(true);
   };
@@ -1674,9 +1779,9 @@ function AppContent() {
 
   // Easter Egg #1: Tiếng Thì Thầm Khi Đổi Tab (hoặc không thao tác 60 giây rồi quay lại)
   const triggerTabWhisper = () => {
-    if (CHARACTERS.length === 0) return;
+    if (characters.length === 0) return;
     playWhisperReturnChime();
-    const randomChar = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+    const randomChar = characters[Math.floor(Math.random() * characters.length)];
 
     const unlockedFresh = unlockAvatarFrame(
       'hac-long-net-co',
@@ -1901,9 +2006,9 @@ function AppContent() {
   };
 
   const handlePickLateNightCharacter = () => {
-    if (CHARACTERS.length === 0) return;
+    if (characters.length === 0) return;
     playSoftTap('card');
-    const chosen = CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+    const chosen = characters[Math.floor(Math.random() * characters.length)];
     openCharacterProfileModal(chosen);
   };
 
@@ -2248,7 +2353,7 @@ function AppContent() {
               <div className="flex flex-wrap items-center justify-between md:justify-end gap-2.5 sm:gap-3 shrink-0">
                 <div className="flex items-center gap-3 text-xs sm:text-sm text-[#B8B0A0] tabular-nums">
                   <span>
-                    Tổng cộng <strong className="text-[#F3E5AB] font-semibold">{CHARACTERS.length}</strong> nhân vật
+                    Tổng cộng <strong className="text-[#F3E5AB] font-semibold">{characters.length}</strong> nhân vật
                   </span>
                   <span aria-hidden="true" className="text-[#D4AF37]/60">·</span>
                   <span>
@@ -2274,6 +2379,25 @@ function AppContent() {
             }
             onSelectCharacter={(char) => openCharacterProfileModal(char)}
             onChatLinkClick={(characterId) => trackCharacterInteraction(characterId, 2)}
+          />
+
+          {/* Menu Ổ Rắn Lười (3788.png) & 10 Nhánh Thư Mục Tự Động Phân Loại */}
+          <SerpentMenuSection
+            buckets={serpentFolderBuckets}
+            selectedFolderId={selectedSerpentFolder}
+            onlyGgai={onlyGgaiFilter}
+            totalCharactersCount={characters.length}
+            totalGgaiCount={totalGgaiCount}
+            onSelectFolder={handleSelectSerpentFolder}
+            onToggleOnlyGgai={() => {
+              setOnlyGgaiFilter((prev) => !prev);
+              setCurrentPage(1);
+            }}
+            onOpenPosterModal={() => setIsMenuPosterOpen(true)}
+            onOpenGgaiEditor={(initialChar) => {
+              setEditingGgaiCharacter(initialChar ?? null);
+              setIsGgaiEditorOpen(true);
+            }}
           />
 
           {/* Thanh tìm kiếm & Bộ lọc thể loại thu gọn */}
@@ -2395,7 +2519,7 @@ function AppContent() {
                   aria-label="Lọc nhanh theo thể loại"
                   className="flex items-center gap-1.5 w-full min-w-0 overflow-x-auto no-scrollbar py-0.5 pr-4"
                 >
-                  {GENRE_FILTERS.map((genre) => {
+                  {genreFilters.map((genre) => {
                     const isActive = selectedGenre === genre;
                     return (
                       <button
@@ -2426,7 +2550,7 @@ function AppContent() {
                 className="has-serpent-frame relative overflow-hidden p-4 sm:p-4.5 rounded-xl bg-[#121218]/90 border border-transparent flex flex-wrap items-center gap-1.5"
               >
                 <SerpentBorderFrame variant="panel" />
-                {GENRE_FILTERS.map((genre) => {
+                {genreFilters.map((genre) => {
                   const isActive = selectedGenre === genre;
                   return (
                     <button
@@ -2536,9 +2660,29 @@ function AppContent() {
                         </p>
                       </div>
 
-                      {/* 3. Các tag thể loại xếp thành các viên nhỏ (badge) nối tiếp nhau ở phần giữa thẻ */}
+                      {/* 3. Thư mục Menu tự động phân loại & các tag thể loại */}
+                      {(classificationByCharId[char.id]?.folderIds.length ?? 0) > 0 && (
+                        <div className="mt-2 flex flex-wrap gap-1">
+                          {classificationByCharId[char.id].folderIds.slice(0, 2).map((fId) => {
+                            const folder = SERPENT_FOLDER_MAP[fId];
+                            return (
+                              <span
+                                key={fId}
+                                style={{
+                                  borderColor: `${folder.accentHex}55`,
+                                  color: folder.accentHex,
+                                }}
+                                className="inline-flex items-center max-w-full truncate px-1.5 py-0.5 rounded-md bg-[#161321]/95 border text-[9.5px] sm:text-[10px] font-semibold leading-tight"
+                              >
+                                📁 {folder.name}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
+
                       {char.tags.length > 0 && (
-                        <div className="mt-2.5 sm:mt-3 flex flex-wrap gap-1 sm:gap-1.5">
+                        <div className="mt-2 sm:mt-2.5 flex flex-wrap gap-1 sm:gap-1.5">
                           {char.tags.map((tag) => (
                             <span
                               key={tag}
@@ -2732,22 +2876,25 @@ function AppContent() {
               <SerpentBorderFrame variant="card" />
               <BlackCatMascot size={82} variant="hero" className="mb-4 opacity-90" />
               <h3 className="font-display text-2xl font-semibold text-[#F3E5AB]">
-                {CHARACTERS.length === 0
+                {characters.length === 0
                   ? 'Ổ Rắn Lười hiện chưa có nhân vật nào'
                   : 'Chưa tìm thấy nhân vật phù hợp'}
               </h3>
               <p className="mt-2 text-sm text-[#B8B0A0] max-w-md">
-                {CHARACTERS.length === 0
+                {characters.length === 0
                   ? 'Chốn nhỏ đang dọn sẵn chỗ ngồi êm ái, chờ bạn thêm những nhân vật đầu tiên vào danh sách.'
-                  : 'Chốn nhỏ đã tìm khắp các thẻ hồ sơ nhưng chưa thấy ai khớp với từ khóa hoặc thể loại bạn đang chọn.'}
+                  : 'Chốn nhỏ đã tìm khắp các thẻ hồ sơ nhưng chưa thấy ai khớp với thư mục, từ khóa hoặc thể loại bạn đang chọn.'}
               </p>
-              {CHARACTERS.length > 0 && (
+              {characters.length > 0 && (
                 <button
                   type="button"
                   onClick={() => {
                     playSoftTap('tap');
                     setSearchQuery('');
                     setSelectedGenre('Tất cả');
+                    setSelectedMood('Tất cả');
+                    setSelectedSerpentFolder('all');
+                    setOnlyGgaiFilter(false);
                     setCurrentPage(1);
                   }}
                   className="mt-6 min-h-[42px] px-5 py-2 rounded-lg bg-[#D4AF37] text-[#0B0B0F] text-sm font-semibold hover:brightness-110 transition-all cursor-pointer"
@@ -3093,6 +3240,8 @@ function AppContent() {
         totalFramesCount={AVATAR_FRAMES.length}
         footprintStats={footprintStats}
         selectedGenre={selectedGenre}
+        serpentFolderBuckets={serpentFolderBuckets}
+        selectedSerpentFolder={selectedSerpentFolder}
         isWitchingHourActive={isWitchingHourActive}
         isMoonlightSilverMode={isMoonlightSilverMode}
         onOpenFrameStudio={() => setIsFrameStudioOpen(true)}
@@ -3117,6 +3266,12 @@ function AppContent() {
           setIsMoodDrinkBarOpen(true);
         }}
         onOpenSecretNotebook={() => setIsSecretNotebookOpen(true)}
+        onOpenMenuPoster={() => setIsMenuPosterOpen(true)}
+        onOpenGgaiEditor={() => {
+          setEditingGgaiCharacter(null);
+          setIsGgaiEditorOpen(true);
+        }}
+        onSelectSerpentFolder={handleSelectSerpentFolder}
         onToggleWitchingHour={handleToggleWitchingHourTest}
         onToggleMoonlightSilver={toggleMoonlightSilverMode}
         onSelectGenre={(genre) => handleSelectGenreFromHeader(genre)}
@@ -3134,7 +3289,7 @@ function AppContent() {
       {/* Bàn bốc bài Tarot Gặp Gỡ Định Mệnh */}
       <DestinyTarotModal
         isOpen={isDestinyModalOpen}
-        characters={CHARACTERS}
+        characters={characters}
         onCardDrawn={() =>
           unlockAvatarFrame(
             'long-van-thuy-mac',
@@ -3149,7 +3304,7 @@ function AppContent() {
       {/* Khu vực Mini-game 🔮 Góc Huyền Bí */}
       <MysticCornerModal
         isOpen={isMysticCornerOpen}
-        characters={CHARACTERS}
+        characters={characters}
         onMiniGamePlayed={() =>
           unlockAvatarFrame(
             'huyet-nguyet-kiem-khach',
@@ -3174,6 +3329,10 @@ function AppContent() {
         onSendLetter={handleSendHeartfeltLetter}
         onDeleteLetter={handleDeleteHeartfeltLetter}
         onShareCharacter={handleShareCharacter}
+        onEditGgaiCharacter={(char) => {
+          setEditingGgaiCharacter(char);
+          setIsGgaiEditorOpen(true);
+        }}
         onOpenProfileModal={() => setIsProfileModalOpen(true)}
         onClose={() => {
           setSelectedCharacter(null);
@@ -3294,7 +3453,7 @@ function AppContent() {
       {/* Hai Cánh Cửa Định Mệnh (Dual Character Matchup) */}
       <DualCharacterMatchupModal
         isOpen={isDualMatchupOpen}
-        characters={CHARACTERS}
+        characters={characters}
         onInspectCharacter={(char) => openCharacterProfileModal(char)}
         onChatLinkClick={(charId) => trackCharacterInteraction(charId, 2)}
         onClose={() => setIsDualMatchupOpen(false)}
@@ -3303,7 +3462,7 @@ function AppContent() {
       {/* Hộp Thư Thì Thầm (Phong bì niêm phong dấu sáp) */}
       <WhisperMailboxModal
         isOpen={isWhisperMailboxOpen}
-        characters={CHARACTERS}
+        characters={characters}
         onInspectCharacter={(char) => openCharacterProfileModal(char)}
         onEnvelopeOpened={() => {
           unlockAvatarFrame(
@@ -3325,6 +3484,27 @@ function AppContent() {
         }
         onOpenFrameStudio={() => setIsFrameStudioOpen(true)}
         onClose={() => setIsMoodDrinkBarOpen(false)}
+      />
+
+      {/* Modal phóng to Menu Ổ Rắn Lười (3788.png) */}
+      <SerpentMenuPosterModal
+        isOpen={isMenuPosterOpen}
+        buckets={serpentFolderBuckets}
+        onSelectFolderFromPoster={(folderId) => handleSelectSerpentFolder(folderId)}
+        onClose={() => setIsMenuPosterOpen(false)}
+      />
+
+      {/* Modal Thêm / Cập nhật GGAI tự động phân loại */}
+      <SerpentGgaiEditorModal
+        isOpen={isGgaiEditorOpen}
+        characters={characters}
+        initialCharacter={editingGgaiCharacter}
+        classificationMap={classificationByCharId}
+        onSaveCharacter={handleSaveGgaiCharacter}
+        onClose={() => {
+          setIsGgaiEditorOpen(false);
+          setEditingGgaiCharacter(null);
+        }}
       />
 
       {/* Tiếng Thì Thầm Khi Đổi Tab / Quay lại sau 60s */}

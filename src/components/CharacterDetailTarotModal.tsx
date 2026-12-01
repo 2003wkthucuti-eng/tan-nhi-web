@@ -6,9 +6,11 @@ import {
   BookOpen,
   Check,
   Copy,
+  FolderOpen,
   Heart,
   Mail,
   MessageSquareQuote,
+  PencilLine,
   Send,
   Share2,
   Sparkles,
@@ -18,6 +20,10 @@ import {
 } from 'lucide-react';
 import type { CharacterItem } from '../App';
 import { getCharacterStoryProfile } from '../data/characterProfiles';
+import {
+  classifyCharacterToSerpentFolders,
+  SERPENT_FOLDER_MAP,
+} from '../data/serpentMenuFolders';
 import type { AvatarFrameId, HeartfeltLetter, UserProfile } from '../types/user';
 import { BlackCatMascot } from './BlackCatMascot';
 import { GoldenStardust } from './GoldenStardust';
@@ -37,6 +43,7 @@ interface CharacterDetailTarotModalProps {
   onSendLetter: (characterId: string, content: string) => void;
   onDeleteLetter: (characterId: string, letterId: string) => void;
   onShareCharacter?: (character: CharacterItem) => void;
+  onEditGgaiCharacter?: (character: CharacterItem) => void;
   onOpenProfileModal: () => void;
   onClose: () => void;
 }
@@ -83,6 +90,7 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
   onSendLetter,
   onDeleteLetter,
   onShareCharacter,
+  onEditGgaiCharacter,
   onOpenProfileModal,
   onClose,
 }) => {
@@ -141,6 +149,9 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
   const secondaryName = nameParts.length > 1 ? nameParts.slice(1).join(' · ') : '';
 
   const storyProfile = character ? getCharacterStoryProfile(character) : null;
+  const folderClassification = character
+    ? classifyCharacterToSerpentFolders(character)
+    : null;
 
   const handleCopyFirstMessage = async () => {
     if (!storyProfile) return;
@@ -361,6 +372,34 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
                     </div>
                   )}
 
+                  {/* Nhánh thư mục Menu Ổ Rắn Lười đã tự động phân loại */}
+                  {folderClassification && folderClassification.folderIds.length > 0 && (
+                    <div className="mt-3 w-full rounded-xl bg-[#0B0B0F]/80 border border-[#D4AF37]/28 p-2.5 text-left">
+                      <p className="text-[10px] uppercase tracking-wider text-[#D4AF37] flex items-center gap-1 mb-1.5">
+                        <FolderOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span>Thư mục tự động phân loại</span>
+                      </p>
+                      <div className="flex flex-wrap gap-1">
+                        {folderClassification.folderIds.map((fId) => {
+                          const folder = SERPENT_FOLDER_MAP[fId];
+                          return (
+                            <span
+                              key={fId}
+                              style={{
+                                borderColor: `${folder.accentHex}66`,
+                                color: folder.accentHex,
+                              }}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#161321] border text-[10px] font-medium"
+                            >
+                              <span>{folder.name}</span>
+                              <span className="text-[#B8B0A0]">({folder.genreLabel})</span>
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
                   {/* Nút dẫn link Chat trực tiếp & Chia sẻ nhanh */}
                   {(hasDoki || hasGgai || onShareCharacter) && (
                     <div className="w-full mt-4 pt-3.5 border-t border-[#D4AF37]/25 space-y-2">
@@ -415,6 +454,20 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
                         >
                           <Share2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
                           <span>Chia sẻ nhân vật</span>
+                        </button>
+                      )}
+
+                      {onEditGgaiCharacter && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            playSoftTap('tap');
+                            onEditGgaiCharacter(character);
+                          }}
+                          className="w-full inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0B0B0F] border border-[#D4AF37]/35 text-[#D4AF37] text-xs font-medium whitespace-nowrap hover:bg-[#D4AF37]/12 hover:text-[#F3E5AB] active:scale-[0.98] transition-all cursor-pointer"
+                        >
+                          <PencilLine className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>Sửa GGAI / Tag phân loại</span>
                         </button>
                       )}
                     </div>

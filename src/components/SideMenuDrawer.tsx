@@ -5,11 +5,14 @@ import {
   ChevronDown,
   Coffee,
   DoorOpen,
+  FolderOpen,
+  Image as ImageIcon,
   KeyRound,
   Mail,
   Moon,
   MoonStar,
   Palette,
+  Plus,
   Scale,
   Share2,
   Sparkles,
@@ -18,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import { AVATAR_FRAME_MAP } from '../data/avatarFrames';
+import type { SerpentFolderBucket, SerpentFolderId } from '../data/serpentMenuFolders';
 import { getThemeOriginFromEvent, useSiteTheme } from '../themes/siteThemes';
 import type { AvatarFrameId, DefaultAvatarIconId, UserProfile } from '../types/user';
 import { playSoftTap } from '../utils/soundEffects';
@@ -40,6 +44,8 @@ export interface SideMenuDrawerProps {
   totalFramesCount: number;
   footprintStats: SessionFootprintStats;
   selectedGenre: string;
+  serpentFolderBuckets: SerpentFolderBucket[];
+  selectedSerpentFolder: SerpentFolderId | 'all';
   isWitchingHourActive: boolean;
   isMoonlightSilverMode: boolean;
   onOpenFrameStudio: () => void;
@@ -50,6 +56,9 @@ export interface SideMenuDrawerProps {
   onOpenWhisperMailbox: () => void;
   onOpenMoodDrinkBar: () => void;
   onOpenSecretNotebook: () => void;
+  onOpenMenuPoster: () => void;
+  onOpenGgaiEditor: () => void;
+  onSelectSerpentFolder: (folderId: SerpentFolderId | 'all') => void;
   onToggleWitchingHour: () => void;
   onToggleMoonlightSilver: () => void;
   onSelectGenre: (genre: string) => void;
@@ -69,6 +78,8 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
   totalFramesCount,
   footprintStats,
   selectedGenre,
+  serpentFolderBuckets,
+  selectedSerpentFolder,
   isWitchingHourActive,
   isMoonlightSilverMode,
   onOpenFrameStudio,
@@ -79,6 +90,9 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
   onOpenWhisperMailbox,
   onOpenMoodDrinkBar,
   onOpenSecretNotebook,
+  onOpenMenuPoster,
+  onOpenGgaiEditor,
+  onSelectSerpentFolder,
   onToggleWitchingHour,
   onToggleMoonlightSilver,
   onSelectGenre,
@@ -87,6 +101,7 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
 }) => {
   const { activeTheme, themes, themeId, setThemeId } = useSiteTheme();
   const [isThemeGridExpanded, setIsThemeGridExpanded] = useState(true);
+  const [isSerpentFoldersExpanded, setIsSerpentFoldersExpanded] = useState(true);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -273,6 +288,103 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
 
               {/* 1b. Nhật Ký Dấu Chân trong phiên */}
               <SessionFootprintBar {...footprintStats} variant="drawer" />
+
+              {/* 1c. Menu Ảnh Ổ Rắn Lười & 10 Thư Mục Tự Động Phân Loại */}
+              <section
+                aria-label="Menu Ổ Rắn Lười và 10 thư mục"
+                className="rounded-2xl bg-[#0B0B0F]/75 border border-[#D4AF37]/30 p-3 space-y-2.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSoftTap('tap');
+                      setIsSerpentFoldersExpanded((prev) => !prev);
+                    }}
+                    aria-expanded={isSerpentFoldersExpanded}
+                    className="flex-1 flex items-center justify-between gap-2 min-h-[34px] px-1 text-left cursor-pointer"
+                  >
+                    <span className="flex items-center gap-1.5 text-[10px] font-semibold tracking-widest uppercase text-[#D4AF37]">
+                      <FolderOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Menu 10 Nhánh Ổ Rắn</span>
+                    </span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 text-[#D4AF37] transition-transform duration-200 ${
+                        isSerpentFoldersExpanded ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSoftTap('card');
+                      runAndClose(onOpenMenuPoster);
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-2.5 py-1.5 rounded-xl bg-[#15121A] border border-[#D4AF37]/45 text-[11px] font-medium text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/15 cursor-pointer"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                    <span className="truncate">Ảnh Menu</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSoftTap('card');
+                      runAndClose(onOpenGgaiEditor);
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] text-[#0B0B0F] text-[11px] font-semibold hover:brightness-110 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5 stroke-[2.4] shrink-0" aria-hidden="true" />
+                    <span className="truncate">Thêm GGAI</span>
+                  </button>
+                </div>
+
+                {isSerpentFoldersExpanded && (
+                  <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+                    {serpentFolderBuckets.map(({ folder, totalCount }) => {
+                      const active = selectedSerpentFolder === folder.id;
+                      return (
+                        <button
+                          key={folder.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => {
+                            playSoftTap('tap');
+                            runAndClose(() => onSelectSerpentFolder(active ? 'all' : folder.id));
+                          }}
+                          style={{
+                            borderColor: active ? folder.accentHex : `${folder.accentHex}38`,
+                          }}
+                          className={`min-w-0 rounded-xl border px-2 py-1.5 text-left transition-all cursor-pointer ${
+                            active
+                              ? 'bg-[#1C1829] shadow-[0_0_12px_rgba(212,175,55,0.2)]'
+                              : 'bg-[#121218]/90 hover:bg-[#171422]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1">
+                            <span
+                              style={{ color: folder.accentHex }}
+                              className="text-[9.5px] font-semibold truncate"
+                            >
+                              {folder.genreLabel}
+                            </span>
+                            <span className="text-[9.5px] font-semibold tabular-nums text-[#F3E5AB] shrink-0">
+                              {totalCount}
+                            </span>
+                          </div>
+                          <p className="text-[10.5px] font-medium text-[#F5EFE0] truncate mt-0.5">
+                            {folder.name}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
 
               {/* 2. Trải nghiệm đặc biệt */}
               <section

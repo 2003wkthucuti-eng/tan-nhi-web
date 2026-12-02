@@ -11,6 +11,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  FolderOpen,
   Gamepad2,
   KeyRound,
   Menu,
@@ -877,6 +878,7 @@ function AppContent() {
   const [isGgaiEditorOpen, setIsGgaiEditorOpen] = useState(false);
   const [editingGgaiCharacter, setEditingGgaiCharacter] = useState<CharacterItem | null>(null);
   const [showAllTags, setShowAllTags] = useState(false);
+  const [showMenuFoldersPanel, setShowMenuFoldersPanel] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [catGreetingOpen, setCatGreetingOpen] = useState(false);
   const [headerCatMessage, setHeaderCatMessage] = useState<string | null>(null);
@@ -2381,32 +2383,13 @@ function AppContent() {
             onChatLinkClick={(characterId) => trackCharacterInteraction(characterId, 2)}
           />
 
-          {/* Menu Ổ Rắn Lười (3788.png) & 10 Nhánh Thư Mục Tự Động Phân Loại */}
-          <SerpentMenuSection
-            buckets={serpentFolderBuckets}
-            selectedFolderId={selectedSerpentFolder}
-            onlyGgai={onlyGgaiFilter}
-            totalCharactersCount={characters.length}
-            totalGgaiCount={totalGgaiCount}
-            onSelectFolder={handleSelectSerpentFolder}
-            onToggleOnlyGgai={() => {
-              setOnlyGgaiFilter((prev) => !prev);
-              setCurrentPage(1);
-            }}
-            onOpenPosterModal={() => setIsMenuPosterOpen(true)}
-            onOpenGgaiEditor={(initialChar) => {
-              setEditingGgaiCharacter(initialChar ?? null);
-              setIsGgaiEditorOpen(true);
-            }}
-          />
-
-          {/* Thanh tìm kiếm & Bộ lọc thể loại thu gọn */}
+          {/* Thanh tìm kiếm, Danh mục Menu 10 Nhánh & Bộ lọc thể loại thu gọn */}
           <section
             id="bo-suu-tap"
             aria-label="Tìm kiếm và lọc nhân vật"
             className="scroll-mt-20 mb-5 sm:mb-7 flex flex-col gap-3"
           >
-            {/* Hàng trên: Thanh tìm kiếm + Xem thêm Tag */}
+            {/* Hàng trên: Thanh tìm kiếm + Danh mục Menu + Xem thêm Tag */}
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3">
               <div className="relative w-full sm:w-auto sm:flex-1 sm:max-w-sm">
                 <Search
@@ -2440,29 +2423,122 @@ function AppContent() {
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  playSoftTap('tap');
-                  setShowAllTags((prev) => !prev);
-                }}
-                aria-expanded={showAllTags}
-                className={`inline-flex items-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
-                  showAllTags || selectedGenre !== 'Tất cả'
-                    ? 'bg-[#D4AF37]/15 border-[#D4AF37]/65 text-[#F3E5AB]'
-                    : 'bg-[#121218] border-[#D4AF37]/25 text-[#DCD4C6] hover:border-[#D4AF37]/60 hover:text-[#F3E5AB]'
-                }`}
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
-                <span>{showAllTags ? 'Thu gọn' : 'Xem thêm Tag'}</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 text-[#D4AF37] transition-transform duration-200 ${
-                    showAllTags ? 'rotate-180' : ''
+              <div className="flex items-center gap-2 w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSoftTap('tap');
+                    setShowMenuFoldersPanel((prev) => !prev);
+                  }}
+                  aria-expanded={showMenuFoldersPanel}
+                  className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+                    showMenuFoldersPanel || selectedSerpentFolder !== 'all' || onlyGgaiFilter
+                      ? 'bg-[#D4AF37]/15 border-[#D4AF37]/65 text-[#F3E5AB]'
+                      : 'bg-[#121218] border-[#D4AF37]/25 text-[#DCD4C6] hover:border-[#D4AF37]/60 hover:text-[#F3E5AB]'
                   }`}
-                  aria-hidden="true"
-                />
-              </button>
+                >
+                  <FolderOpen className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                  <span>{showMenuFoldersPanel ? 'Ẩn Menu' : 'Menu 10 Nhánh'}</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[#D4AF37] transition-transform duration-200 ${
+                      showMenuFoldersPanel ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSoftTap('tap');
+                    setShowAllTags((prev) => !prev);
+                  }}
+                  aria-expanded={showAllTags}
+                  className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] ${
+                    showAllTags || selectedGenre !== 'Tất cả'
+                      ? 'bg-[#D4AF37]/15 border-[#D4AF37]/65 text-[#F3E5AB]'
+                      : 'bg-[#121218] border-[#D4AF37]/25 text-[#DCD4C6] hover:border-[#D4AF37]/60 hover:text-[#F3E5AB]'
+                  }`}
+                >
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                  <span>{showAllTags ? 'Thu gọn' : 'Xem thêm Tag'}</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-[#D4AF37] transition-transform duration-200 ${
+                      showAllTags ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
             </div>
+
+            {/* Ngăn Menu 10 Nhánh Ổ Rắn Lười (3788.png) nằm gọn trong danh mục lọc */}
+            <AnimatePresence initial={false}>
+              {showMenuFoldersPanel && (
+                <motion.div
+                  key="serpent-menu-drawer-panel"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <SerpentMenuSection
+                    buckets={serpentFolderBuckets}
+                    selectedFolderId={selectedSerpentFolder}
+                    onlyGgai={onlyGgaiFilter}
+                    totalCharactersCount={characters.length}
+                    totalGgaiCount={totalGgaiCount}
+                    onSelectFolder={handleSelectSerpentFolder}
+                    onToggleOnlyGgai={() => {
+                      setOnlyGgaiFilter((prev) => !prev);
+                      setCurrentPage(1);
+                    }}
+                    onOpenPosterModal={() => setIsMenuPosterOpen(true)}
+                    onOpenGgaiEditor={(initialChar) => {
+                      setEditingGgaiCharacter(initialChar ?? null);
+                      setIsGgaiEditorOpen(true);
+                    }}
+                    onClosePanel={() => setShowMenuFoldersPanel(false)}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Dải báo bộ lọc nhánh Menu / GGAI đang bật */}
+            {(selectedSerpentFolder !== 'all' || onlyGgaiFilter) && (
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs">
+                <span className="text-[#B8B0A0]">Đang lọc:</span>
+                {selectedSerpentFolder !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSoftTap('tap');
+                      handleSelectSerpentFolder('all');
+                    }}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#D4AF37]/16 border border-[#D4AF37]/60 text-[#F3E5AB] font-medium hover:bg-[#D4AF37]/25 cursor-pointer"
+                  >
+                    <span>
+                      📁 {SERPENT_FOLDER_MAP[selectedSerpentFolder]?.name}
+                    </span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+                {onlyGgaiFilter && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSoftTap('tap');
+                      setOnlyGgaiFilter(false);
+                      setCurrentPage(1);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#D4AF37]/16 border border-[#D4AF37]/60 text-[#F3E5AB] font-medium hover:bg-[#D4AF37]/25 cursor-pointer"
+                  >
+                    <span>Chỉ GGAI</span>
+                    <X className="w-3 h-3" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            )}
 
             {/* Lọc Nhanh Theo "Khí Chất Đêm Nay" (Mood & Vibe Filter) */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 pb-1">
@@ -2612,100 +2688,79 @@ function AppContent() {
                           playSoftTap('card');
                           openCharacterProfileModal(char);
                         }}
-                        className="shimmer-card-border group h-full min-w-0 w-full overflow-hidden bg-[#121218]/92 backdrop-blur-sm border border-transparent rounded-xl sm:rounded-2xl p-3.5 sm:p-5 lg:p-6 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_0_32px_-6px_rgba(212,175,55,0.32)] cursor-pointer"
+                        className="shimmer-card-border group h-full min-w-0 w-full overflow-hidden bg-[#121218]/92 backdrop-blur-sm border border-transparent rounded-xl sm:rounded-2xl p-3 sm:p-4 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_0_28px_-6px_rgba(212,175,55,0.3)] cursor-pointer"
                       >
-                    <div>
-                      {/* 1. Ảnh đại diện vuông bo góc tinh tế trên cùng */}
-                      <div className="relative z-10 aspect-square w-full rounded-lg sm:rounded-xl overflow-hidden bg-[#0B0B0F] border border-[#D4AF37]/35 group-hover:border-[#F3E5AB]/75 group-hover:shadow-[0_0_22px_rgba(212,175,55,0.28)] transition-all duration-200">
-                        {!failedAvatars[char.id] && char.avatar.trim() !== '' ? (
-                          <img
-                            src={char.avatar}
-                            alt={`Ảnh đại diện nhân vật ${char.name}`}
-                            referrerPolicy="no-referrer"
-                            className="relative z-10 block w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-                            onLoad={(e) => {
-                              if (e.currentTarget.naturalWidth === 0) {
-                                setFailedAvatars((prev) => ({ ...prev, [char.id]: true }));
-                              }
-                            }}
-                            onError={() => {
-                              setFailedAvatars((prev) => ({ ...prev, [char.id]: true }));
-                            }}
-                          />
-                        ) : (
-                          <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-gradient-to-b from-[#16161F] to-[#0B0B0F] p-3 text-center">
-                            <BlackCatMascot size={50} variant="companion" />
-                            <span className="font-display text-sm sm:text-lg text-[#F3E5AB]">
-                              {primaryName}
-                            </span>
-                            <span className="text-[10px] sm:text-[11px] text-[#B8B0A0]">
-                              Chưa tải được ảnh
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* 2. Tên nhân vật nổi bật, thông tin phụ & câu thoại ngắn đặt trong ngoặc kép */}
-                      <div className="mt-2.5 sm:mt-3.5 min-w-0">
-                        <h3 className="font-display text-[15px] sm:text-xl lg:text-2xl font-semibold text-[#F3E5AB] tracking-tight leading-snug break-words">
-                          {primaryName}
-                        </h3>
-                        {secondaryName && (
-                          <p className="text-[11px] sm:text-xs font-medium text-[#D4AF37]/85 mt-0.5 truncate">
-                            {secondaryName}
-                          </p>
-                        )}
-                        <p className="mt-1.5 text-[11px] sm:text-[13px] text-[#C7C0B2] italic leading-snug sm:leading-relaxed line-clamp-3">
-                          {ensureQuoted(char.description)}
-                        </p>
-                      </div>
-
-                      {/* 3. Thư mục Menu tự động phân loại & các tag thể loại */}
-                      {(classificationByCharId[char.id]?.folderIds.length ?? 0) > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-1">
-                          {classificationByCharId[char.id].folderIds.slice(0, 2).map((fId) => {
-                            const folder = SERPENT_FOLDER_MAP[fId];
-                            return (
-                              <span
-                                key={fId}
-                                style={{
-                                  borderColor: `${folder.accentHex}55`,
-                                  color: folder.accentHex,
+                        <div className="min-w-0">
+                          {/* 1. Ảnh đại diện vuông gọn chuẩn form thẻ chữ nhật thuôn */}
+                          <div className="relative z-10 aspect-square w-full rounded-lg overflow-hidden bg-[#0B0B0F] border border-[#D4AF37]/35 group-hover:border-[#F3E5AB]/75 group-hover:shadow-[0_0_18px_rgba(212,175,55,0.25)] transition-all duration-200">
+                            {!failedAvatars[char.id] && char.avatar.trim() !== '' ? (
+                              <img
+                                src={char.avatar}
+                                alt={`Ảnh đại diện nhân vật ${char.name}`}
+                                referrerPolicy="no-referrer"
+                                className="relative z-10 block w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                                onLoad={(e) => {
+                                  if (e.currentTarget.naturalWidth === 0) {
+                                    setFailedAvatars((prev) => ({ ...prev, [char.id]: true }));
+                                  }
                                 }}
-                                className="inline-flex items-center max-w-full truncate px-1.5 py-0.5 rounded-md bg-[#161321]/95 border text-[9.5px] sm:text-[10px] font-semibold leading-tight"
-                              >
-                                📁 {folder.name}
-                              </span>
-                            );
-                          })}
-                        </div>
-                      )}
+                                onError={() => {
+                                  setFailedAvatars((prev) => ({ ...prev, [char.id]: true }));
+                                }}
+                              />
+                            ) : (
+                              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-gradient-to-b from-[#16161F] to-[#0B0B0F] p-2.5 text-center">
+                                <BlackCatMascot size={42} variant="companion" />
+                                <span className="font-display text-xs sm:text-base text-[#F3E5AB] truncate max-w-full">
+                                  {primaryName}
+                                </span>
+                                <span className="text-[9.5px] sm:text-[10.5px] text-[#B8B0A0]">
+                                  Chưa tải được ảnh
+                                </span>
+                              </div>
+                            )}
+                          </div>
 
-                      {char.tags.length > 0 && (
-                        <div className="mt-2 sm:mt-2.5 flex flex-wrap gap-1 sm:gap-1.5">
-                          {char.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="inline-flex items-center max-w-full break-words px-1.5 sm:px-2 py-0.5 rounded-md bg-[#0B0B0F]/90 border border-[#D4AF37]/30 text-[10px] sm:text-[11px] font-medium text-[#E6CD82] leading-tight"
+                          {/* 2. Tên nhân vật, phụ đề & 2 dòng mô tả gọn */}
+                          <div className="mt-2 sm:mt-2.5 min-w-0">
+                            <h3
+                              title={primaryName}
+                              className="font-display text-[13.5px] sm:text-lg font-semibold text-[#F3E5AB] tracking-tight leading-snug truncate"
                             >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                              {primaryName}
+                            </h3>
+                            {secondaryName && (
+                              <p className="text-[10px] sm:text-[11px] font-medium text-[#D4AF37]/85 mt-0.5 truncate">
+                                {secondaryName}
+                              </p>
+                            )}
+                            <p className="mt-1 text-[11px] sm:text-xs text-[#C7C0B2] italic leading-snug line-clamp-2 min-h-[2.3em]">
+                              {ensureQuoted(char.description)}
+                            </p>
+                          </div>
 
-                    {/* 4. Hai nút bấm liên kết nằm gọn gàng ở đáy thẻ */}
-                    {/* 4. Các nút liên kết Chat & Chia sẻ nhanh nằm gọn gàng ở đáy thẻ */}
-                    <div
-                      className={`mt-3 sm:mt-4 pt-2.5 sm:pt-3.5 border-t border-[#D4AF37]/15 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2`}
-                    >
-                      {(hasDoki || hasGgai) && (
-                        <div
-                          className={`flex-1 min-w-0 ${
-                            hasBothLinks ? 'grid grid-cols-2 gap-1.5 sm:gap-2' : 'flex'
-                          }`}
-                        >
+                          {/* 3. Tag gọn tối đa 3 tag + nút +N để thẻ không bị kéo dài */}
+                          {char.tags.length > 0 && (
+                            <div className="mt-2 flex flex-wrap items-center gap-1 max-h-[42px] overflow-hidden">
+                              {char.tags.slice(0, 3).map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="inline-flex items-center max-w-full truncate px-1.5 py-0.5 rounded-md bg-[#0B0B0F]/90 border border-[#D4AF37]/30 text-[9.5px] sm:text-[10.5px] font-medium text-[#E6CD82] leading-tight whitespace-nowrap"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                              {char.tags.length > 3 && (
+                                <span className="inline-flex items-center px-1.5 py-0.5 rounded-md bg-[#161321]/95 border border-[#D4AF37]/40 text-[9.5px] sm:text-[10.5px] font-semibold text-[#F3E5AB] leading-tight whitespace-nowrap">
+                                  +{char.tags.length - 3}
+                                </span>
+                              )}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* 4. Các nút DokiChat, GGAI, Chia sẻ xếp 1 hàng cân đối ở đáy thẻ */}
+                        <div className="mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 border-t border-[#D4AF37]/15 flex items-center gap-1.5">
                           {hasDoki && (
                             <a
                               href={char.dokiLink}
@@ -2721,22 +2776,18 @@ function AppContent() {
                                   { showModal: false, showToast: true }
                                 );
                               }}
-                              className={`shimmer-gold-btn inline-flex items-center justify-center gap-1 min-w-0 min-h-[36px] sm:min-h-[40px] px-1 sm:px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] text-[#0B0B0F] text-[10.5px] sm:text-xs font-semibold whitespace-nowrap hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB] transition-all duration-150 ${
-                                !hasBothLinks ? 'w-full' : ''
-                              }`}
+                              className="shimmer-gold-btn flex-1 min-w-0 inline-flex items-center justify-center gap-1 min-h-[32px] sm:min-h-[36px] px-1.5 sm:px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] text-[#0B0B0F] text-[10px] sm:text-xs font-semibold whitespace-nowrap hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB] transition-all duration-150"
                             >
                               {hasBothLinks ? (
+                                <span>DokiChat</span>
+                              ) : (
                                 <>
                                   <span className="sm:hidden">DokiChat</span>
                                   <span className="hidden sm:inline">Link DokiChat</span>
                                 </>
-                              ) : (
-                                <span>Link DokiChat</span>
                               )}
                               <ArrowUpRight
-                                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
-                                  hasBothLinks ? 'hidden sm:inline-block' : ''
-                                }`}
+                                className="hidden sm:inline-block w-3.5 h-3.5 shrink-0"
                                 aria-hidden="true"
                               />
                             </a>
@@ -2757,43 +2808,43 @@ function AppContent() {
                                   { showModal: false, showToast: true }
                                 );
                               }}
-                              className={`inline-flex items-center justify-center gap-1 min-w-0 min-h-[36px] sm:min-h-[40px] px-1 sm:px-2.5 py-1.5 rounded-lg bg-[#0B0B0F] border border-[#D4AF37]/60 text-[#F3E5AB] text-[10.5px] sm:text-xs font-medium whitespace-nowrap hover:bg-[#D4AF37]/15 hover:border-[#F3E5AB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] transition-all duration-150 ${
-                                !hasBothLinks ? 'w-full' : ''
-                              }`}
+                              className="flex-1 min-w-0 inline-flex items-center justify-center gap-1 min-h-[32px] sm:min-h-[36px] px-1.5 sm:px-2.5 py-1 rounded-lg bg-[#0B0B0F] border border-[#D4AF37]/60 text-[#F3E5AB] text-[10px] sm:text-xs font-medium whitespace-nowrap hover:bg-[#D4AF37]/15 hover:border-[#F3E5AB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] transition-all duration-150"
                             >
                               {hasBothLinks ? (
+                                <span>GGAI</span>
+                              ) : (
                                 <>
                                   <span className="sm:hidden">GGAI</span>
                                   <span className="hidden sm:inline">Link GGAI</span>
                                 </>
-                              ) : (
-                                <span>Link GGAI</span>
                               )}
                               <ArrowUpRight
-                                className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${
-                                  hasBothLinks ? 'hidden sm:inline-block' : ''
-                                }`}
+                                className="hidden sm:inline-block w-3.5 h-3.5 shrink-0"
                                 aria-hidden="true"
                               />
                             </a>
                           )}
-                        </div>
-                      )}
 
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          void handleShareCharacter(char);
-                        }}
-                        aria-label={`Chia sẻ liên kết nhân vật ${primaryName}`}
-                        title="Chia sẻ / sao chép liên kết nhân vật"
-                        className="inline-flex items-center justify-center gap-1.5 min-h-[32px] sm:min-h-[40px] px-2.5 sm:px-2.5 py-1 rounded-lg bg-[#0B0B0F]/95 border border-[#D4AF37]/45 text-[#F3E5AB] text-[11px] font-medium whitespace-nowrap hover:bg-[#D4AF37]/15 hover:border-[#F3E5AB] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] transition-all shrink-0 cursor-pointer"
-                      >
-                        <Share2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
-                        <span className="sm:hidden">Chia sẻ</span>
-                      </button>
-                    </div>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              void handleShareCharacter(char);
+                            }}
+                            aria-label={`Chia sẻ liên kết nhân vật ${primaryName}`}
+                            title="Chia sẻ / sao chép liên kết nhân vật"
+                            className={`inline-flex items-center justify-center gap-1 min-h-[32px] sm:min-h-[36px] rounded-lg bg-[#0B0B0F]/95 border border-[#D4AF37]/45 text-[#F3E5AB] text-[10px] sm:text-[11px] font-medium whitespace-nowrap hover:bg-[#D4AF37]/15 hover:border-[#F3E5AB] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] transition-all cursor-pointer ${
+                              hasBothLinks
+                                ? 'w-8 sm:w-auto sm:px-2.5 shrink-0'
+                                : hasDoki || hasGgai
+                                ? 'px-2 sm:px-2.5 shrink-0'
+                                : 'flex-1 px-2.5'
+                            }`}
+                          >
+                            <Share2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                            <span className={hasBothLinks ? 'hidden sm:inline' : ''}>Chia sẻ</span>
+                          </button>
+                        </div>
                       </HolographicTiltCard>
                     </motion.article>
                   );
@@ -3242,6 +3293,8 @@ function AppContent() {
         selectedGenre={selectedGenre}
         serpentFolderBuckets={serpentFolderBuckets}
         selectedSerpentFolder={selectedSerpentFolder}
+        onlyGgai={onlyGgaiFilter}
+        totalGgaiCount={totalGgaiCount}
         isWitchingHourActive={isWitchingHourActive}
         isMoonlightSilverMode={isMoonlightSilverMode}
         onOpenFrameStudio={() => setIsFrameStudioOpen(true)}
@@ -3272,6 +3325,10 @@ function AppContent() {
           setIsGgaiEditorOpen(true);
         }}
         onSelectSerpentFolder={handleSelectSerpentFolder}
+        onToggleOnlyGgai={() => {
+          setOnlyGgaiFilter((prev) => !prev);
+          setCurrentPage(1);
+        }}
         onToggleWitchingHour={handleToggleWitchingHourTest}
         onToggleMoonlightSilver={toggleMoonlightSilverMode}
         onSelectGenre={(genre) => handleSelectGenreFromHeader(genre)}

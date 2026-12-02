@@ -39,6 +39,7 @@ interface SerpentMenuSectionProps {
   onToggleOnlyGgai: () => void;
   onOpenPosterModal: () => void;
   onOpenGgaiEditor: (initialCharacter?: CharacterItem | null) => void;
+  onClosePanel?: () => void;
 }
 
 export const SerpentMenuSection: React.FC<SerpentMenuSectionProps> = ({
@@ -51,8 +52,8 @@ export const SerpentMenuSection: React.FC<SerpentMenuSectionProps> = ({
   onToggleOnlyGgai,
   onOpenPosterModal,
   onOpenGgaiEditor,
+  onClosePanel,
 }) => {
-  const [isFoldersExpanded, setIsFoldersExpanded] = useState(true);
   const selectedFolder =
     selectedFolderId !== 'all' ? SERPENT_FOLDER_MAP[selectedFolderId] : null;
   const selectedBucket =
@@ -61,244 +62,211 @@ export const SerpentMenuSection: React.FC<SerpentMenuSectionProps> = ({
       : null;
 
   return (
-    <section
-      id="menu-o-ran-luoi"
-      aria-label="Menu Ổ Rắn Lười và 10 thư mục tự động phân loại"
-      className="mb-6 sm:mb-8"
+    <div
+      aria-label="Danh mục Menu Ổ Rắn Lười và 10 thư mục tự động phân loại"
+      className="has-serpent-frame relative overflow-hidden rounded-xl bg-[#121218]/94 backdrop-blur-md border border-transparent p-3.5 sm:p-4.5 shadow-[0_12px_32px_rgba(0,0,0,0.62)]"
     >
-      <div className="has-serpent-frame relative overflow-hidden rounded-2xl bg-[#121218]/92 backdrop-blur-md border border-transparent p-4 sm:p-6 shadow-[0_12px_36px_rgba(0,0,0,0.62)]">
-        <SerpentBorderFrame variant="card" />
+      <SerpentBorderFrame variant="panel" />
 
-        <div className="relative z-10 flex flex-col gap-4 sm:gap-5">
-          {/* Hàng trên: Thumbnail Menu 3788.png + Giới thiệu + Nút thao tác nhanh */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-              <button
-                type="button"
-                onClick={() => {
-                  playSoftTap('card');
-                  onOpenPosterModal();
-                }}
-                aria-label="Phóng to xem ảnh Menu Ổ Rắn Lười Của Tần Nhi"
-                className="group relative w-[74px] sm:w-[88px] aspect-[9/16] rounded-xl overflow-hidden border border-[#D4AF37]/55 bg-[#09080E] shadow-[0_8px_22px_rgba(0,0,0,0.75)] hover:border-[#F3E5AB] active:scale-[0.98] transition-all shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
+      <div className="relative z-10 flex flex-col gap-3">
+        {/* Hàng trên: Thumbnail Menu 3788.png + Thao tác nhanh */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => {
+                playSoftTap('card');
+                onOpenPosterModal();
+              }}
+              aria-label="Phóng to xem ảnh Menu Ổ Rắn Lười Của Tần Nhi"
+              className="group relative w-[56px] sm:w-[66px] aspect-[9/16] rounded-lg overflow-hidden border border-[#D4AF37]/55 bg-[#09080E] shadow-md hover:border-[#F3E5AB] active:scale-[0.98] transition-all shrink-0 cursor-pointer"
+            >
+              <img
+                src={SERPENT_MENU_IMAGE_URL}
+                alt="Menu Ổ Rắn Lười Của Tần Nhi"
+                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 bg-black/80 py-0.5 flex items-center justify-center text-[9px] font-semibold text-[#F3E5AB]"
               >
-                <img
-                  src={SERPENT_MENU_IMAGE_URL}
-                  alt="Menu Ổ Rắn Lười Của Tần Nhi"
-                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                />
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-1.5 py-1 flex items-center justify-center gap-1 text-[9.5px] font-semibold text-[#F3E5AB]"
-                >
-                  <Maximize2 className="w-2.5 h-2.5 shrink-0" />
-                  <span>Phóng to</span>
-                </span>
-              </button>
+                <Maximize2 className="w-2.5 h-2.5" />
+              </span>
+            </button>
 
-              <div className="min-w-0 flex-1">
-                <p className="text-[10.5px] sm:text-xs font-medium tracking-widest uppercase text-[#D4AF37]">
-                  ✦ Menu Ổ Rắn Lười Của Tần Nhi
-                </p>
-                <h3 className="font-display text-lg sm:text-2xl font-semibold text-[#F5EFE0] leading-snug mt-0.5">
-                  10 Nhánh Thư Mục Tự Động Phân Loại
-                </h3>
-                <p className="mt-1 text-[11.5px] sm:text-xs text-[#B8B0A0] leading-relaxed">
-                  Chạm ảnh Menu để phóng to · Chọn thư mục để lọc nhanh nhân vật. Hệ thống tự động
-                  ghép tag &amp; link GGAI vào đúng nhánh ({totalGgaiCount}/{totalCharactersCount}{' '}
-                  nhân vật có GGAI).
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => {
-                  playSoftTap('card');
-                  onOpenPosterModal();
-                }}
-                className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0B0B0F]/90 border border-[#D4AF37]/45 text-[11.5px] sm:text-xs font-medium text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/12 active:scale-95 transition-all whitespace-nowrap cursor-pointer"
-              >
-                <ImageIcon className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
-                <span>Xem ảnh Menu</span>
-              </button>
-
-              <button
-                type="button"
-                aria-pressed={onlyGgai}
-                onClick={() => {
-                  playSoftTap('tap');
-                  onToggleOnlyGgai();
-                }}
-                className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-xl border text-[11.5px] sm:text-xs font-medium transition-all whitespace-nowrap active:scale-95 cursor-pointer ${
-                  onlyGgai
-                    ? 'bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] border-[#F3E5AB] text-[#0B0B0F] font-semibold shadow-[0_0_14px_rgba(212,175,55,0.32)]'
-                    : 'bg-[#0B0B0F]/90 border-[#D4AF37]/40 text-[#DCD4C6] hover:border-[#D4AF37] hover:text-[#F3E5AB]'
-                }`}
-              >
-                <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Chỉ GGAI ({totalGgaiCount})</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  playSoftTap('card');
-                  onOpenGgaiEditor(null);
-                }}
-                className="shimmer-gold-btn inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] text-[#0B0B0F] text-[11.5px] sm:text-xs font-semibold hover:brightness-110 active:scale-95 transition-all whitespace-nowrap cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5 stroke-[2.4] shrink-0" aria-hidden="true" />
-                <span>Thêm / Sửa GGAI</span>
-              </button>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-medium tracking-widest uppercase text-[#D4AF37]">
+                ✦ Menu Ổ Rắn Lười Của Tần Nhi
+              </p>
+              <h3 className="font-display text-base sm:text-lg font-semibold text-[#F5EFE0] leading-snug">
+                10 Nhánh Thư Mục Tự Động Phân Loại
+              </h3>
+              <p className="mt-0.5 text-[11px] text-[#B8B0A0] leading-snug">
+                Tự động xếp tag &amp; GGAI ({totalGgaiCount}/{totalCharactersCount} nhân vật GGAI).
+              </p>
             </div>
           </div>
 
-          {/* Thanh điều khiển thu gọn / trạng thái thư mục đang chọn */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#D4AF37]/18">
-            <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <button
-                type="button"
-                onClick={() => {
-                  playSoftTap('tap');
-                  onSelectFolder('all');
-                }}
-                aria-pressed={selectedFolderId === 'all'}
-                className={`inline-flex items-center gap-1.5 min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium transition-all cursor-pointer ${
-                  selectedFolderId === 'all'
-                    ? 'bg-[#D4AF37] text-[#0B0B0F] font-semibold shadow-[0_0_10px_rgba(212,175,55,0.28)]'
-                    : 'bg-[#0B0B0F]/85 border border-[#D4AF37]/30 text-[#DCD4C6] hover:border-[#D4AF37]/70 hover:text-[#F3E5AB]'
-                }`}
-              >
-                <FolderOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Tất cả 10 nhánh</span>
-              </button>
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                playSoftTap('card');
+                onOpenPosterModal();
+              }}
+              className="inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg bg-[#0B0B0F]/90 border border-[#D4AF37]/45 text-[11px] font-medium text-[#F3E5AB] hover:border-[#F3E5AB] cursor-pointer"
+            >
+              <ImageIcon className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+              <span>Ảnh Menu</span>
+            </button>
 
-              {selectedFolder && selectedBucket && (
-                <div className="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs text-[#F3E5AB] min-w-0">
-                  <span className="truncate">
-                    Đang lọc: <strong>{selectedFolder.name}</strong> ({selectedFolder.genreLabel}) ·{' '}
-                    {onlyGgai ? selectedBucket.ggaiCount : selectedBucket.totalCount} nhân vật
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playSoftTap('tap');
-                      onSelectFolder('all');
-                    }}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0B0B0F] border border-[#D4AF37]/40 text-[10.5px] text-[#D4AF37] hover:text-[#F3E5AB] cursor-pointer"
-                  >
-                    <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                    <span>Bỏ lọc</span>
-                  </button>
-                </div>
-              )}
-            </div>
+            <button
+              type="button"
+              aria-pressed={onlyGgai}
+              onClick={() => {
+                playSoftTap('tap');
+                onToggleOnlyGgai();
+              }}
+              className={`inline-flex items-center gap-1.5 min-h-[34px] px-2.5 py-1 rounded-lg border text-[11px] font-medium transition-all cursor-pointer ${
+                onlyGgai
+                  ? 'bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] border-[#F3E5AB] text-[#0B0B0F] font-semibold'
+                  : 'bg-[#0B0B0F]/90 border-[#D4AF37]/40 text-[#DCD4C6] hover:border-[#D4AF37]'
+              }`}
+            >
+              <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Chỉ GGAI ({totalGgaiCount})</span>
+            </button>
 
             <button
               type="button"
               onClick={() => {
-                playSoftTap('tap');
-                setIsFoldersExpanded((prev) => !prev);
+                playSoftTap('card');
+                onOpenGgaiEditor(null);
               }}
-              aria-expanded={isFoldersExpanded}
-              className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium text-[#D4AF37] hover:text-[#F3E5AB] transition-colors cursor-pointer shrink-0"
+              className="shimmer-gold-btn inline-flex items-center gap-1 min-h-[34px] px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] text-[#0B0B0F] text-[11px] font-semibold hover:brightness-110 cursor-pointer"
             >
-              <span>{isFoldersExpanded ? 'Thu gọn thư mục' : 'Mở 10 thư mục'}</span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                  isFoldersExpanded ? 'rotate-180' : ''
-                }`}
-                aria-hidden="true"
-              />
+              <Plus className="w-3.5 h-3.5 stroke-[2.4] shrink-0" aria-hidden="true" />
+              <span>Thêm / Sửa GGAI</span>
             </button>
+
+            {onClosePanel && (
+              <button
+                type="button"
+                onClick={() => {
+                  playSoftTap('nav');
+                  onClosePanel();
+                }}
+                aria-label="Thu gọn danh mục Menu"
+                className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0B0B0F]/90 border border-[#D4AF37]/35 text-[#B8B0A0] hover:text-[#F3E5AB] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
           </div>
+        </div>
 
-          {/* Lưới 10 thư mục đúng thứ tự & tên trên ảnh 3788.png (2 cột mobile · 5 cột desktop) */}
-          {isFoldersExpanded && (
-            <div
-              role="group"
-              aria-label="10 thư mục nhánh Menu Ổ Rắn Lười"
-              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5"
+        {/* Trạng thái thư mục đang chọn */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#D4AF37]/18">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={() => {
+                playSoftTap('tap');
+                onSelectFolder('all');
+              }}
+              aria-pressed={selectedFolderId === 'all'}
+              className={`inline-flex items-center gap-1.5 min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all cursor-pointer ${
+                selectedFolderId === 'all'
+                  ? 'bg-[#D4AF37] text-[#0B0B0F] font-semibold'
+                  : 'bg-[#0B0B0F]/85 border border-[#D4AF37]/30 text-[#DCD4C6] hover:border-[#D4AF37]/70'
+              }`}
             >
-              {buckets.map((bucket) => {
-                const { folder, totalCount, ggaiCount } = bucket;
-                const isActive = selectedFolderId === folder.id;
-                const displayCount = onlyGgai ? ggaiCount : totalCount;
+              <FolderOpen className="w-3 h-3 shrink-0" aria-hidden="true" />
+              <span>Tất cả 10 nhánh</span>
+            </button>
 
-                return (
-                  <button
-                    key={folder.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    onClick={() => {
-                      playSoftTap('card');
-                      onSelectFolder(isActive ? 'all' : folder.id);
-                    }}
-                    style={{
-                      borderColor: isActive ? folder.accentHex : `${folder.accentHex}44`,
-                      boxShadow: isActive
-                        ? `0 0 18px ${folder.glowHex}, inset 0 0 16px ${folder.glowHex}`
-                        : undefined,
-                    }}
-                    className={`group relative min-w-0 rounded-xl border p-2.5 sm:p-3 text-left transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB] ${
+            {selectedFolder && selectedBucket && (
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#F3E5AB] min-w-0">
+                <span className="truncate">
+                  Đang chọn: <strong>{selectedFolder.name}</strong> (
+                  {onlyGgai ? selectedBucket.ggaiCount : selectedBucket.totalCount})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSoftTap('tap');
+                    onSelectFolder('all');
+                  }}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#0B0B0F] border border-[#D4AF37]/40 text-[10px] text-[#D4AF37] hover:text-[#F3E5AB] cursor-pointer"
+                >
+                  <RotateCcw className="w-2.5 h-2.5" aria-hidden="true" />
+                  <span>Bỏ lọc</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Lưới 10 thư mục (2 cột mobile · 5 cột desktop) */}
+        <div
+          role="group"
+          aria-label="10 thư mục nhánh Menu Ổ Rắn Lười"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2"
+        >
+          {buckets.map((bucket) => {
+            const { folder, totalCount, ggaiCount } = bucket;
+            const isActive = selectedFolderId === folder.id;
+            const displayCount = onlyGgai ? ggaiCount : totalCount;
+
+            return (
+              <button
+                key={folder.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => {
+                  playSoftTap('card');
+                  onSelectFolder(isActive ? 'all' : folder.id);
+                  if (onClosePanel) onClosePanel();
+                }}
+                style={{
+                  borderColor: isActive ? folder.accentHex : `${folder.accentHex}42`,
+                  boxShadow: isActive
+                    ? `0 0 14px ${folder.glowHex}, inset 0 0 12px ${folder.glowHex}`
+                    : undefined,
+                }}
+                className={`group relative min-w-0 rounded-xl border p-2 sm:p-2.5 text-left transition-all duration-150 active:scale-[0.98] cursor-pointer ${
+                  isActive
+                    ? 'bg-[#1B1726]/95'
+                    : 'bg-[#0C0B12]/90 hover:bg-[#15121F]/95'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-1 min-w-0">
+                  <span
+                    style={{ color: folder.accentHex }}
+                    className="text-[9.5px] font-semibold tracking-wide leading-tight break-words"
+                  >
+                    {folder.genreLabel}
+                  </span>
+                  <span
+                    className={`shrink-0 tabular-nums px-1.5 py-0.5 rounded text-[9.5px] font-semibold ${
                       isActive
-                        ? 'bg-[#1B1726]/95'
-                        : 'bg-[#0C0B12]/88 hover:bg-[#15121F]/95'
+                        ? 'bg-[#D4AF37] text-[#0B0B0F]'
+                        : 'bg-[#171522] text-[#F3E5AB] border border-[#D4AF37]/25'
                     }`}
                   >
-                    {/* Thanh ánh sắc mảnh phía trên từng thư mục */}
-                    <span
-                      aria-hidden="true"
-                      style={{ backgroundColor: folder.accentHex }}
-                      className={`block h-[2px] rounded-full mb-1.5 transition-all ${
-                        isActive ? 'w-full opacity-95' : 'w-8 opacity-65 group-hover:w-14'
-                      }`}
-                    />
+                    {displayCount}
+                  </span>
+                </div>
 
-                    <div className="flex items-start justify-between gap-1.5 min-w-0">
-                      <span
-                        style={{ color: folder.accentHex }}
-                        className="text-[10px] font-semibold tracking-wide leading-tight break-words"
-                      >
-                        {folder.genreLabel}
-                      </span>
-                      <span
-                        className={`shrink-0 tabular-nums px-1.5 py-0.5 rounded-md text-[10px] font-semibold ${
-                          isActive
-                            ? 'bg-[#D4AF37] text-[#0B0B0F]'
-                            : 'bg-[#171522] text-[#F3E5AB] border border-[#D4AF37]/25'
-                        }`}
-                      >
-                        {displayCount}
-                      </span>
-                    </div>
-
-                    <p className="mt-1 font-display text-[13px] sm:text-sm font-semibold text-[#F5EFE0] leading-snug break-words">
-                      {folder.name}
-                    </p>
-
-                    <div className="mt-1.5 flex items-center justify-between gap-1 text-[10px] text-[#9E978B]">
-                      <span className="truncate">
-                        {ggaiCount > 0 ? `${ggaiCount} GGAI` : 'Chưa có GGAI'}
-                      </span>
-                      <span
-                        className={`shrink-0 transition-opacity ${
-                          isActive ? 'opacity-100 text-[#F3E5AB]' : 'opacity-0 group-hover:opacity-100'
-                        }`}
-                      >
-                        {isActive ? 'Đang xem' : 'Lọc →'}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+                <p className="mt-1 font-display text-[12.5px] sm:text-[13px] font-semibold text-[#F5EFE0] leading-tight break-words">
+                  {folder.name}
+                </p>
+              </button>
+            );
+          })}
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

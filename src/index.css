@@ -2947,7 +2947,7 @@ html[data-site-theme] ::-webkit-scrollbar-thumb:hover {
 [data-site-theme] .has-serpent-frame.has-serpent-frame,
 [data-site-theme] button.has-serpent-frame.has-serpent-frame,
 [data-site-theme] a.has-serpent-frame.has-serpent-frame {
-  border-radius: 0.45rem;
+  border-radius: 0.7rem;
   border-width: 1px;
   border-color: transparent;
   outline: none;
@@ -2955,12 +2955,12 @@ html[data-site-theme] ::-webkit-scrollbar-thumb:hover {
 }
 
 [data-site-theme] button.has-serpent-frame.has-serpent-frame {
-  border-radius: 0.35rem;
+  border-radius: 0.55rem;
 }
 
 [data-site-theme] .has-serpent-frame.shimmer-card-border::before {
-  inset: 6px;
-  border-radius: 0.3rem;
+  inset: 4px;
+  border-radius: 0.45rem;
 }
 
 [data-site-theme] .has-serpent-frame .serpent-border-overlay {

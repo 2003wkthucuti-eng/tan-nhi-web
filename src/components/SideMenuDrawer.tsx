@@ -46,6 +46,8 @@ export interface SideMenuDrawerProps {
   selectedGenre: string;
   serpentFolderBuckets: SerpentFolderBucket[];
   selectedSerpentFolder: SerpentFolderId | 'all';
+  onlyGgai: boolean;
+  totalGgaiCount: number;
   isWitchingHourActive: boolean;
   isMoonlightSilverMode: boolean;
   onOpenFrameStudio: () => void;
@@ -59,6 +61,7 @@ export interface SideMenuDrawerProps {
   onOpenMenuPoster: () => void;
   onOpenGgaiEditor: () => void;
   onSelectSerpentFolder: (folderId: SerpentFolderId | 'all') => void;
+  onToggleOnlyGgai: () => void;
   onToggleWitchingHour: () => void;
   onToggleMoonlightSilver: () => void;
   onSelectGenre: (genre: string) => void;
@@ -80,6 +83,8 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
   selectedGenre,
   serpentFolderBuckets,
   selectedSerpentFolder,
+  onlyGgai,
+  totalGgaiCount,
   isWitchingHourActive,
   isMoonlightSilverMode,
   onOpenFrameStudio,
@@ -93,6 +98,7 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
   onOpenMenuPoster,
   onOpenGgaiEditor,
   onSelectSerpentFolder,
+  onToggleOnlyGgai,
   onToggleWitchingHour,
   onToggleMoonlightSilver,
   onSelectGenre,
@@ -340,6 +346,39 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
                   >
                     <Plus className="w-3.5 h-3.5 stroke-[2.4] shrink-0" aria-hidden="true" />
                     <span className="truncate">Thêm GGAI</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    aria-pressed={selectedSerpentFolder === 'all'}
+                    onClick={() => {
+                      playSoftTap('tap');
+                      runAndClose(() => onSelectSerpentFolder('all'));
+                    }}
+                    className={`min-h-[32px] px-2.5 py-1 rounded-xl border text-[10.5px] font-medium transition-all cursor-pointer ${
+                      selectedSerpentFolder === 'all'
+                        ? 'bg-[#D4AF37] border-[#F3E5AB] text-[#0B0B0F] font-semibold'
+                        : 'bg-[#121218] border-[#D4AF37]/30 text-[#DCD4C6] hover:border-[#D4AF37]/65'
+                    }`}
+                  >
+                    Tất cả nhánh
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={onlyGgai}
+                    onClick={() => {
+                      playSoftTap('tap');
+                      runAndClose(onToggleOnlyGgai);
+                    }}
+                    className={`min-h-[32px] px-2.5 py-1 rounded-xl border text-[10.5px] font-medium transition-all cursor-pointer ${
+                      onlyGgai
+                        ? 'bg-[#D4AF37] border-[#F3E5AB] text-[#0B0B0F] font-semibold'
+                        : 'bg-[#121218] border-[#D4AF37]/30 text-[#DCD4C6] hover:border-[#D4AF37]/65'
+                    }`}
+                  >
+                    Chỉ GGAI ({totalGgaiCount})
                   </button>
                 </div>
 

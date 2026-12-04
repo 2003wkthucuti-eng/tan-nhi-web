@@ -7,6 +7,7 @@ import {
   Fish,
   FlaskConical,
   HeartPulse,
+  Home,
   KeyRound,
   Mail,
   RotateCcw,
@@ -17,10 +18,15 @@ import {
 import type { CharacterItem } from '../App';
 import { getCharacterStoryProfile } from '../data/characterProfiles';
 import {
+  INITIAL_DECOR_HOME_STATE,
+  type DecorHomeSessionState,
+} from '../data/decorHomeData';
+import {
   INITIAL_FISHING_STATE,
   type FishingSessionState,
 } from '../data/fishingGameData';
 import { BlackCatMascot } from './BlackCatMascot';
+import { DecorHomeMiniGame } from './DecorHomeMiniGame';
 import { FishingMiniGame } from './FishingMiniGame';
 import { GoldenStardust } from './GoldenStardust';
 import { HeartbeatResonanceGame } from './HeartbeatResonanceGame';
@@ -37,7 +43,14 @@ import {
   playSoftTap,
 } from '../utils/soundEffects';
 
-export type MysticView = 'hub' | 'fishing' | 'potion' | 'eavesdrop' | 'letter' | 'heartbeat';
+export type MysticView =
+  | 'hub'
+  | 'fishing'
+  | 'decor'
+  | 'potion'
+  | 'eavesdrop'
+  | 'letter'
+  | 'heartbeat';
 
 interface MysticCornerModalProps {
   isOpen: boolean;
@@ -45,6 +58,8 @@ interface MysticCornerModalProps {
   initialView?: MysticView;
   fishingState?: FishingSessionState;
   onUpdateFishingState?: React.Dispatch<React.SetStateAction<FishingSessionState>>;
+  decorState?: DecorHomeSessionState;
+  onUpdateDecorState?: React.Dispatch<React.SetStateAction<DecorHomeSessionState>>;
   onOpenCharacterProfile: (character: CharacterItem) => void;
   onMiniGamePlayed?: () => void;
   onClose: () => void;
@@ -280,9 +295,11 @@ function buildCaughtLine(char: CharacterItem): string {
 export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
   isOpen,
   characters,
-  initialView = 'fishing',
+  initialView = 'hub',
   fishingState: externalFishingState,
   onUpdateFishingState: externalSetFishingState,
+  decorState: externalDecorState,
+  onUpdateDecorState: externalSetDecorState,
   onOpenCharacterProfile,
   onMiniGamePlayed,
   onClose,
@@ -290,8 +307,12 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
   const [activeView, setActiveView] = useState<MysticView>(initialView);
   const [internalFishingState, setInternalFishingState] =
     useState<FishingSessionState>(INITIAL_FISHING_STATE);
+  const [internalDecorState, setInternalDecorState] =
+    useState<DecorHomeSessionState>(INITIAL_DECOR_HOME_STATE);
   const fishingState = externalFishingState ?? internalFishingState;
   const updateFishingState = externalSetFishingState ?? setInternalFishingState;
+  const decorState = externalDecorState ?? internalDecorState;
+  const updateDecorState = externalSetDecorState ?? setInternalDecorState;
   const [letterResetSignal, setLetterResetSignal] = useState(0);
   const [heartbeatResetSignal, setHeartbeatResetSignal] = useState(0);
 
@@ -713,14 +734,14 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                 <div
                   role="tablist"
                   aria-label="Chuyển đổi giữa các mini-game"
-                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 p-1 rounded-xl bg-[#0B0B0F]/92 border border-[#D4AF37]/30 w-full flex-1"
+                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 p-1 rounded-xl bg-[#0B0B0F]/92 border border-[#D4AF37]/30 w-full flex-1"
                 >
                   <button
                     type="button"
                     role="tab"
                     aria-selected={activeView === 'fishing'}
                     onClick={() => handleSwitchView('fishing')}
-                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                       activeView === 'fishing'
                         ? 'bg-gradient-to-r from-[#9E83C7] to-[#9ED3BD] text-[#09070F] font-semibold shadow-[0_0_16px_rgba(158,131,199,0.28)]'
                         : 'text-[#CFC8B8] hover:text-[#F3E5AB]'
@@ -732,9 +753,23 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                   <button
                     type="button"
                     role="tab"
+                    aria-selected={activeView === 'decor'}
+                    onClick={() => handleSwitchView('decor')}
+                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                      activeView === 'decor'
+                        ? 'bg-gradient-to-r from-[#9E83C7] to-[#9ED3BD] text-[#09070F] font-semibold shadow-[0_0_16px_rgba(158,211,189,0.28)]'
+                        : 'text-[#CFC8B8] hover:text-[#F3E5AB]'
+                    }`}
+                  >
+                    <span className="truncate">🏠 Decor Home</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="tab"
                     aria-selected={activeView === 'potion'}
                     onClick={() => handleSwitchView('potion')}
-                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                       activeView === 'potion'
                         ? 'bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] text-[#0B0B0F] font-semibold shadow-[0_0_16px_rgba(212,175,55,0.28)]'
                         : 'text-[#CFC8B8] hover:text-[#F3E5AB]'
@@ -748,7 +783,7 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                     role="tab"
                     aria-selected={activeView === 'eavesdrop'}
                     onClick={() => handleSwitchView('eavesdrop')}
-                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                       activeView === 'eavesdrop'
                         ? 'bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] text-[#0B0B0F] font-semibold shadow-[0_0_16px_rgba(212,175,55,0.28)]'
                         : 'text-[#CFC8B8] hover:text-[#F3E5AB]'
@@ -762,7 +797,7 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                     role="tab"
                     aria-selected={activeView === 'letter'}
                     onClick={() => handleSwitchView('letter')}
-                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                       activeView === 'letter'
                         ? 'bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] text-[#0B0B0F] font-semibold shadow-[0_0_16px_rgba(212,175,55,0.28)]'
                         : 'text-[#CFC8B8] hover:text-[#F3E5AB]'
@@ -776,7 +811,7 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                     role="tab"
                     aria-selected={activeView === 'heartbeat'}
                     onClick={() => handleSwitchView('heartbeat')}
-                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer col-span-2 sm:col-span-1 ${
+                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                       activeView === 'heartbeat'
                         ? 'bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] text-[#0B0B0F] font-semibold shadow-[0_0_16px_rgba(212,175,55,0.28)]'
                         : 'text-[#CFC8B8] hover:text-[#F3E5AB]'
@@ -786,7 +821,7 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                   </button>
                 </div>
 
-                {activeView !== 'fishing' && (
+                {activeView !== 'fishing' && activeView !== 'decor' && (
                   <button
                     type="button"
                     onClick={() => {
@@ -813,39 +848,74 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
               <div className="relative z-10 py-5 sm:py-6">
                 <div className="text-center max-w-xl mx-auto mb-6">
                   <p className="text-xs sm:text-sm text-[#CFC8B8] leading-relaxed">
-                    Thả cần câu cá kiếm $ bên hồ ánh trăng, hay chọn một nghi thức huyền bí để khám phá tâm hồn hữu duyên đêm nay.
+                    Thả cần câu cá kiếm $, trang trí 50 màn Decor Home, hay chọn nghi thức huyền bí để khám phá tâm hồn hữu duyên đêm nay.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
-                  {/* Card Nổi Bật: Mini-game Câu Cá Hồ Đêm Trăng */}
+                  {/* Card Nổi Bật 1: Mini-game Câu Cá Hồ Đêm Trăng */}
                   <button
                     type="button"
                     onClick={() => handleSwitchView('fishing')}
-                    className="has-serpent-frame md:col-span-2 group relative overflow-hidden text-left rounded-2xl bg-gradient-to-br from-[#161224]/98 via-[#110E1B]/95 to-[#0C171B]/95 border border-transparent p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(158,211,189,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ED3BD]"
+                    className="has-serpent-frame group relative overflow-hidden text-left rounded-2xl bg-gradient-to-br from-[#161224]/98 via-[#110E1B]/95 to-[#0C171B]/95 border border-transparent p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(158,211,189,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ED3BD]"
                   >
                     <SerpentBorderFrame variant="card" />
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="flex items-start gap-3.5 min-w-0">
-                        <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#231B36] to-[#111D21] border border-[#9ED3BD]/55 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(158,211,189,0.24)] group-hover:scale-105 transition-transform shrink-0">
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-3">
+                        <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#231B36] to-[#111D21] border border-[#9ED3BD]/55 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(158,211,189,0.24)] group-hover:scale-105 transition-transform">
                           🎣
                         </span>
-                        <div className="min-w-0">
-                          <p className="text-[11px] font-medium text-[#9ED3BD] tabular-nums">
-                            Mini-game Câu Cá · Số dư hiện có ${fishingState.money.toLocaleString('en-US')} · Balo {fishingState.backpack.length} món
-                          </p>
-                          <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#F4F0FA] group-hover:text-[#9ED3BD] transition-colors">
-                            Hồ Câu Đêm Trăng — Ổ Rắn Lười
-                          </h3>
-                          <p className="mt-1.5 text-xs sm:text-[13px] text-[#C3BCD2] leading-relaxed">
-                            Thả phao câu đủ 4 bậc cá Thường, Epic, Huyền Thoại, Vĩ Đại (cẩn thận vướng Rác), nâng cấp Cần & Mồi trong Shop và giữ lại cá Yêu thích trong Balo.
-                          </p>
-                        </div>
+                        <span className="text-[11px] font-medium text-[#9ED3BD] tabular-nums">
+                          ${fishingState.money.toLocaleString('en-US')} · Balo {fishingState.backpack.length}
+                        </span>
                       </div>
-                      <span className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#9E83C7] to-[#9ED3BD] text-[#09070F] text-xs font-bold whitespace-nowrap shrink-0 self-start sm:self-center">
-                        <Fish className="w-4 h-4" aria-hidden="true" />
-                        <span>Ra hồ câu ngay</span>
-                      </span>
+                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#F4F0FA] group-hover:text-[#9ED3BD] transition-colors">
+                        Hồ Câu Đêm Trăng
+                      </h3>
+                      <p className="mt-2 text-xs sm:text-[13px] text-[#C3BCD2] leading-relaxed">
+                        Thả phao câu đủ 4 bậc cá Thường, Epic, Huyền Thoại, Vĩ Đại (cẩn thận vướng Rác), nâng cấp Cần & Mồi và giữ cá Yêu thích.
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-[#9E83C7]/20 flex items-center justify-between text-xs font-semibold text-[#9ED3BD]">
+                      <span>Ra hồ câu ngay</span>
+                      <Fish
+                        className="w-4 h-4 text-[#9ED3BD] group-hover:translate-x-0.5 transition-transform"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </button>
+
+                  {/* Card Nổi Bật 2: Mini-game Decor Home (50 Level) */}
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchView('decor')}
+                    className="has-serpent-frame group relative overflow-hidden text-left rounded-2xl bg-gradient-to-br from-[#161224]/98 via-[#110E1B]/95 to-[#181226]/95 border border-transparent p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(158,131,199,0.24)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ED3BD]"
+                  >
+                    <SerpentBorderFrame variant="card" />
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-3">
+                        <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#231B36] to-[#111D21] border border-[#9E83C7]/60 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(158,131,199,0.26)] group-hover:scale-105 transition-transform">
+                          🏠
+                        </span>
+                        <span className="text-[11px] font-medium text-[#9ED3BD] tabular-nums">
+                          {Object.keys(decorState.completedLevels).length}/50 màn · {decorState.totalPoints} pts
+                        </span>
+                      </div>
+                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#F4F0FA] group-hover:text-[#9ED3BD] transition-colors">
+                        Decor Home — 50 Level
+                      </h3>
+                      <p className="mt-2 text-xs sm:text-[13px] text-[#C3BCD2] leading-relaxed">
+                        Dùng cây gắp chọn sticker nội thất xếp vào 6 kiểu phòng & nhà qua 50 màn. Màn 1–2 có bóng đen gợi ý, từ màn 3 tự tư duy!
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-[#9E83C7]/20 flex items-center justify-between text-xs font-semibold text-[#9ED3BD]">
+                      <span>Vào xếp nhà ngay</span>
+                      <Home
+                        className="w-4 h-4 text-[#9ED3BD] group-hover:translate-x-0.5 transition-transform"
+                        aria-hidden="true"
+                      />
                     </div>
                   </button>
                   {/* Card Mini-game 1 */}
@@ -1692,6 +1762,19 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                   fishingState={fishingState}
                   onUpdateFishingState={updateFishingState}
                   onFishingActivity={onMiniGamePlayed}
+                />
+              </div>
+            )}
+
+            {/* ============================================================== */}
+            {/* MINI-GAME DECOR HOME (50 LEVEL)                                */}
+            {/* ============================================================== */}
+            {activeView === 'decor' && (
+              <div className="relative z-10">
+                <DecorHomeMiniGame
+                  decorState={decorState}
+                  onUpdateDecorState={updateDecorState}
+                  onDecorActivity={onMiniGamePlayed}
                 />
               </div>
             )}

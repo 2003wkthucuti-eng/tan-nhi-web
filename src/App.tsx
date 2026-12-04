@@ -39,7 +39,7 @@ import { GoldenSparkleTrail } from './components/GoldenSparkleTrail';
 import { GoldenStardust } from './components/GoldenStardust';
 import { HolographicTiltCard } from './components/HolographicTiltCard';
 import { IntroSealDoors, type IntroPhase } from './components/IntroSealDoors';
-import { MysticCornerModal } from './components/MysticCornerModal';
+import { MysticCornerModal, type MysticView } from './components/MysticCornerModal';
 import { MysticalFogOverlay } from './components/MysticalFogOverlay';
 import { MoodDrinkBarModal } from './components/MoodDrinkBarModal';
 import { SecretBadgeModal } from './components/SecretBadgeModal';
@@ -60,6 +60,10 @@ import { TrendingSpotlight } from './components/TrendingSpotlight';
 import { UserAvatarBadge } from './components/UserAvatarBadge';
 import { WhisperMailboxModal } from './components/WhisperMailboxModal';
 import { AVATAR_FRAMES, AVATAR_FRAME_MAP } from './data/avatarFrames';
+import {
+  INITIAL_FISHING_STATE,
+  type FishingSessionState,
+} from './data/fishingGameData';
 import {
   classifyCharacterToSerpentFolders,
   groupCharactersBySerpentFolder,
@@ -884,6 +888,26 @@ function AppContent() {
   const [headerCatMessage, setHeaderCatMessage] = useState<string | null>(null);
   const [isDestinyModalOpen, setIsDestinyModalOpen] = useState(false);
   const [isMysticCornerOpen, setIsMysticCornerOpen] = useState(false);
+  const [mysticInitialView, setMysticInitialView] = useState<MysticView>('fishing');
+  const [fishingState, setFishingState] = useState<FishingSessionState>(() => {
+    if (typeof window === 'undefined') return INITIAL_FISHING_STATE;
+    try {
+      const saved = window.sessionStorage.getItem('orranluoi_fishing_v1');
+      if (!saved) return INITIAL_FISHING_STATE;
+      const parsed = JSON.parse(saved) as Partial<FishingSessionState>;
+      return {
+        ...INITIAL_FISHING_STATE,
+        ...parsed,
+        ownedRodIds: Array.isArray(parsed.ownedRodIds) && parsed.ownedRodIds.length > 0
+          ? parsed.ownedRodIds
+          : INITIAL_FISHING_STATE.ownedRodIds,
+        baitInventory: parsed.baitInventory ?? INITIAL_FISHING_STATE.baitInventory,
+        backpack: Array.isArray(parsed.backpack) ? parsed.backpack : [],
+      };
+    } catch {
+      return INITIAL_FISHING_STATE;
+    }
+  });
   const [isSideMenuOpen, setIsSideMenuOpen] = useState(false);
   const [selectedCharacter, setSelectedCharacter] = useState<CharacterItem | null>(
     () => initialSharedChar
@@ -1618,9 +1642,19 @@ function AppContent() {
     setIsDestinyModalOpen(true);
   };
 
-  const handleOpenMysticCorner = () => {
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      window.sessionStorage.setItem('orranluoi_fishing_v1', JSON.stringify(fishingState));
+    } catch {
+      // Bỏ qua nếu trình duyệt hạn chế storage
+    }
+  }, [fishingState]);
+
+  const handleOpenMysticCorner = (initialView: MysticView = 'fishing') => {
     if (characters.length === 0) return;
     playSoftTap('card');
+    setMysticInitialView(initialView);
     setIsMysticCornerOpen(true);
   };
 
@@ -2202,8 +2236,8 @@ function AppContent() {
             <div className="flex items-center justify-end gap-2 w-full sm:w-auto shrink-0 min-w-0">
               <button
                 type="button"
-                onClick={handleOpenMysticCorner}
-                aria-label="Mở Mini Game"
+                onClick={() => handleOpenMysticCorner('fishing')}
+                aria-label="Mở Mini Game Câu Cá"
                 className="has-serpent-frame shimmer-gold-btn relative overflow-hidden inline-flex items-center justify-center gap-1.5 min-h-[38px] sm:min-h-[42px] px-3.5 sm:px-4.5 py-2 rounded-xl border border-transparent bg-gradient-to-r from-[#19150A] via-[#271F0A] to-[#19150A] text-[11px] sm:text-xs font-semibold text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.2)] hover:shadow-[0_0_24px_rgba(212,175,55,0.38)] active:scale-95 transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3E5AB]"
               >
                 <SerpentBorderFrame variant="button" />
@@ -3300,7 +3334,7 @@ function AppContent() {
         onOpenFrameStudio={() => setIsFrameStudioOpen(true)}
         onOpenProfileModal={() => setIsProfileModalOpen(true)}
         onOpenDestinyTarot={handleOpenDestinyModal}
-        onOpenMysticCorner={handleOpenMysticCorner}
+        onOpenMysticCorner={() => handleOpenMysticCorner('hub')}
         onOpenDualMatchup={() => {
           playSoftTap('card');
           setIsDualMatchupOpen(true);
@@ -3358,10 +3392,13 @@ function AppContent() {
         onClose={() => setIsDestinyModalOpen(false)}
       />
 
-      {/* Khu vực Mini-game 🔮 Góc Huyền Bí */}
+      {/* Khu vực Mini-game 🔮 Góc Huyền Bí & Hồ Câu Đêm Trăng */}
       <MysticCornerModal
         isOpen={isMysticCornerOpen}
         characters={characters}
+        initialView={mysticInitialView}
+        fishingState={fishingState}
+        onUpdateFishingState={setFishingState}
         onMiniGamePlayed={() =>
           unlockAvatarFrame(
             'huyet-nguyet-kiem-khach',

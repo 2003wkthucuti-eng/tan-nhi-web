@@ -1015,3 +1015,181 @@ export function playWhisperReturnChime(): void {
   }
 }
 
+/**
+ * Tiếng thả phao nhẹ rơi xuống mặt hồ đêm.
+ */
+export function playFishingCastSound(): void {
+  try {
+    const chain = getAudioChain();
+    if (!chain) return;
+
+    const { ctx, destination } = chain;
+    const now = ctx.currentTime;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.7, now);
+    masterGain.connect(destination);
+
+    // 1. Tiếng vút nhẹ khi vung cần
+    const whoosh = ctx.createOscillator();
+    const whooshGain = ctx.createGain();
+    whoosh.type = 'sine';
+    whoosh.frequency.setValueAtTime(260, now);
+    whoosh.frequency.exponentialRampToValueAtTime(640, now + 0.14);
+    whooshGain.gain.setValueAtTime(0.0001, now);
+    whooshGain.gain.linearRampToValueAtTime(0.16, now + 0.04);
+    whooshGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+    whoosh.connect(whooshGain);
+    whooshGain.connect(masterGain);
+    whoosh.start(now);
+    whoosh.stop(now + 0.18);
+
+    // 2. Tiếng phao chạm mặt nước ("tõm" pha lê)
+    const plopTime = now + 0.18;
+    const plop = ctx.createOscillator();
+    const plopGain = ctx.createGain();
+    plop.type = 'sine';
+    plop.frequency.setValueAtTime(340, plopTime);
+    plop.frequency.exponentialRampToValueAtTime(780, plopTime + 0.09);
+    plopGain.gain.setValueAtTime(0.0001, plopTime);
+    plopGain.gain.linearRampToValueAtTime(0.32, plopTime + 0.008);
+    plopGain.gain.exponentialRampToValueAtTime(0.0001, plopTime + 0.24);
+    plop.connect(plopGain);
+    plopGain.connect(masterGain);
+    plop.start(plopTime);
+    plop.stop(plopTime + 0.26);
+  } catch {
+    // An toàn nếu trình duyệt chặn audio context
+  }
+}
+
+/**
+ * Chuông báo khẩn khi phao giật mạnh — cá đã cắn câu.
+ */
+export function playFishingBiteAlert(): void {
+  try {
+    const chain = getAudioChain();
+    if (!chain) return;
+
+    const { ctx, destination } = chain;
+    const now = ctx.currentTime;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.88, now);
+    masterGain.connect(destination);
+
+    [1046.5, 1396.91, 1760.0].forEach((freq, idx) => {
+      const t = now + idx * 0.065;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.36, t + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(t);
+      osc.stop(t + 0.38);
+    });
+  } catch {
+    // An toàn nếu trình duyệt chặn audio context
+  }
+}
+
+/**
+ * Âm thanh kết quả kéo cần theo độ hiếm (Rác / Thường / Epic / Huyền Thoại / Vĩ Đại).
+ */
+export function playFishingCatchChime(
+  rarity: 'trash' | 'common' | 'epic' | 'legendary' | 'mythic'
+): void {
+  try {
+    const chain = getAudioChain();
+    if (!chain) return;
+
+    const { ctx, destination } = chain;
+    const now = ctx.currentTime;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.85, now);
+    masterGain.connect(destination);
+
+    if (rarity === 'trash') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(145, now + 0.22);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.28, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.3);
+      return;
+    }
+
+    const chordMap = {
+      common: [783.99, 987.77, 1174.66],
+      epic: [739.99, 987.77, 1318.51, 1479.98],
+      legendary: [659.25, 880.0, 1174.66, 1567.98, 1975.53],
+      mythic: [587.33, 880.0, 1174.66, 1479.98, 1760.0, 2349.32],
+    } as const;
+
+    const notes = chordMap[rarity];
+    notes.forEach((freq, idx) => {
+      const startTime = now + idx * 0.068;
+      const duration = rarity === 'mythic' || rarity === 'legendary' ? 1.7 : 1.05;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(0.32, startTime + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.04);
+    });
+  } catch {
+    // An toàn nếu trình duyệt chặn audio context
+  }
+}
+
+/**
+ * Tiếng chuông đồng xu bạc lấp lánh khi bán cá thành công.
+ */
+export function playFishingSellChime(): void {
+  try {
+    const chain = getAudioChain();
+    if (!chain) return;
+
+    const { ctx, destination } = chain;
+    const now = ctx.currentTime;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.84, now);
+    masterGain.connect(destination);
+
+    [1318.51, 1760.0, 2093.0].forEach((freq, idx) => {
+      const t = now + idx * 0.055;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.28, t + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(t);
+      osc.stop(t + 0.58);
+    });
+  } catch {
+    // An toàn nếu trình duyệt chặn audio context
+  }
+}
+
+

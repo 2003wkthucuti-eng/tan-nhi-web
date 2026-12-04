@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowUpRight,
   DoorOpen,
+  Fish,
   FlaskConical,
   HeartPulse,
   KeyRound,
@@ -15,7 +16,12 @@ import {
 } from 'lucide-react';
 import type { CharacterItem } from '../App';
 import { getCharacterStoryProfile } from '../data/characterProfiles';
+import {
+  INITIAL_FISHING_STATE,
+  type FishingSessionState,
+} from '../data/fishingGameData';
 import { BlackCatMascot } from './BlackCatMascot';
+import { FishingMiniGame } from './FishingMiniGame';
 import { GoldenStardust } from './GoldenStardust';
 import { HeartbeatResonanceGame } from './HeartbeatResonanceGame';
 import { HolographicTiltCard } from './HolographicTiltCard';
@@ -31,15 +37,18 @@ import {
   playSoftTap,
 } from '../utils/soundEffects';
 
+export type MysticView = 'hub' | 'fishing' | 'potion' | 'eavesdrop' | 'letter' | 'heartbeat';
+
 interface MysticCornerModalProps {
   isOpen: boolean;
   characters: CharacterItem[];
+  initialView?: MysticView;
+  fishingState?: FishingSessionState;
+  onUpdateFishingState?: React.Dispatch<React.SetStateAction<FishingSessionState>>;
   onOpenCharacterProfile: (character: CharacterItem) => void;
   onMiniGamePlayed?: () => void;
   onClose: () => void;
 }
-
-type MysticView = 'hub' | 'potion' | 'eavesdrop' | 'letter' | 'heartbeat';
 type PotionPhase = 'selecting' | 'brewing' | 'summoned';
 type EavesdropPhase = 'ready' | 'holding' | 'success' | 'caught';
 
@@ -271,11 +280,18 @@ function buildCaughtLine(char: CharacterItem): string {
 export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
   isOpen,
   characters,
+  initialView = 'fishing',
+  fishingState: externalFishingState,
+  onUpdateFishingState: externalSetFishingState,
   onOpenCharacterProfile,
   onMiniGamePlayed,
   onClose,
 }) => {
-  const [activeView, setActiveView] = useState<MysticView>('hub');
+  const [activeView, setActiveView] = useState<MysticView>(initialView);
+  const [internalFishingState, setInternalFishingState] =
+    useState<FishingSessionState>(INITIAL_FISHING_STATE);
+  const fishingState = externalFishingState ?? internalFishingState;
+  const updateFishingState = externalSetFishingState ?? setInternalFishingState;
   const [letterResetSignal, setLetterResetSignal] = useState(0);
   const [heartbeatResetSignal, setHeartbeatResetSignal] = useState(0);
 
@@ -360,7 +376,7 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
-      setActiveView('hub');
+      setActiveView(initialView);
       resetPotionGame();
       initEavesdropRound();
       setLetterResetSignal((prev) => prev + 1);
@@ -374,7 +390,7 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
       clearPotionTimers();
       clearHoldTimer();
     };
-  }, [isOpen, resetPotionGame, initEavesdropRound, clearPotionTimers, clearHoldTimer]);
+  }, [isOpen, initialView, resetPotionGame, initEavesdropRound, clearPotionTimers, clearHoldTimer]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -691,14 +707,28 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
               </button>
             </div>
 
-            {/* Thanh chuyển đổi nhanh qua lại giữa 4 mini-game */}
+            {/* Thanh chuyển đổi nhanh qua lại giữa các mini-game */}
             {activeView !== 'hub' && (
               <div className="relative z-20 mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div
                   role="tablist"
                   aria-label="Chuyển đổi giữa các mini-game"
-                  className="grid grid-cols-2 lg:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[#0B0B0F]/92 border border-[#D4AF37]/30 w-full flex-1"
+                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 p-1 rounded-xl bg-[#0B0B0F]/92 border border-[#D4AF37]/30 w-full flex-1"
                 >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeView === 'fishing'}
+                    onClick={() => handleSwitchView('fishing')}
+                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                      activeView === 'fishing'
+                        ? 'bg-gradient-to-r from-[#9E83C7] to-[#9ED3BD] text-[#09070F] font-semibold shadow-[0_0_16px_rgba(158,131,199,0.28)]'
+                        : 'text-[#CFC8B8] hover:text-[#F3E5AB]'
+                    }`}
+                  >
+                    <span className="truncate">🎣 Câu Cá</span>
+                  </button>
+
                   <button
                     type="button"
                     role="tab"
@@ -746,7 +776,7 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                     role="tab"
                     aria-selected={activeView === 'heartbeat'}
                     onClick={() => handleSwitchView('heartbeat')}
-                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1 min-h-[38px] px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer col-span-2 sm:col-span-1 ${
                       activeView === 'heartbeat'
                         ? 'bg-gradient-to-r from-[#D4AF37] to-[#E6C86E] text-[#0B0B0F] font-semibold shadow-[0_0_16px_rgba(212,175,55,0.28)]'
                         : 'text-[#CFC8B8] hover:text-[#F3E5AB]'
@@ -756,21 +786,23 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                   </button>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    playSoftTap('tap');
-                    if (activeView === 'potion') resetPotionGame();
-                    else if (activeView === 'eavesdrop') initEavesdropRound();
-                    else if (activeView === 'letter') setLetterResetSignal((prev) => prev + 1);
-                    else if (activeView === 'heartbeat')
-                      setHeartbeatResetSignal((prev) => prev + 1);
-                  }}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl border border-[#D4AF37]/45 bg-[#121218] text-xs font-medium text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/15 active:scale-95 transition-all whitespace-nowrap cursor-pointer shrink-0 self-end sm:self-auto"
-                >
-                  <RotateCcw className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
-                  <span>Chơi lại</span>
-                </button>
+                {activeView !== 'fishing' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playSoftTap('tap');
+                      if (activeView === 'potion') resetPotionGame();
+                      else if (activeView === 'eavesdrop') initEavesdropRound();
+                      else if (activeView === 'letter') setLetterResetSignal((prev) => prev + 1);
+                      else if (activeView === 'heartbeat')
+                        setHeartbeatResetSignal((prev) => prev + 1);
+                    }}
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-xl border border-[#D4AF37]/45 bg-[#121218] text-xs font-medium text-[#F3E5AB] hover:border-[#F3E5AB] hover:bg-[#D4AF37]/15 active:scale-95 transition-all whitespace-nowrap cursor-pointer shrink-0 self-end sm:self-auto"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+                    <span>Chơi lại</span>
+                  </button>
+                )}
               </div>
             )}
 
@@ -781,11 +813,41 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
               <div className="relative z-10 py-5 sm:py-6">
                 <div className="text-center max-w-xl mx-auto mb-6">
                   <p className="text-xs sm:text-sm text-[#CFC8B8] leading-relaxed">
-                    Chọn một nghi thức huyền bí để khám phá tâm hồn hữu duyên, bóc phong thư sáp đỏ hay lắng nghe nhịp đập cộng hưởng đêm nay.
+                    Thả cần câu cá kiếm $ bên hồ ánh trăng, hay chọn một nghi thức huyền bí để khám phá tâm hồn hữu duyên đêm nay.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+                  {/* Card Nổi Bật: Mini-game Câu Cá Hồ Đêm Trăng */}
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchView('fishing')}
+                    className="has-serpent-frame md:col-span-2 group relative overflow-hidden text-left rounded-2xl bg-gradient-to-br from-[#161224]/98 via-[#110E1B]/95 to-[#0C171B]/95 border border-transparent p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(158,211,189,0.22)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9ED3BD]"
+                  >
+                    <SerpentBorderFrame variant="card" />
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-start gap-3.5 min-w-0">
+                        <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#231B36] to-[#111D21] border border-[#9ED3BD]/55 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(158,211,189,0.24)] group-hover:scale-105 transition-transform shrink-0">
+                          🎣
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-medium text-[#9ED3BD] tabular-nums">
+                            Mini-game Câu Cá · Số dư hiện có ${fishingState.money.toLocaleString('en-US')} · Balo {fishingState.backpack.length} món
+                          </p>
+                          <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#F4F0FA] group-hover:text-[#9ED3BD] transition-colors">
+                            Hồ Câu Đêm Trăng — Ổ Rắn Lười
+                          </h3>
+                          <p className="mt-1.5 text-xs sm:text-[13px] text-[#C3BCD2] leading-relaxed">
+                            Thả phao câu đủ 4 bậc cá Thường, Epic, Huyền Thoại, Vĩ Đại (cẩn thận vướng Rác), nâng cấp Cần & Mồi trong Shop và giữ lại cá Yêu thích trong Balo.
+                          </p>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#9E83C7] to-[#9ED3BD] text-[#09070F] text-xs font-bold whitespace-nowrap shrink-0 self-start sm:self-center">
+                        <Fish className="w-4 h-4" aria-hidden="true" />
+                        <span>Ra hồ câu ngay</span>
+                      </span>
+                    </div>
+                  </button>
                   {/* Card Mini-game 1 */}
                   <button
                     type="button"
@@ -1617,6 +1679,19 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                   characters={characters}
                   onOpenCharacterProfile={handleOpenProfile}
                   resetSignal={letterResetSignal}
+                />
+              </div>
+            )}
+
+            {/* ============================================================== */}
+            {/* MINI-GAME 0: HỒ CÂU ĐÊM TRĂNG (CÂU CÁ Ổ RẮN LƯỜI)               */}
+            {/* ============================================================== */}
+            {activeView === 'fishing' && (
+              <div className="relative z-10">
+                <FishingMiniGame
+                  fishingState={fishingState}
+                  onUpdateFishingState={updateFishingState}
+                  onFishingActivity={onMiniGamePlayed}
                 />
               </div>
             )}

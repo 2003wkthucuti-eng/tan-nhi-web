@@ -65,6 +65,10 @@ import {
   type DecorHomeSessionState,
 } from './data/decorHomeData';
 import {
+  INITIAL_DRINK_SHOP_STATE,
+  type DrinkShopSessionState,
+} from './data/drinkShopData';
+import {
   INITIAL_FISHING_STATE,
   type FishingSessionState,
 } from './data/fishingGameData';
@@ -927,6 +931,20 @@ function AppContent() {
       return INITIAL_DECOR_HOME_STATE;
     }
   });
+  const [drinkShopState, setDrinkShopState] = useState<DrinkShopSessionState>(() => {
+    if (typeof window === 'undefined') return INITIAL_DRINK_SHOP_STATE;
+    try {
+      const saved = window.sessionStorage.getItem('orranluoi_drinkshop_v1');
+      if (!saved) return INITIAL_DRINK_SHOP_STATE;
+      const parsed = JSON.parse(saved) as Partial<DrinkShopSessionState>;
+      return {
+        ...INITIAL_DRINK_SHOP_STATE,
+        ...parsed,
+      };
+    } catch {
+      return INITIAL_DRINK_SHOP_STATE;
+    }
+  });
   const [isSideMenuOpen, setIsSideMenuOpen] = useState(false);
   const [selectedCharacter, setSelectedCharacter] = useState<CharacterItem | null>(
     () => initialSharedChar
@@ -1678,6 +1696,15 @@ function AppContent() {
       // Bỏ qua nếu trình duyệt hạn chế storage
     }
   }, [decorState]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      window.sessionStorage.setItem('orranluoi_drinkshop_v1', JSON.stringify(drinkShopState));
+    } catch {
+      // Bỏ qua nếu trình duyệt hạn chế storage
+    }
+  }, [drinkShopState]);
 
   const handleOpenMysticCorner = (initialView: MysticView = 'hub') => {
     if (characters.length === 0) return;
@@ -3429,6 +3456,8 @@ function AppContent() {
         onUpdateFishingState={setFishingState}
         decorState={decorState}
         onUpdateDecorState={setDecorState}
+        drinkShopState={drinkShopState}
+        onUpdateDrinkShopState={setDrinkShopState}
         onMiniGamePlayed={() =>
           unlockAvatarFrame(
             'huyet-nguyet-kiem-khach',

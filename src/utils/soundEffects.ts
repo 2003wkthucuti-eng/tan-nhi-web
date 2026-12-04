@@ -1324,5 +1324,182 @@ export function playDecorLevelComplete(): void {
   }
 }
 
+export type DrinkActionSoundKind =
+  | 'cup'
+  | 'ice'
+  | 'pour'
+  | 'blend'
+  | 'coffee'
+  | 'fruit'
+  | 'topping'
+  | 'lid'
+  | 'straw'
+  | 'bag';
+
+/**
+ * Âm thanh phản hồi tức thì cho từng thao tác pha chế tại quầy bán nước.
+ */
+export function playDrinkActionSound(kind: DrinkActionSoundKind): void {
+  try {
+    const chain = getAudioChain();
+    if (!chain) return;
+
+    const { ctx, destination } = chain;
+    const now = ctx.currentTime;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.75, now);
+    masterGain.connect(destination);
+
+    if (kind === 'ice') {
+      [1480, 1980, 2320].forEach((freq, idx) => {
+        const t = now + idx * 0.038;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.2, t + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+        osc.connect(gain);
+        gain.connect(masterGain);
+        osc.start(t);
+        osc.stop(t + 0.16);
+      });
+      return;
+    }
+
+    if (kind === 'blend') {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.34);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.38);
+      return;
+    }
+
+    if (kind === 'pour' || kind === 'coffee') {
+      const startFreq = kind === 'coffee' ? 380 : 480;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(startFreq * 1.48, now + 0.22);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.28);
+      return;
+    }
+
+    const pitchMap: Record<
+      Exclude<DrinkActionSoundKind, 'ice' | 'blend' | 'pour' | 'coffee'>,
+      [number, number]
+    > = {
+      cup: [587.33, 783.99],
+      fruit: [698.46, 987.77],
+      topping: [523.25, 880.0],
+      lid: [880.0, 1174.66],
+      straw: [987.77, 1479.98],
+      bag: [659.25, 1046.5],
+    };
+
+    const [f1, f2] = pitchMap[kind];
+    [f1, f2].forEach((freq, idx) => {
+      const t = now + idx * 0.045;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.25, t + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(t);
+      osc.stop(t + 0.24);
+    });
+  } catch {
+    // An toàn nếu trình duyệt chặn audio context
+  }
+}
+
+/**
+ * Âm thanh tính tiền "ting-ting!" vui tươi khi giao nước thành công cho khách.
+ */
+export function playDrinkServeSuccessSound(): void {
+  try {
+    const chain = getAudioChain();
+    if (!chain) return;
+
+    const { ctx, destination } = chain;
+    const now = ctx.currentTime;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.88, now);
+    masterGain.connect(destination);
+
+    [1046.5, 1318.51, 1567.98, 2093.0].forEach((freq, idx) => {
+      const t = now + idx * 0.06;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(0.3, t + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(t);
+      osc.stop(t + 0.68);
+    });
+  } catch {
+    // An toàn nếu trình duyệt chặn audio context
+  }
+}
+
+/**
+ * Âm nhẹ khi chạm nhầm món ngoài vòng tròn xanh hoặc khách hết kiên nhẫn.
+ */
+export function playDrinkSoftWrongSound(): void {
+  try {
+    const chain = getAudioChain();
+    if (!chain) return;
+
+    const { ctx, destination } = chain;
+    const now = ctx.currentTime;
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0.45, now);
+    masterGain.connect(destination);
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(290, now);
+    osc.frequency.exponentialRampToValueAtTime(210, now + 0.12);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.22, now + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(now);
+    osc.stop(now + 0.16);
+  } catch {
+    // An toàn nếu trình duyệt chặn audio context
+  }
+}
+
 
 

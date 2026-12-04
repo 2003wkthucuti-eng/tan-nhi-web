@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowUpRight,
+  Coffee,
   DoorOpen,
   Fish,
   FlaskConical,
@@ -22,11 +23,16 @@ import {
   type DecorHomeSessionState,
 } from '../data/decorHomeData';
 import {
+  INITIAL_DRINK_SHOP_STATE,
+  type DrinkShopSessionState,
+} from '../data/drinkShopData';
+import {
   INITIAL_FISHING_STATE,
   type FishingSessionState,
 } from '../data/fishingGameData';
 import { BlackCatMascot } from './BlackCatMascot';
 import { DecorHomeMiniGame } from './DecorHomeMiniGame';
+import { DrinkShopMiniGame } from './DrinkShopMiniGame';
 import { FishingMiniGame } from './FishingMiniGame';
 import { GoldenStardust } from './GoldenStardust';
 import { HeartbeatResonanceGame } from './HeartbeatResonanceGame';
@@ -47,6 +53,7 @@ export type MysticView =
   | 'hub'
   | 'fishing'
   | 'decor'
+  | 'drinks'
   | 'potion'
   | 'eavesdrop'
   | 'letter'
@@ -60,6 +67,8 @@ interface MysticCornerModalProps {
   onUpdateFishingState?: React.Dispatch<React.SetStateAction<FishingSessionState>>;
   decorState?: DecorHomeSessionState;
   onUpdateDecorState?: React.Dispatch<React.SetStateAction<DecorHomeSessionState>>;
+  drinkShopState?: DrinkShopSessionState;
+  onUpdateDrinkShopState?: React.Dispatch<React.SetStateAction<DrinkShopSessionState>>;
   onOpenCharacterProfile: (character: CharacterItem) => void;
   onMiniGamePlayed?: () => void;
   onClose: () => void;
@@ -300,6 +309,8 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
   onUpdateFishingState: externalSetFishingState,
   decorState: externalDecorState,
   onUpdateDecorState: externalSetDecorState,
+  drinkShopState: externalDrinkShopState,
+  onUpdateDrinkShopState: externalSetDrinkShopState,
   onOpenCharacterProfile,
   onMiniGamePlayed,
   onClose,
@@ -309,10 +320,14 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
     useState<FishingSessionState>(INITIAL_FISHING_STATE);
   const [internalDecorState, setInternalDecorState] =
     useState<DecorHomeSessionState>(INITIAL_DECOR_HOME_STATE);
+  const [internalDrinkShopState, setInternalDrinkShopState] =
+    useState<DrinkShopSessionState>(INITIAL_DRINK_SHOP_STATE);
   const fishingState = externalFishingState ?? internalFishingState;
   const updateFishingState = externalSetFishingState ?? setInternalFishingState;
   const decorState = externalDecorState ?? internalDecorState;
   const updateDecorState = externalSetDecorState ?? setInternalDecorState;
+  const drinkShopState = externalDrinkShopState ?? internalDrinkShopState;
+  const updateDrinkShopState = externalSetDrinkShopState ?? setInternalDrinkShopState;
   const [letterResetSignal, setLetterResetSignal] = useState(0);
   const [heartbeatResetSignal, setHeartbeatResetSignal] = useState(0);
 
@@ -684,9 +699,14 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
             {/* Bụi vàng nền */}
             <GoldenStardust className="z-0 opacity-65" />
 
-            <div className="relative z-10 max-h-[92vh] overflow-y-auto p-5 sm:p-7">
+            <div
+              className={`relative z-10 max-h-[92vh] overflow-y-auto ${
+                activeView === 'drinks' ? 'p-2 sm:p-4' : 'p-5 sm:p-7'
+              }`}
+            >
 
-            {/* Thanh điều hướng trên cùng */}
+            {/* Thanh điều hướng trên cùng (ẩn khi đang ở màn hình Bán Nước riêng rực rỡ) */}
+            {activeView !== 'drinks' && (
             <div className="relative z-20 flex items-center justify-between gap-2 pb-4 border-b border-[#D4AF37]/18">
               <div className="flex items-center gap-2 min-w-0">
                 {activeView !== 'hub' && (
@@ -727,14 +747,15 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                 <span>Đóng</span>
               </button>
             </div>
+            )}
 
             {/* Thanh chuyển đổi nhanh qua lại giữa các mini-game */}
-            {activeView !== 'hub' && (
+            {activeView !== 'hub' && activeView !== 'drinks' && (
               <div className="relative z-20 mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div
                   role="tablist"
                   aria-label="Chuyển đổi giữa các mini-game"
-                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 p-1 rounded-xl bg-[#0B0B0F]/92 border border-[#D4AF37]/30 w-full flex-1"
+                  className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 p-1 rounded-xl bg-[#0B0B0F]/92 border border-[#D4AF37]/30 w-full flex-1"
                 >
                   <button
                     type="button"
@@ -762,6 +783,16 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                     }`}
                   >
                     <span className="truncate">🏠 Decor Home</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={false}
+                    onClick={() => handleSwitchView('drinks')}
+                    className="inline-flex items-center justify-center gap-1 min-h-[38px] px-2 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all cursor-pointer text-[#CFC8B8] hover:text-[#F3E5AB]"
+                  >
+                    <span className="truncate">🧋 Bán Nước</span>
                   </button>
 
                   <button
@@ -848,7 +879,7 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
               <div className="relative z-10 py-5 sm:py-6">
                 <div className="text-center max-w-xl mx-auto mb-6">
                   <p className="text-xs sm:text-sm text-[#CFC8B8] leading-relaxed">
-                    Thả cần câu cá kiếm $, trang trí 50 màn Decor Home, hay chọn nghi thức huyền bí để khám phá tâm hồn hữu duyên đêm nay.
+                    Thả cần câu cá kiếm $, mở quầy Bán Nước rực rỡ đồng bộ $, trang trí 50 màn Decor Home hoặc trải nghiệm nghi thức huyền bí.
                   </p>
                 </div>
 
@@ -914,6 +945,39 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                       <span>Vào xếp nhà ngay</span>
                       <Home
                         className="w-4 h-4 text-[#9ED3BD] group-hover:translate-x-0.5 transition-transform"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </button>
+
+                  {/* Card Nổi Bật 3: Mini-game Bán Nước Quầy Tần Nhi */}
+                  <button
+                    type="button"
+                    onClick={() => handleSwitchView('drinks')}
+                    className="has-serpent-frame group relative overflow-hidden text-left rounded-2xl bg-gradient-to-br from-[#241226]/98 via-[#171022]/95 to-[#1F1810]/95 border border-transparent p-5 sm:p-6 flex flex-col justify-between gap-4 shadow-[0_14px_38px_rgba(0,0,0,0.65)] hover:shadow-[0_18px_48px_rgba(251,146,60,0.28)] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+                  >
+                    <SerpentBorderFrame variant="card" />
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-3">
+                        <span className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#3D1B2A] to-[#261B10] border border-[#FBBF24]/65 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(251,191,36,0.26)] group-hover:scale-105 transition-transform">
+                          🧋
+                        </span>
+                        <span className="text-[11px] font-medium text-[#FDE68A] tabular-nums">
+                          +${drinkShopState.sessionRevenue} · {drinkShopState.cupsServed} ly
+                        </span>
+                      </div>
+                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#FFF7ED] group-hover:text-[#FDE68A] transition-colors">
+                        Quầy Bán Nước Rực Rỡ
+                      </h3>
+                      <p className="mt-2 text-xs sm:text-[13px] text-[#E5D4C8] leading-relaxed">
+                        Pha trà sữa vòi gạt 4 vị, sinh tố trái cây, cà phê & topping theo vòng tròn xanh dẫn từng bước. Đồng bộ $ trực tiếp vào ví!
+                      </p>
+                    </div>
+
+                    <div className="pt-3 border-t border-[#FBBF24]/20 flex items-center justify-between text-xs font-semibold text-[#FDE68A]">
+                      <span>Mở quầy pha chế</span>
+                      <Coffee
+                        className="w-4 h-4 text-[#FDE68A] group-hover:translate-x-0.5 transition-transform"
                         aria-hidden="true"
                       />
                     </div>
@@ -1775,6 +1839,27 @@ export const MysticCornerModal: React.FC<MysticCornerModalProps> = ({
                   decorState={decorState}
                   onUpdateDecorState={updateDecorState}
                   onDecorActivity={onMiniGamePlayed}
+                />
+              </div>
+            )}
+
+            {/* ============================================================== */}
+            {/* MINI-GAME BÁN NƯỚC QUẦY PHA CHẾ RỰC RỠ                        */}
+            {/* ============================================================== */}
+            {activeView === 'drinks' && (
+              <div className="relative z-10">
+                <DrinkShopMiniGame
+                  drinkState={drinkShopState}
+                  walletMoney={fishingState.money}
+                  onUpdateDrinkState={updateDrinkShopState}
+                  onEarnSyncedMoney={(amount) =>
+                    updateFishingState((prev) => ({
+                      ...prev,
+                      money: prev.money + amount,
+                    }))
+                  }
+                  onExitToHub={() => handleSwitchView('hub')}
+                  onDrinkActivity={onMiniGamePlayed}
                 />
               </div>
             )}

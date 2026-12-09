@@ -140,6 +140,29 @@ export interface CharacterItem {
  */
 const INITIAL_CHARACTERS: CharacterItem[] = [
   {
+    id: 'hua-dinh-uyen',
+    name: 'Hứa Đình Uyên — 许庭渊',
+    avatar: '/assets/aistudio/file_00000000efb082119067296c076f86d2_4ad505d7.png',
+    description:
+      '“Chị/Anh ơi, hôm nay em cũng ngoan mà. Chị/Anh có thể dành cho em một chút thời gian được không?”',
+    tags: [
+      'BL',
+      'BG',
+      'Học đường',
+      'Hiện đại',
+      'Hồng Hài Nhi',
+      'Đàn em khóa dưới',
+      'Cún con',
+      'Thích làm nũng',
+      'Ngọt ngào',
+      'Thanh xuân vườn trường',
+      'Slow Romance',
+    ],
+    dokiLink: 'https://www.dokichat.club/vi/role/01a24c27-07a0-702f-a8f3-8c8886cdbf78?isShare=true',
+    ggaiLink:
+      'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214X6L3uzZf8Y1ebsAY4ALP9aTvQ-uQZkM%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D',
+  },
+  {
     id: 'te-ngac',
     name: 'Tề Ngạc',
     avatar: '/assets/avatars/te-ngac.jpg',
@@ -634,29 +657,6 @@ const INITIAL_CHARACTERS: CharacterItem[] = [
     dokiLink: 'https://www.dokichat.club/vi/role/01a23392-21cf-70e0-ab3c-627e07f7b0a4?isShare=true',
     ggaiLink:
       'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221eLT0sD9jwbUNwEAYYDnSpghsgT1ruZaR%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing',
-  },
-  {
-    id: 'hua-dinh-uyen',
-    name: 'Hứa Đình Uyên — 许庭渊',
-    avatar: '',
-    description:
-      '“Chị/Anh ơi, hôm nay em cũng ngoan mà. Chị/Anh có thể dành cho em một chút thời gian được không?”',
-    tags: [
-      'BL',
-      'BG',
-      'Học đường',
-      'Hiện đại',
-      'Hồng Hài Nhi',
-      'Đàn em khóa dưới',
-      'Cún con',
-      'Thích làm nũng',
-      'Ngọt ngào',
-      'Thanh xuân vườn trường',
-      'Slow Romance',
-    ],
-    dokiLink: 'https://www.dokichat.club/vi/role/01a24c27-07a0-702f-a8f3-8c8886cdbf78?isShare=true',
-    ggaiLink:
-      'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214X6L3uzZf8Y1ebsAY4ALP9aTvQ-uQZkM%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D',
   },
 ];
 

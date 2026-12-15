@@ -55,6 +55,7 @@ import {
 import { SideMenuDrawer } from './components/SideMenuDrawer';
 import { SignatureSealModal } from './components/SignatureSealModal';
 import { SoulmateCornerModal } from './components/SoulmateCornerModal';
+import { SystemCommandsModal } from './components/SystemCommandsModal';
 import { TabWhisperToast, type TabWhisperPayload } from './components/TabWhisperToast';
 import { TrendingSpotlight } from './components/TrendingSpotlight';
 import { UserAvatarBadge } from './components/UserAvatarBadge';
@@ -80,6 +81,11 @@ import {
   type CharacterFolderClassification,
   type SerpentFolderId,
 } from './data/serpentMenuFolders';
+import {
+  INITIAL_SYSTEM_COMMANDS,
+  type SystemCommandCategoryId,
+  type SystemCommandItem,
+} from './data/systemCommands';
 import {
   SITE_THEMES,
   SiteThemeProvider,
@@ -912,6 +918,12 @@ function AppContent() {
   const [isMenuPosterOpen, setIsMenuPosterOpen] = useState(false);
   const [isGgaiEditorOpen, setIsGgaiEditorOpen] = useState(false);
   const [editingGgaiCharacter, setEditingGgaiCharacter] = useState<CharacterItem | null>(null);
+  const [systemCommands, setSystemCommands] = useState<SystemCommandItem[]>(
+    INITIAL_SYSTEM_COMMANDS
+  );
+  const [hasSystemCommandEdits, setHasSystemCommandEdits] = useState(false);
+  const [isSystemCommandsOpen, setIsSystemCommandsOpen] = useState(false);
+  const [systemCommandsCharName, setSystemCommandsCharName] = useState('');
   const [showAllTags, setShowAllTags] = useState(false);
   const [showMenuFoldersPanel, setShowMenuFoldersPanel] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -1756,6 +1768,56 @@ function AppContent() {
     shareToastTimerRef.current = window.setTimeout(() => {
       setShareToast(null);
     }, 2600);
+  };
+
+  const handleOpenSystemCommands = (prefillCharName = '') => {
+    setSystemCommandsCharName(prefillCharName);
+    setIsSystemCommandsOpen(true);
+  };
+
+  const handleAddSystemCommand = (draft: {
+    categoryId: SystemCommandCategoryId;
+    title: string;
+    content: string;
+  }) => {
+    const newCommand: SystemCommandItem = {
+      id: `custom-cmd-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      categoryId: draft.categoryId,
+      title: draft.title,
+      content: draft.content,
+      isCustom: true,
+    };
+    setSystemCommands((prev) => [newCommand, ...prev]);
+    setHasSystemCommandEdits(true);
+  };
+
+  const handleUpdateSystemCommand = (
+    id: string,
+    draft: {
+      categoryId: SystemCommandCategoryId;
+      title: string;
+      content: string;
+    }
+  ) => {
+    setSystemCommands((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              categoryId: draft.categoryId,
+              title: draft.title,
+              content: draft.content,
+              isCustom: true,
+            }
+          : item
+      )
+    );
+    setHasSystemCommandEdits(true);
+  };
+
+  const handleResetSystemCommands = () => {
+    setSystemCommands(INITIAL_SYSTEM_COMMANDS);
+    setHasSystemCommandEdits(false);
   };
 
   const handleShareCharacter = async (char: CharacterItem) => {
@@ -3436,6 +3498,7 @@ function AppContent() {
           setEditingGgaiCharacter(null);
           setIsGgaiEditorOpen(true);
         }}
+        onOpenSystemCommands={() => handleOpenSystemCommands('')}
         onSelectSerpentFolder={handleSelectSerpentFolder}
         onToggleOnlyGgai={() => {
           setOnlyGgaiFilter((prev) => !prev);
@@ -3509,6 +3572,8 @@ function AppContent() {
           setEditingGgaiCharacter(char);
           setIsGgaiEditorOpen(true);
         }}
+        onOpenSystemCommands={(charName) => handleOpenSystemCommands(charName)}
+        suspendEscape={isSystemCommandsOpen}
         onOpenProfileModal={() => setIsProfileModalOpen(true)}
         onClose={() => {
           setSelectedCharacter(null);
@@ -3681,6 +3746,19 @@ function AppContent() {
           setIsGgaiEditorOpen(false);
           setEditingGgaiCharacter(null);
         }}
+      />
+
+      {/* Danh mục Lệnh System (Fix Lỗi Char) — dữ liệu cố định + sửa trong phiên, không dùng localStorage */}
+      <SystemCommandsModal
+        isOpen={isSystemCommandsOpen}
+        commands={systemCommands}
+        characters={characters}
+        initialCharName={systemCommandsCharName}
+        hasInSessionEdits={hasSystemCommandEdits}
+        onAddCommand={handleAddSystemCommand}
+        onUpdateCommand={handleUpdateSystemCommand}
+        onResetCommands={handleResetSystemCommands}
+        onClose={() => setIsSystemCommandsOpen(false)}
       />
 
       {/* Tiếng Thì Thầm Khi Đổi Tab / Quay lại sau 60s */}

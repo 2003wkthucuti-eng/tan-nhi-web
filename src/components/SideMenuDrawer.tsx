@@ -16,6 +16,7 @@ import {
   Scale,
   Share2,
   Sparkles,
+  Terminal,
   User,
   Wand2,
   X,
@@ -60,6 +61,7 @@ export interface SideMenuDrawerProps {
   onOpenSecretNotebook: () => void;
   onOpenMenuPoster: () => void;
   onOpenGgaiEditor: () => void;
+  onOpenSystemCommands: () => void;
   onSelectSerpentFolder: (folderId: SerpentFolderId | 'all') => void;
   onToggleOnlyGgai: () => void;
   onToggleWitchingHour: () => void;
@@ -97,6 +99,7 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
   onOpenSecretNotebook,
   onOpenMenuPoster,
   onOpenGgaiEditor,
+  onOpenSystemCommands,
   onSelectSerpentFolder,
   onToggleOnlyGgai,
   onToggleWitchingHour,
@@ -498,6 +501,21 @@ export const SideMenuDrawer: React.FC<SideMenuDrawerProps> = ({
                     <span className="truncate">⚖️ Hai Cánh Cửa</span>
                   </span>
                   <span className="text-[11px] text-[#B8B0A0] shrink-0">Chọn 1 trong 2</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSoftTap('card');
+                    runAndClose(onOpenSystemCommands);
+                  }}
+                  className="w-full flex items-center justify-between gap-2 min-h-[42px] px-3 py-2 rounded-xl bg-[#15121A] border border-[#D4AF37]/45 text-xs font-medium text-[#F3E5AB] hover:bg-[#D4AF37]/15 hover:border-[#F3E5AB] transition-all cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <Terminal className="w-4 h-4 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                    <span className="truncate">Lệnh System (Fix Lỗi Char)</span>
+                  </span>
+                  <span className="text-[11px] text-[#B8B0A0] shrink-0">Fix OOC</span>
                 </button>
               </section>
 

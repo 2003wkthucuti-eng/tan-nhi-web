@@ -14,6 +14,7 @@ import {
   Send,
   Share2,
   Sparkles,
+  Terminal,
   Trash2,
   UserPlus,
   X,
@@ -44,6 +45,8 @@ interface CharacterDetailTarotModalProps {
   onDeleteLetter: (characterId: string, letterId: string) => void;
   onShareCharacter?: (character: CharacterItem) => void;
   onEditGgaiCharacter?: (character: CharacterItem) => void;
+  onOpenSystemCommands?: (characterName: string) => void;
+  suspendEscape?: boolean;
   onOpenProfileModal: () => void;
   onClose: () => void;
 }
@@ -91,6 +94,8 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
   onDeleteLetter,
   onShareCharacter,
   onEditGgaiCharacter,
+  onOpenSystemCommands,
+  suspendEscape = false,
   onOpenProfileModal,
   onClose,
 }) => {
@@ -124,7 +129,7 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
   }, []);
 
   useEffect(() => {
-    if (!character) return;
+    if (!character || suspendEscape) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         playSoftTap('nav');
@@ -133,7 +138,7 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [character, onClose]);
+  }, [character, suspendEscape, onClose]);
 
   const handleClose = () => {
     playSoftTap('nav');
@@ -472,6 +477,22 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
                       )}
                     </div>
                   )}
+
+                  {onOpenSystemCommands && (
+                    <div className="w-full mt-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playSoftTap('card');
+                          onOpenSystemCommands(primaryName);
+                        }}
+                        className="w-full inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-xl bg-[#13111C] border border-[#D4AF37]/40 text-[#F3E5AB] text-xs font-medium whitespace-nowrap hover:bg-[#D4AF37]/15 hover:border-[#F3E5AB] active:scale-[0.98] transition-all cursor-pointer"
+                      >
+                        <Terminal className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                        <span>Lệnh System (Fix Lỗi Char)</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
 
                 {/* Cột phải: Tab chuyển đổi Hồ sơ chi tiết & Hòm Thư Tâm Tình */}
@@ -658,6 +679,22 @@ export const CharacterDetailTarotModal: React.FC<CharacterDetailTarotModalProps>
                               <span>Chia sẻ liên kết nhân vật</span>
                             </button>
                           )}
+                        </div>
+                      )}
+
+                      {onOpenSystemCommands && (
+                        <div className="md:hidden pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playSoftTap('card');
+                              onOpenSystemCommands(primaryName);
+                            }}
+                            className="w-full inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 py-2 rounded-xl bg-[#13111C] border border-[#D4AF37]/45 text-[#F3E5AB] text-xs font-medium whitespace-nowrap hover:bg-[#D4AF37]/15 hover:border-[#F3E5AB] active:scale-[0.98] transition-all cursor-pointer"
+                          >
+                            <Terminal className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                            <span>Lệnh System (Fix Lỗi Char)</span>
+                          </button>
                         </div>
                       )}
                     </div>

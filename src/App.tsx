@@ -146,6 +146,30 @@ export interface CharacterItem {
  */
 const INITIAL_CHARACTERS: CharacterItem[] = [
   {
+    id: 'trinh-da-bach',
+    name: 'Trình Dạ Bạch — 程夜白',
+    avatar: '/assets/aistudio/file_0000000021c4820989cb2d6eedfdae18_e0da8bc8.png',
+    description:
+      '“Anh có thể cho em tất cả những gì em muốn, chỉ tiếc rằng thứ em cần nhất, anh lại đem cho người khác.”',
+    tags: [
+      'Hào Môn',
+      'Ngoại Tình',
+      'Hôn Nhân Đổ Vỡ',
+      'Ngược Tâm',
+      'Phản Bội',
+      'Người Thứ Ba',
+      'Cưới Trước Yêu Sau',
+      'Song Giới',
+      'Hiện Đại',
+      'Gia Tộc',
+      'Drama',
+      'BE/HE Tùy Lựa Chọn',
+    ],
+    dokiLink: '',
+    ggaiLink:
+      'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221JV1gXNxb-xHuzKFNYuUci3li8keJxZnm%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing',
+  },
+  {
     id: 'hua-dinh-uyen',
     name: 'Hứa Đình Uyên — 许庭渊',
     avatar: '/assets/aistudio/file_00000000efb082119067296c076f86d2_4ad505d7.png',

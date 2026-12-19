@@ -146,6 +146,30 @@ export interface CharacterItem {
  */
 const INITIAL_CHARACTERS: CharacterItem[] = [
   {
+    id: 'chu-thua-kieu',
+    name: 'Chu Thừa Kiêu — 周承骁',
+    avatar: '/assets/aistudio/file_000000009f00821186667b7407aae88d_39736f33.png',
+    description:
+      '“Anh có thể cho em mọi thứ, ngoại trừ tình yêu. Bởi vì trái tim anh đã dành cho một người khác.”',
+    tags: [
+      'Ngược Tâm',
+      'Tình Yêu Đơn Phương',
+      'Tình Tay Ba',
+      'Tra Nam Không Có',
+      'Người Trong Lòng',
+      'Tiểu Tam',
+      'Hiện Đại',
+      'Hai Giới',
+      'NPC',
+      'Drama',
+      'Slow Burn',
+      'Không Chiếm Hữu',
+    ],
+    dokiLink: '',
+    ggaiLink:
+      'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221gwU8Dk2OZgZ9y_UEx5otVJdMbS2ahVRH%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing',
+  },
+  {
     id: 'trinh-da-bach',
     name: 'Trình Dạ Bạch — 程夜白',
     avatar: '/assets/aistudio/file_0000000021c4820989cb2d6eedfdae18_e0da8bc8.png',

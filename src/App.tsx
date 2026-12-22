@@ -146,6 +146,31 @@ export interface CharacterItem {
  */
 const INITIAL_CHARACTERS: CharacterItem[] = [
   {
+    id: 'tan-mac-uyen',
+    name: 'Tần Mặc Uyên — 秦墨渊',
+    avatar: '/assets/aistudio/file_00000000b52082119c9a4b5ab5305af2_3fa697f0.png',
+    description:
+      '“Anh từng nghĩ em sẽ luôn ở đó, cho đến ngày anh nhận ra người không còn chờ đợi mình nữa chính là em.”',
+    tags: [
+      'Ngược Char',
+      'Ngược Tâm',
+      'Học Đường',
+      'Thanh Xuân Vườn Trường',
+      'Hiện Đại',
+      'Tình Cảm',
+      'Đơn Phương',
+      'Hối Hận',
+      'Hiểu Lầm',
+      'Bạn Cùng Lớp',
+      'NPC',
+      'Song Tính RP',
+      'Slow Burn',
+    ],
+    dokiLink: '',
+    ggaiLink:
+      'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221_U8tO9dfJgbYzjAQAKFCcZB30N_S4pst%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing',
+  },
+  {
     id: 'chu-thua-kieu',
     name: 'Chu Thừa Kiêu — 周承骁',
     avatar: '/assets/aistudio/file_000000009f00821186667b7407aae88d_39736f33.png',

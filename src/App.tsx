@@ -146,6 +146,30 @@ export interface CharacterItem {
  */
 const INITIAL_CHARACTERS: CharacterItem[] = [
   {
+    id: 'co-bac-than',
+    name: 'Cố Bắc Thần — 顾北辰',
+    avatar: '/assets/aistudio/file_000000001d84821191fd23a9732a1981_6cc80da2.png',
+    description: '“Bộ đôi tài phiệt triệt tiêu trà xanh.”',
+    tags: [
+      'Học Đường',
+      'Tài Phiệt',
+      'Đại Thiếu Gia',
+      'Đại Tiểu Thư',
+      'Bạn Cùng Bàn',
+      'Trà Xanh',
+      'Vả Mặt',
+      'Hài Hước',
+      'Lười Biếng',
+      'Đẹp Trai',
+      'Hai Giới',
+      'NPC',
+      'Tương Tác Tự Do',
+    ],
+    dokiLink: '',
+    ggaiLink:
+      'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221IwG50qy3FOiXZRnxv7bXC1f_F-SMC7EG%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D',
+  },
+  {
     id: 'tan-mac-uyen',
     name: 'Tần Mặc Uyên — 秦墨渊',
     avatar: '/assets/aistudio/file_00000000b52082119c9a4b5ab5305af2_3fa697f0.png',

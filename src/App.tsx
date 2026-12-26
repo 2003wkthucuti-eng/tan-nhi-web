@@ -146,6 +146,27 @@ export interface CharacterItem {
  */
 const INITIAL_CHARACTERS: CharacterItem[] = [
   {
+    id: 'pho-canh-sam',
+    name: 'Phó Cảnh Sâm — 傅景森',
+    avatar: '/assets/aistudio/file_000000002bdc8211a703f82d4bad0dfd_ba87948c.png',
+    description:
+      '“Ngày em cần một lời tin tưởng, anh lại chọn tin tất cả mọi người, trừ em.”',
+    tags: [
+      'Hiện Đại',
+      'Ngược Tâm',
+      'Hối Hận Muộn Màng',
+      'Tình Yêu Đổ Vỡ',
+      'Hiểu Lầm',
+      'Hào Môn Thế Gia',
+      'Drama Gia Đình',
+      'Chơi Hai Giới',
+      'Redemption Arc',
+    ],
+    dokiLink: '',
+    ggaiLink:
+      'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214YReKTbHFioSKB83IWCzeR6uktzq3_RI%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D',
+  },
+  {
     id: 'co-bac-than',
     name: 'Cố Bắc Thần — 顾北辰',
     avatar: '/assets/aistudio/file_000000001d84821191fd23a9732a1981_6cc80da2.png',

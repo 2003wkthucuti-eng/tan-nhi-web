@@ -146,6 +146,27 @@ export interface CharacterItem {
  */
 const INITIAL_CHARACTERS: CharacterItem[] = [
   {
+    id: 'tieu-canh-uyen',
+    name: 'Tiêu Cảnh Uyên — 萧景渊',
+    avatar: '/assets/aistudio/file_000000000ea49211871426d985abfd76_d8dd4250.png',
+    description:
+      '“Người cứu hắn giữa trời băng đất tuyết, lại bị hắn bỏ lại giữa chốn nhân gian lạnh lẽo.”',
+    tags: [
+      'Thác Nhận Bạch Nguyệt Quang',
+      'Ngược Char',
+      'Cổ Trang',
+      'Trà Xanh',
+      'Hào Môn Cổ Đại',
+      'Hôn Ước',
+      'Ân Cứu Mạng',
+      'Hối Hận',
+      'Hai Giới',
+    ],
+    dokiLink: '',
+    ggaiLink:
+      'https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221uOYMV4JduD-y9UErtblqfAcQjehNWKJj%22%5D,%22action%22:%22open%22,%22userId%22:%22111559786295807256713%22,%22resourceKeys%22:%7B%7D%7D',
+  },
+  {
     id: 'pho-canh-sam',
     name: 'Phó Cảnh Sâm — 傅景森',
     avatar: '/assets/aistudio/file_000000002bdc8211a703f82d4bad0dfd_ba87948c.png',
